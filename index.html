@@ -115,7 +115,7 @@ table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-a
     </div>
   </section>
 </main>
-<footer>試作版 v0.1 ・ jtecpc.co.uk November 2026</footer>
+<footer>試作版 v0.5 ・ jtecpc.co.uk November 2026</footer>
 <div id="modalRoot"></div>
 
 <script>
@@ -222,6 +222,10 @@ const CITY_ROWS=[
  ["thurso","サーソー",58.594,-3.522,30,0,3,"北の港",[[1770,.7],[1870,.75]],"港の倉庫","⚓","",0],
  ["kirkwall","カークウォール（オークニー諸島）",58.981,-2.960,30,0,3,"ウイスキー・農業",[[1770,.6],[1798,.7],[1870,.8]],"ウイスキー蒸溜所","🥃","",0],
  ["campbeltown","キャンベルタウン",55.425,-5.605,50,0,3,"ウイスキーの都",[[1770,.6],[1820,1],[1870,1.5]],"ウイスキー蒸溜所","🥃","",0],
+ ["windsor","ウィンザー",51.483,-0.604,120,1849,4,"王室の城下町",[[1770,1],[1870,1.3]],"王室御用達の店","👑","",0],
+ ["balmoral","バルモラル（ロイヤル・ディーサイド）",57.040,-3.230,20,1866,3,"ハイランドの狩猟地",[[1770,.3],[1851,.4],[1856,.9],[1870,1.1]],"狩猟小屋","🦌","",0],
+ ["cowes","カウズ（ワイト島）",50.763,-1.298,50,0,3,"ヨット・海辺の保養地",[[1770,.5],[1845,.8],[1855,1.2],[1870,1.4]],"ヨットクラブ","⛵","",0],
+ ["kingslynn","キングズ・リン（サンドリンガム）",52.754,0.398,90,1847,3,"港・穀物の取引",[[1770,1],[1870,1.1]],"穀物倉庫","🌾","",0],
 
 ];
 // 路線 [A, B, 経由地[[緯度,経度]...], 海路, マス数の指定]
@@ -250,6 +254,8 @@ const ROUTES=[
  ["chester","llandudno",[]],["llandudno","bangor",[]],["bangor","holyhead",[]],["bangor","snowdonia",[]],["snowdonia","aberystwyth",[]],
  ["shrewsbury","aberystwyth",[]],["aberystwyth","carmarthen",[]],["carmarthen","swansea",[]],["carmarthen","pembroke",[]],
  ["cardiff","merthyr",[]],
+ ["heathrow","windsor",[]],["windsor","egham",[]],["aberdeen","balmoral",[]],["southampton","cowes",[],1],["portsmouth","cowes",[],1],
+ ["peterborough","kingslynn",[]],["kingslynn","norwich",[]],
  ["inverness","fortwilliam",[]],["fortwilliam","oban",[]],["oban","glasgow",[]],["oban","tobermory",[],1],["fortwilliam","kyle",[]],
  ["kyle","portree",[],1],["portree","talisker",[]],["portree","stornoway",[],1],["inverness","ullapool",[]],["ullapool","stornoway",[],1],
  ["inverness","tain",[]],["tain","wick",[]],["wick","thurso",[]],["thurso","kirkwall",[],1],["tarbert","campbeltown",[]],["merthyr","brecon",[]],["brecon","llandrindod",[]],["llandrindod","shrewsbury",[]],["douglas","belfast",[],1],
@@ -392,6 +398,31 @@ function diceCount(){return G.year<1790?2:G.year<1830?3:G.year<1850?4:5;}
 function cityAt(n){return NODES[n].type==="city"?NODES[n].city:null;}
 function placeName(n){const N=NODES[n];return N.type==="city"?CITIES[N.city].name:`${CITIES[N.between[0]].name}〜${CITIES[N.between[1]].name}間のマス`;}
 
+// ================= 王室 =================
+function monarch(){
+  const y=G.year;
+  if(y<1811)return "ジョージ3世";
+  if(y<1820)return "ジョージ3世（摂政：王太子ジョージ）";
+  if(y<1830)return "ジョージ4世";
+  if(y<1837)return "ウィリアム4世";
+  return y<1840?"ヴィクトリア女王":y<1861?"ヴィクトリア女王（夫アルバート公）":"ヴィクトリア女王";
+}
+const LINEAGE=[
+  ["ジョージ3世","1760〜1820年","ハノーヴァー朝。1760年、王領地の収入を議会に渡し、代わりに王室費を受け取る取り決めをした（今のクラウン・エステートの始まり）。"],
+  ["エドワード（ケント公）","ジョージ3世の四男","ヴィクトリア女王の父。"],
+  ["ヴィクトリア女王","1837〜1901年","1840年にザクセン＝コーブルク＝ゴータ家のアルバート公と結婚。オズボーン・ハウスやバルモラル城を手に入れる。"],
+  ["エドワード7世","1901〜1910年","ザクセン＝コーブルク＝ゴータ朝。サンドリンガムを住まいにした。"],
+  ["ジョージ5世","1910〜1936年","1917年、第一次世界大戦中にドイツ風の家名を改め「ウィンザー家」とした。"],
+  ["ジョージ6世","1936〜1952年","兄エドワード8世の退位を受けて即位。"],
+  ["エリザベス2世","1952〜2022年","在位70年。"],
+  ["チャールズ3世","2022年〜","現在の国王。"],
+];
+async function showLineage(){
+  await modal(`<h3>👑 王室の家系（エリザベス2世へ）</h3><p class="hint">いまは${G.year}年。この試作版の時代（〜1870年）より後の人物は、未来モードで登場します。</p>`+
+    LINEAGE.map(([n,y,d])=>`<div class="ev"><b>${n}（${y}）</b>${d}</div>`).join("")+
+    `<p class="hint">王室は土地を売らず、リースで貸す。ゲームではロンドンのリージェント・ストリートやウィンザーの区画が「王室（クラウン・エステート）」の土地で、リースだけ買える。</p>`);
+}
+
 // ================= 初期化 =================
 function newGame(bgIdx,step){
   G={year:START,step,phase:"roll",dice:[],ends:{},sel:null,log:[],anim:false,
@@ -412,6 +443,7 @@ function newGame(bgIdx,step){
       if((c==="oxford"||c==="cambridge")&&k<3){p.free="college";p.offer=99;}
       if((c==="london"&&k===1)||(c==="bath"&&k===2)||(c==="edinburgh"&&k===3)){p.free="estate";p.b="house";p.offer=ri(25,60);}
       if(c==="cardiff"&&k===1){p.free="estate";p.offer=99;}
+      if((c==="london"&&k===3)||(c==="windsor"&&k<2)){p.free="crown";p.offer=99;}
       G.plots.push(p);
     }
   }
@@ -444,6 +476,7 @@ function modal(html,buttons){
 const EVENTS=[
   {y:1770,t:"物語の始まり",d:"ジョージ王朝時代。ロンドンでは大地主が広場とタウンハウスを開発し、土地は売らずに99年リースで貸している。バースは上流階級の温泉保養地として最盛期へ。ヒースローはまだ小さな村だ。"},
   {y:1776,t:"アメリカ独立戦争",d:"アメリカとの貿易が止まり、グラスゴーのタバコ商人たちが大打撃を受ける。"},
+  {y:1787,t:"ロイヤル・パビリオン",d:"王太子ジョージがブライトンに別邸（のちのロイヤル・パビリオン）を建て始める。王族が通う海辺の町として人気が上がる。",f:()=>{G.mods.city.brighton=(G.mods.city.brighton||1)*1.1;}},
   {y:1783,t:"ブライトンと王太子",d:"のちのジョージ4世がブライトンを訪れ、海辺の保養地として人気が高まる。"},
   {y:1788,t:"ウラプールの建設",d:"英国漁業協会がニシン漁のための村ウラプールを作る。ハイランドの西海岸でニシン漁が盛んになる。"},
   {y:1790,t:"運河ブーム",d:"各地で運河が掘られ、重い荷物を安く運べるようになった。サイコロが3つになる。"},
@@ -451,22 +484,29 @@ const EVENTS=[
   {y:1799,t:"所得税の導入",d:"戦費のため、初めて所得税がかけられた。収入の1割が税金に。",f:()=>{G.mods.incomeTax=.1;}},
   {y:1807,t:"奴隷貿易の廃止",d:"イギリスが奴隷貿易を禁止。大西洋貿易に頼っていたリバプールやブリストルの一部の商人が打撃を受ける。"},
   {y:1810,t:"ボーンマスの誕生",d:"ルイス・トレゴンウェルが荒れ地の海辺に別荘を建てたのが始まりで、のちのリゾート地ボーンマスが生まれる。"},
+  {y:1811,t:"摂政時代",d:"ジョージ3世の病が重くなり、王太子ジョージが摂政として国を治める（リージェンシー時代）。"},
   {y:1815,t:"戦争終結と穀物法",d:"ナポレオン戦争が終わる。穀物法で輸入穀物が締め出され、地主の農地収入が増える。",f:()=>{G.mods.rate=.05;G.mods.estate=1.2;}},
   {y:1816,t:"所得税の廃止",d:"戦争が終わり、所得税が廃止された。",f:()=>{G.mods.incomeTax=0;}},
   {y:1814,t:"ハイランド放逐",d:"ハイランドの地主たちが小作人を立ち退かせ、土地を羊の放牧地に変えていく（サザーランドなど）。土地の持ち主の決定が、人々の暮らしと地域の姿を大きく変える。"},
   {y:1822,t:"カレドニア運河",d:"インバネスからフォート・ウィリアムまで、湖と運河でスコットランドを横断できるようになる。"},
+  {y:1820,t:"ジョージ4世の即位",d:"摂政だった王太子がジョージ4世として即位。"},
   {y:1823,t:"物品税法（ウイスキー）",d:"税制が変わり、正式な許可を取った蒸溜所が割に合うようになった。アイラ島などで合法の蒸溜所が次々に生まれる。"},
+  {y:1825,t:"リージェント・ストリート完成",d:"建築家ナッシュが王室の土地に設計した大通りが完成。王室の土地（クラウン・エステート）の価値が上がり、ロンドンの地価も少し上がる。",f:()=>{G.mods.city.london=(G.mods.city.london||1)*1.05;}},
   {y:1825,t:"1825年恐慌",d:"投機ブームがはじけ、多くの銀行が倒れた。地価が下がり、金利が上がる（3年間）。",f:()=>{G.mods.market=.85;G.mods.rate=.07;G.timed.push({y:1828,f:()=>{G.mods.market=1;G.mods.rate=.05;addLog("恐慌の影響が収まった。");}});}},
   {y:1826,t:"メナイ吊り橋",d:"テルフォードの設計で、本土とアングルシー島を結ぶ吊り橋が開通。ロンドンからホーリーヘッド、そしてアイルランドへの道が速くなる。"},
   {y:1827,t:"グロスター・シャープネス運河",d:"大型船がグロスターまで入れる運河が開通し、内陸の港として栄える。"},
   {y:1830,t:"鉄道の時代",d:"リバプール・マンチェスター鉄道と、カンタベリー・ウィスタブル鉄道が開業。サイコロが4つになり、鉄道が来た都市には駅を建てられる。"},
+  {y:1830,t:"ウィリアム4世の即位",d:"ジョージ4世が亡くなり、弟のウィリアム4世が即位。"},
   {y:1832,t:"コレラの流行",d:"都市でコレラが流行。大都市の家賃収入が今年は2割減る。衛生への関心が高まり、浴場の収入が上がる。",f:()=>{cholera();}},
   {y:1838,t:"ニューカッスル・カーライル鉄道",d:"北海側とアイリッシュ海側を結ぶ鉄道が全線開通。カーライルが鉄道の要衝になっていく。"},
+  {y:1837,t:"ヴィクトリア女王の即位",d:"18歳のヴィクトリアが女王に。バッキンガム宮殿が初めて国王の住まいになる。のちのエリザベス2世へつながる時代の始まり。"},
   {y:1839,t:"カーディフにビュート・ドック",d:"大地主のビュート侯爵がカーディフにドックを開き、南ウェールズの石炭の積み出しが一気に増える。"},
+  {y:1840,t:"女王とアルバート公の結婚",d:"ヴィクトリア女王がザクセン＝コーブルク＝ゴータ家のアルバート公と結婚。"},
   {y:1841,t:"ロンドン・ブライトン鉄道",d:"ロンドンからブライトンへ鉄道が通り、日帰りの海水浴客が押し寄せる。"},
   {y:1842,t:"所得税の復活",d:"ピール首相が所得税を復活させた（約3%）。",f:()=>{G.mods.incomeTax=.03;}},
   {y:1843,t:"スウィンドン鉄道工場",d:"グレート・ウェスタン鉄道がスウィンドンに巨大な工場を開き、小さな町が鉄道の町に生まれ変わる。"},
   {y:1845,t:"鉄道狂時代",d:"ヨークの「鉄道王」ジョージ・ハドソンらが路線を広げ、鉄道への投機が過熱。地価が一時的に上がる。",f:()=>{G.mods.market=1.1;}},
+  {y:1845,t:"オズボーン・ハウス",d:"女王夫妻がワイト島に離宮オズボーン・ハウスを手に入れる。ワイト島（カウズ）の人気が上がる。",f:()=>{G.mods.city.cowes=1.3;}},
   {y:1846,t:"公衆浴場・洗濯場法／穀物法廃止",d:"コレラ対策として、どの都市でも公衆浴場が建てられるようになり、建設費の半分が補助される。一方、穀物法が廃止され、地主の農地収入は下がる。",f:()=>{G.mods.bathSubsidy=true;G.mods.estate=.85;}},
   {y:1847,t:"鉄道バブル崩壊",d:"鉄道株が暴落し、ハドソンも失脚へ。地価が少し下がる。",f:()=>{G.mods.market=.95;G.timed.push({y:1850,f:()=>{G.mods.market=1;}});}},
   {y:1847,t:"湖水地方に鉄道",d:"ケンダルからウィンダミアへ鉄道が通る。ワーズワースの反対もむなしく、湖水地方は観光地になっていく。"},
@@ -474,12 +514,15 @@ const EVENTS=[
   {y:1850,t:"サイコロが5つに",d:"鉄道網が全国に広がり、移動がさらに速くなる。"},
   {y:1850,t:"ブリタニア橋",d:"スティーブンソンの鉄道橋がメナイ海峡に架かり、ロンドンからホーリーヘッドまで鉄道でつながる。"},
   {y:1851,t:"ロンドン万国博覧会",d:"ハイドパークの水晶宮で万博が開かれ、ロンドンの地価が上がる。",f:()=>{G.mods.city.london=1.1;}},
+  {y:1852,t:"バルモラル城",d:"アルバート公がスコットランドのバルモラルの領地を買う。王室のハイランド好きが広まり、ハイランドの観光と地価が上がる。",f:()=>{G.mods.city.balmoral=1.5;for(const c of ["aberdeen","pitlochry","aviemore","inverness","fortwilliam"])G.mods.city[c]=1.15;}},
   {y:1854,t:"コレラ（ブロード・ストリート）",d:"ロンドンでコレラ。スノウ医師が井戸が原因だと突き止めた。ロンドンの家賃が今年は2割減。",f:()=>{G.mods.rent.london=.8;G.timed.push({y:1855,f:()=>{G.mods.rent.london=1;}});}},
   {y:1856,t:"ベッセマー製鋼法",d:"安く大量に鋼を作る方法が発明され、シェフィールドの製鋼業が伸びる。"},
   {y:1857,t:"トルコ風呂ブーム",d:"ヴィクトリア朝の人々の間で豪華なトルコ風呂が大流行。浴場の収入が5割増しに。",f:()=>{G.mods.bath=1.5;}},
   {y:1858,t:"大悪臭",d:"テムズ川の悪臭で議会も機能停止。下水道の建設が決まり、ロンドンの衛生と地価が改善へ。",f:()=>{G.mods.city.london=1.15;}},
   {y:1860,t:"英仏通商条約",d:"フランス製のリボンが関税なしで入ってきて、コヴェントリーのリボン産業が崩れる。"},
   {y:1861,t:"アメリカ南北戦争・綿花飢饉",d:"アメリカからの綿花が止まり、マンチェスターの綿工場が止まる。ベルファストではハーランド・アンド・ウルフ造船所が本格始動。"},
+  {y:1861,t:"アルバート公の死去",d:"アルバート公が亡くなり、女王は長く喪に服す。"},
+  {y:1862,t:"サンドリンガム",d:"王太子（のちのエドワード7世）のためにノーフォークのサンドリンガムの屋敷が買われる。キングズ・リンの周りが注目される。",f:()=>{G.mods.city.kingslynn=1.2;}},
   {y:1863,t:"長州ファイブ",d:"長州藩の5人の若者が密航してロンドンへ。ユニバーシティ・カレッジ・ロンドンで学び、のちに日本の近代化を担う。"},
   {y:1866,t:"オーバーエンド・ガーニー銀行の破綻",d:"大手の割引銀行が倒産し、金融恐慌に。金利が上がり、地価が下がる（2年間）。",f:()=>{G.mods.rate=.08;G.mods.market=.9;G.timed.push({y:1868,f:()=>{G.mods.rate=.05;G.mods.market=1;}});}},
   {y:1866,t:"コレラ最後の大流行",d:"ロンドン東部でコレラ。家賃が今年は2割減る。",f:()=>{G.mods.rent.london=.8;G.timed.push({y:1867,f:()=>{G.mods.rent.london=1;}});}},
@@ -529,7 +572,8 @@ function leaseOut(hi,p){const v=plotTotal(p)*.8;G.houses[hi].cash+=v;p.lessee="t
 function sellLeasehold(hi,p){G.houses[hi].cash+=valueFor(p,hi)*.9;p.lessee="tenant";return true;}
 function borrow(hi,amt){const h=G.houses[hi];amt=Math.min(amt,creditLimit(hi));if(amt<=0)return 0;h.cash+=amt;h.debt+=amt;return amt;}
 function repay(hi,amt){const h=G.houses[hi];amt=Math.min(amt,h.debt,h.cash);h.cash-=amt;h.debt-=amt;return amt;}
-function canBuyAny(p){return (p.free===null&&p.lessee==null)||((p.free==="college"||p.free==="estate")&&p.lessee==null&&p.offer>0);}
+const NPC_OWNERS=["college","estate","crown"];
+function canBuyAny(p){return (p.free===null&&p.lessee==null)||(NPC_OWNERS.includes(p.free)&&p.lessee==null&&p.offer>0);}
 function priceFor(hi,p){
   if(p.free===null)return plotTotal(p);
   if(p.free==="college")return plotTotal(p)*.5*(G.houses[hi].head.trait==="学者肌"?.7:1);
@@ -665,10 +709,10 @@ async function yearlyProcess(){
   for(const p of G.plots){
     if(p.lessee!=null&&p.leaseEnd!=null&&G.year>=p.leaseEnd){
       const who=p.lessee;
-      if(typeof who==="number")addLog(`${G.houses[who].name}の${CITIES[p.city].name}のリースが満期になり、土地と建物は${typeof p.free==="number"?G.houses[p.free].name:p.free==="college"?"カレッジ":"大地主"}に戻った。`);
+      if(typeof who==="number")addLog(`${G.houses[who].name}の${CITIES[p.city].name}のリースが満期になり、土地と建物は${typeof p.free==="number"?G.houses[p.free].name:p.free==="college"?"カレッジ":p.free==="crown"?"王室":"大地主"}に戻った。`);
       if(typeof p.free==="number"&&who==="tenant")addLog(`${G.houses[p.free].name}が昔貸した${CITIES[p.city].name}の99年リースが満期に。建物ごと戻ってきた！`);
       p.lessee=null;p.leaseEnd=null;p.groundRent=0;
-      if(p.free==="college"||p.free==="estate")p.offer=99;
+      if(NPC_OWNERS.includes(p.free))p.offer=99;
     }
     const r=rentOf(p);
     if(typeof p.lessee==="number"){inc[p.lessee]+=r;G.houses[p.lessee].cash-=p.groundRent;if(typeof p.free==="number")inc[p.free]+=p.groundRent;}
@@ -848,7 +892,7 @@ function render(){
     cityAt(h.pos)?`${CITIES[cityAt(h.pos)].name}にいます。この都市の区画を売買・建設できます。終わったら「年を終える」。`:`${placeName(h.pos)}にいます。都市ではないので売買はできません。「年を終える」で次の年へ。`;
 }
 function ownerLabel(p){
-  const nm=x=>typeof x==="number"?`<span style="color:${G.houses[x].color};font-weight:700">${G.houses[x].name}</span>`:x==="college"?"カレッジ":x==="estate"?"大地主":x==="tenant"?"借り手":"";
+  const nm=x=>typeof x==="number"?`<span style="color:${G.houses[x].color};font-weight:700">${G.houses[x].name}</span>`:x==="college"?"カレッジ":x==="estate"?"大地主":x==="crown"?"👑王室（クラウン・エステート）":x==="tenant"?"借り手":"";
   if(p.free===null&&p.lessee==null)return "売り出し中（フリーホールド）";
   let s="土地："+nm(p.free);
   if(p.lessee!=null)s+=`<br>リース：${nm(p.lessee)}（残り${remain(p)}年）`;
@@ -885,6 +929,10 @@ function renderCity(){
     kirkwall:"🥃 オークニー諸島の中心の町。1798年に蒸溜所ができる。",
     tobermory:"🥃 マル島のカラフルな港町。1798年に蒸溜所ができる。",
     oban:"🥃 1794年に蒸溜所ができ、そのまわりに町が育っていく。",
+    windsor:"🏰 ウィンザー城がある王室の町。区画の一部は王室の土地で、リースでしか手に入らない。",
+    balmoral:"🦌 ディー川沿いの静かな谷。のちにヴィクトリア女王とアルバート公がここに城を構える。",
+    cowes:"⛵ ワイト島のヨットの町。近くにのちのヴィクトリア女王の離宮オズボーン・ハウスができる。",
+    kingslynn:"🌾 近くのサンドリンガムに、のちに王太子（エドワード7世）の屋敷ができる。",
     portsmouth:"⚓ イギリス海軍の母港。戦争の時代は景気が良いが、平和になると仕事が減る。"};
   if(NOTE[c])html+=`<div class="hint">${NOTE[c]}</div>`;
   if(!here)html+=`<div class="hint">${G.phase==="act"?"ここは今いる都市ではないので、見るだけです。":"移動して都市に止まると、その都市で売買・建設ができます。"}</div>`;
@@ -928,12 +976,14 @@ async function act(a,pid,t){
   render();
 }
 function renderHouses(){
-  $("houses").innerHTML=G.houses.map((h,hi)=>`<div class="house" style="border-color:${h.color}">
+  $("houses").innerHTML=`<div class="house" style="border-color:var(--gold);grid-column:1/-1"><div class="hn" style="color:var(--gold)">👑 王室（ハノーヴァー朝）</div>
+    <div>国王：${monarch()}　・のちのウィンザー家、エリザベス2世へつながる家系　<button class="ghost" id="bLin" style="padding:2px 8px;font-size:12px">家系図を見る</button></div></div>`+G.houses.map((h,hi)=>`<div class="house" style="border-color:${h.color}">
     <div class="hn" style="color:${h.color}">${{aristo:"🎩",middle:"💼",builder:"🔨",immig:"🧵"}[h.bg]} ${h.name}${h.cpu?"":"（あなた）"}${h.alive?"":"・破産"}</div>
     <div>${h.bgName}・${h.gen}代目</div>
     <div>当主 ${h.head.name}（${h.head.age}歳・${h.head.trait}）</div>
     <div>総資産 ${fmt(worth(hi))}（出発時の${(worth(hi)/Math.max(1,h.startWorth)).toFixed(1)}倍）</div>
     <div>いる所 ${placeName(h.pos)}</div></div>`).join("");
+  $("bLin").onclick=showLineage;
 }
 function renderMine(){
   const h=me();const lim=creditLimit(0);
