@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英国不動産王朝 1770 — 試作版 v0.1</title>
+<style>
+:root{
+  --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
+  --sea:#cfe0e8; --land:#e9e0c9; --accent:#8a3b2e; --gold:#b8892f; --green:#4f7a4a;
+  --p0:#c0392b; --p1:#2c6fb7; --p2:#3f8f4f; --p3:#8e5aa8;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button{font-family:inherit;font-size:14px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;padding:7px 12px}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.4;cursor:not-allowed}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 16px;background:#3b2f25;color:#f4e9d2}
+header h1{font-size:17px;margin:0 8px 0 0;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;letter-spacing:.05em}
+header .stat{font-size:13px;opacity:.95}
+header .stat b{color:#ffd98a;font-size:15px}
+main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:12px;padding:12px;max-width:1300px;margin:0 auto}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h2{font-size:15px;margin:0 0 8px;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif}
+#map svg{width:100%;height:auto;display:block;background:var(--sea);border-radius:8px}
+.city-node{cursor:pointer}
+.city-node circle.base{fill:#fff;stroke:#5b4a3a;stroke-width:2}
+.city-node.reach circle.base{fill:#ffe9a8;stroke:var(--gold);stroke-width:3}
+.city-node.sel circle.base{stroke:var(--accent);stroke-width:4}
+.city-node text{font-size:11px;fill:#2b2620;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.edge{stroke:#8d7b63;stroke-width:1.5;stroke-dasharray:3 3}
+.edge.sea{stroke:#5d8aa8}
+.rail{stroke:#3b2f25;stroke-width:3;stroke-dasharray:none}
+.turnbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.dice{font-size:26px;min-width:36px;text-align:center}
+.hint{font-size:12px;color:var(--muted)}
+.city-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.ind{font-size:12px;color:var(--muted)}
+.plots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+@media(max-width:520px){.plots{grid-template-columns:repeat(2,1fr)}}
+.plot{position:relative;border-radius:8px;padding:8px;background:linear-gradient(160deg,#efe6cf,#e2d5b5);border:2px solid #cdbd99;min-height:150px;display:flex;flex-direction:column;gap:4px}
+.plot .iso{height:58px;display:flex;align-items:flex-end;justify-content:center;font-size:40px;line-height:1;
+  background:linear-gradient(180deg,transparent 55%,rgba(90,70,40,.15) 55%);border-radius:6px;transform:perspective(200px) rotateX(8deg)}
+.plot .nm{font-weight:700;font-size:12px}
+.plot .val{font-size:12px}
+.plot .own{font-size:11px;color:var(--muted)}
+.plot .acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.plot .acts button{font-size:11px;padding:4px 6px}
+.plot.mine{box-shadow:0 0 0 3px var(--p0) inset}
+.badge{display:inline-block;font-size:10px;padding:1px 5px;border-radius:8px;background:#fff;border:1px solid var(--line);margin-right:3px}
+.houses{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.houses{grid-template-columns:1fr}}
+.house{border-left:6px solid;padding:6px 8px;background:#fff;border-radius:6px;font-size:12px}
+.house .hn{font-weight:700;font-size:13px}
+.log{max-height:220px;overflow:auto;font-size:12px;line-height:1.55}
+.log div{border-bottom:1px dotted var(--line);padding:2px 0}
+.log .y{color:var(--accent);font-weight:700;margin-right:4px}
+.modal-bg{position:fixed;inset:0;background:rgba(30,20,10,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal{background:var(--paper);border-radius:12px;max-width:560px;width:100%;padding:18px;max-height:90vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.modal h3{margin:0 0 8px;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif}
+.modal .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bg-choice{display:grid;gap:8px;margin-top:10px}
+.bg-choice button{text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);padding:10px}
+.bg-choice button:hover{border-color:var(--accent)}
+.bg-choice .stars{color:var(--gold)}
+.ev{border-left:4px solid var(--gold);padding:6px 10px;margin:8px 0;background:#fff;border-radius:4px}
+.ev b{display:block}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:14px}
+table.res{width:100%;border-collapse:collapse;font-size:13px}
+table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-align:left}
+</style>
+</head>
+<body>
+<header>
+  <h1>英国不動産王朝 1770</h1>
+  <span class="stat">年 <b id="hYear">1770</b></span>
+  <span class="stat">時代 <b id="hEra"></b></span>
+  <span class="stat">移動 <b id="hMove"></b></span>
+  <span class="stat">金利 <b id="hRate"></b></span>
+  <span class="stat">所持金 <b id="hCash"></b></span>
+  <span class="stat">総資産 <b id="hWorth"></b></span>
+</header>
+<main>
+  <section>
+    <div class="card" id="map">
+      <h2>イギリス全図</h2>
+      <svg id="svg" viewBox="0 0 400 560"></svg>
+      <div class="turnbar">
+        <button id="btnRoll">サイコロを振る</button>
+        <span class="dice" id="dice"></span>
+        <button class="ghost" id="btnStay">ここに留まる</button>
+        <button id="btnEnd">年を終える</button>
+      </div>
+      <div class="hint" id="turnHint"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>各家の状況</h2>
+      <div class="houses" id="houses"></div>
+    </div>
+  </section>
+  <section>
+    <div class="card" id="cityPanel"></div>
+    <div class="card" style="margin-top:12px">
+      <h2>わが家の操作</h2>
+      <div id="myPanel"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>年代記</h2>
+      <div class="log" id="log"></div>
+    </div>
+  </section>
+</main>
+<footer>試作版 v0.1 ・ jtecpc.co.uk November 2026</footer>
+<div id="modalRoot"></div>
+
+<script>
+"use strict";
+// ================= データ =================
+const START=1770, END=1870;
+const CITIES={
+  glasgow:{name:"グラスゴー",x:160,y:185,base:250,rail:1831,lx:-64,ly:4},
+  edinburgh:{name:"エディンバラ",x:215,y:175,base:300,rail:1842},
+  belfast:{name:"ベルファスト",x:95,y:245,base:150,rail:1839},
+  manchester:{name:"マンチェスター",x:238,y:322,base:200,rail:1830},
+  oxford:{name:"オックスフォード",x:262,y:440,base:300,rail:1844,lx:-46,ly:-15},
+  london:{name:"ロンドン",x:318,y:455,base:600,rail:1836,lx:-22,ly:24},
+  bath:{name:"バース",x:210,y:462,base:400,rail:1840},
+  whitstable:{name:"ウィスタブル",x:365,y:452,base:150,rail:1830,lx:-40,ly:-16},
+};
+const EDGES=[["glasgow","edinburgh",1],["glasgow","belfast",2,1],["glasgow","manchester",4],["edinburgh","manchester",4],
+  ["belfast","manchester",3,1],["manchester","oxford",3],["manchester","bath",4],["oxford","london",1],["oxford","bath",2],
+  ["bath","london",3],["london","whitstable",1]];
+// 地場産業の盛衰（年:係数）
+const IND={
+  london:{name:"金融・商業",pts:[[1770,1.0],[1820,1.3],[1870,1.8]]},
+  oxford:{name:"大学・出版",pts:[[1770,1.0],[1870,1.3]]},
+  bath:{name:"温泉保養地",pts:[[1770,1.5],[1800,1.7],[1820,1.1],[1850,0.9],[1870,1.0]]},
+  whitstable:{name:"オイスター",pts:[[1770,0.8],[1829,0.9],[1835,1.4],[1860,1.8],[1870,1.7]]},
+  manchester:{name:"綿工業",pts:[[1770,0.8],[1800,1.4],[1830,1.9],[1860,2.2],[1862,1.2],[1865,1.3],[1867,1.9],[1870,2.0]]},
+  glasgow:{name:"タバコ貿易→造船",pts:[[1770,1.6],[1775,1.6],[1777,0.9],[1800,1.0],[1840,1.4],[1870,1.9]]},
+  edinburgh:{name:"法律・銀行・出版",pts:[[1770,1.2],[1820,1.5],[1870,1.6]]},
+  belfast:{name:"リネン→造船",pts:[[1770,0.7],[1820,1.0],[1850,1.4],[1861,1.6],[1870,1.9]]},
+};
+function factoryName(c,y){
+  return {london:"商館",oxford:"大学出版の印刷所",bath:"温泉宿",whitstable:"オイスター養殖場",manchester:"綿紡績工場",
+    glasgow:y<1800?"タバコ倉庫":"造船所",edinburgh:"出版社",belfast:y<1860?"リネン工場":"造船所"}[c];
+}
+function factoryIcon(c,y){
+  return {london:"🏦",oxford:"📚",bath:"🏨",whitstable:"🦪",manchester:"🏭",glasgow:y<1800?"📦":"⚓",edinburgh:"📰",belfast:y<1860?"🧵":"⚓"}[c];
+}
+const BTYPES={
+  house:{name:"タウンハウス",icon:"🏠",cost:300,yield:.07,anchor:0},
+  terrace:{name:"労働者住宅",icon:"🏘️",cost:450,yield:.09,anchor:0,ind:true},
+  shop:{name:"商店・市場",icon:"🏪",cost:350,yield:.08,anchor:.05},
+  factory:{name:"工場",icon:"🏭",cost:800,yield:.12,anchor:.10,ind:true},
+  bath:{name:"浴場",icon:"♨️",cost:600,yield:.065,anchor:.20},
+  station:{name:"駅",icon:"🚉",cost:1500,yield:.05,anchor:.30},
+};
+const BACKGROUNDS=[
+  {id:"aristo",name:"地主貴族",family:"ハートウェル家",stars:1,cash:1500,ltv:.6,buildMult:1.1,estate:150,city:"london",
+    desc:"ロンドンにタウンハウス2軒と地方の農地を持つ。現金は少なめ。限嗣相続で土地を守れる。"},
+  {id:"middle",name:"中産階級（商人）",family:"ブレイク家",stars:2,cash:2500,ltv:.6,buildMult:1.0,estate:0,city:"london",
+    desc:"土地はないが現金と信用がある。一番バランスが良い。"},
+  {id:"builder",name:"職人・ビルダー",family:"ダッジ家",stars:3,cash:500,ltv:.3,buildMult:.55,estate:0,city:"bath",trade:60,
+    desc:"お金はほとんどないが、自分の手で建てるので建設費が約半分。大工仕事の手間賃が毎年入る。ジョージ王朝時代のバースから出発。"},
+  {id:"immig",name:"移民の家族（ユグノーの絹織物職人）",family:"デュボワ家",stars:4,cash:400,ltv:.15,buildMult:1.0,estate:0,city:"london",trade:50,
+    desc:"フランスから逃れてきた家系。信用履歴がなく借りにくいが、絹織物の商いで毎年少し稼げる。世代を重ねると信用が上がる。"},
+];
+const TRAITS={
+  "堅実":"特になし。安定している",
+  "商才":"家賃・事業収入+15%",
+  "浪費家":"毎年、現金の1割を使ってしまう",
+  "建築好き":"建設費-15%",
+  "学者肌":"カレッジのリースが3割安い",
+  "博打好き":"毎年、現金が大きく増減する",
+};
+const GOOD_TRAITS=["商才","建築好き","学者肌","堅実"];
+const ALL_TRAITS=Object.keys(TRAITS);
+const FIRST=["ジョージ","ウィリアム","ジョン","トマス","ヘンリー","エドワード","チャールズ","ジェームズ","アーサー","フレデリック","ロバート","リチャード"];
+const COLORS=["var(--p0)","var(--p1)","var(--p2)","var(--p3)"];
+
+// ================= 状態 =================
+let G=null;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const ri=(a,b)=>Math.floor(rnd(a,b+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=n=>"£"+Math.round(n).toLocaleString();
+
+function interp(pts,y){
+  if(y<=pts[0][0])return pts[0][1];
+  for(let i=1;i<pts.length;i++){if(y<=pts[i][0]){const[a,va]=pts[i-1],[b,vb]=pts[i];return va+(vb-va)*(y-a)/(b-a);}}
+  return pts[pts.length-1][1];
+}
+function indF(c){return interp(IND[c].pts,G.year)*(G.mods.city[c]||1);}
+function cityCostF(c){return .7+CITIES[c].base/1000;}
+function anchorSum(c){
+  let s=0;
+  for(const p of G.plots)if(p.city===c&&p.b&&!p.ruined)s+=BTYPES[p.b].anchor;
+  if(c==="oxford")s+=.25+(G.year-START)*.001;
+  if(c==="bath")s+=G.year<1820?.3:.15;
+  return Math.min(s,1.2);
+}
+function landValue(p){
+  return CITIES[p.city].base*indF(p.city)*p.loc*(1+anchorSum(p.city))*G.mods.market;
+}
+function bldgValue(p){
+  if(!p.b)return 0;
+  const t=BTYPES[p.b];
+  let v=t.cost*cityCostF(p.city)*(t.ind?indF(p.city):Math.sqrt(indF(p.city)));
+  return v;
+}
+function plotTotal(p){return landValue(p)+bldgValue(p);}
+function rentOf(p){
+  if(!p.b)return 0;
+  const t=BTYPES[p.b];
+  let r=t.cost*cityCostF(p.city)*t.yield*(t.ind?indF(p.city):Math.sqrt(indF(p.city)))*(1+anchorSum(p.city)*.4);
+  if(p.b==="bath")r*=G.mods.bath;
+  if(p.b==="factory"&&(p.city==="glasgow"||p.city==="belfast")&&G.year>=1868)r*=1.4; // 明治日本からの注文
+  r*=G.mods.rent[p.city]||1;
+  return r;
+}
+function leaseFactor(r){return r<=0?0:r>=80?.9:.9*Math.pow(r/80,1.3);}
+function remain(p){return p.leaseEnd?p.leaseEnd-G.year:0;}
+// あるhouseにとっての区画の評価額
+function valueFor(p,hi){
+  if(p.lessee===hi)return plotTotal(p)*leaseFactor(remain(p));
+  if(p.free===hi){
+    if(p.lessee!=null)return p.groundRent*15+plotTotal(p)*Math.pow(.97,remain(p));
+    return plotTotal(p);
+  }
+  return 0;
+}
+function worth(hi){
+  const h=G.houses[hi];let w=h.cash-h.debt;
+  for(const p of G.plots)w+=valueFor(p,hi);
+  return w;
+}
+function creditLimit(hi){
+  const h=G.houses[hi];
+  return Math.max(0,(worth(hi)+h.debt)*h.ltv-h.debt);
+}
+function era(){return G.year<1790?"馬車の時代":G.year<1830?"運河の時代":"鉄道の時代";}
+function speed(){return G.year<1790?1:G.year<1830?1.4:2.2;}
+
+// ================= 初期化 =================
+function newGame(bgIdx,step){
+  G={year:START,step,turn:0,phase:"roll",dice:0,reach:{},sel:null,log:[],
+     mods:{market:1,city:{},rent:{},bath:1,rate:.05,bathSubsidy:false,incomeTax:0},
+     firedEvents:{},timed:[],houses:[],plots:[],over:false};
+  const order=[bgIdx,...[0,1,2,3].filter(i=>i!==bgIdx)];
+  order.forEach((b,i)=>{
+    const B=BACKGROUNDS[b];
+    G.houses.push({bg:B.id,bgName:B.name,name:B.family,color:COLORS[i],cpu:i>0,cash:B.cash,debt:0,ltv:B.ltv,
+      buildMult:B.buildMult,estate:B.estate,trade:B.trade||0,city:B.city,gen:1,
+      head:{name:pick(FIRST),age:ri(30,40),trait:i===0?"堅実":pick(ALL_TRAITS)},
+      edu:false,entail:false,alive:true,startWorth:0,peakLand:0});
+  });
+  let id=0;
+  for(const c in CITIES){
+    for(let k=0;k<6;k++){
+      const p={id:id++,city:c,k,loc:[1.3,1.15,1.0,.95,.85,.75][k],b:null,free:null,lessee:null,leaseEnd:null,groundRent:0,offer:0};
+      if(c==="oxford"&&k<3){p.free="college";p.offer=99;}
+      if((c==="london"&&k===1)||(c==="bath"&&k===2)||(c==="edinburgh"&&k===3)){p.free="estate";p.b="house";p.offer=ri(25,60);}
+      G.plots.push(p);
+    }
+  }
+  // 貴族の初期資産
+  G.houses.forEach((h,hi)=>{
+    if(h.bg==="aristo"){
+      const ps=G.plots.filter(p=>p.city==="london"&&p.free==null).slice(0,2);
+      ps.forEach(p=>{p.free=hi;p.b="house";});
+    }
+  });
+  G.houses.forEach((h,hi)=>h.startWorth=worth(hi));
+  addLog(`${G.houses[0].name}（${G.houses[0].bgName}）の物語が始まる。当主は${G.houses[0].head.name}（${G.houses[0].head.age}歳・${G.houses[0].head.trait}）。`);
+  runEvents(START,START);
+  render();
+}
+
+// ================= ログ・モーダル =================
+function addLog(t){G.log.unshift({y:G.year,t});if(G.log.length>300)G.log.pop();}
+function modal(html,buttons){
+  return new Promise(res=>{
+    const root=document.getElementById("modalRoot");
+    root.innerHTML=`<div class="modal-bg"><div class="modal">${html}<div class="row" id="mbtns"></div></div></div>`;
+    const box=document.getElementById("mbtns");
+    (buttons||[{label:"OK",v:true}]).forEach(b=>{
+      const el=document.createElement("button");el.textContent=b.label;if(b.ghost)el.className="ghost";
+      el.onclick=()=>{root.innerHTML="";res(b.v);};box.appendChild(el);
+    });
+  });
+}
+
+// ================= 歴史イベント =================
+const EVENTS=[
+  {y:1770,t:"物語の始まり",d:"ジョージ王朝時代。ロンドンでは大地主が広場とタウンハウスを開発し、土地は売らずに99年リースで貸している。バースは上流階級の温泉保養地として最盛期へ。"},
+  {y:1776,t:"アメリカ独立戦争",d:"アメリカとの貿易が止まり、グラスゴーのタバコ商人たちが大打撃を受ける。",f:()=>{}},
+  {y:1790,t:"運河ブーム",d:"各地で運河が掘られ、重い荷物を安く運べるようになった。移動が少し速くなる。"},
+  {y:1793,t:"フランスとの戦争",d:"ナポレオン戦争の時代へ。金利が上がる。",f:()=>{G.mods.rate=.06;}},
+  {y:1799,t:"所得税の導入",d:"戦費のため、初めて所得税がかけられた。収入の1割が税金に。",f:()=>{G.mods.incomeTax=.1;}},
+  {y:1815,t:"戦争終結と穀物法",d:"ナポレオン戦争が終わる。穀物法で輸入穀物が締め出され、地主の農地収入が増える。",f:()=>{G.mods.rate=.05;G.mods.estate=1.2;}},
+  {y:1816,t:"所得税の廃止",d:"戦争が終わり、所得税が廃止された。",f:()=>{G.mods.incomeTax=0;}},
+  {y:1825,t:"1825年恐慌",d:"投機ブームがはじけ、多くの銀行が倒れた。地価が下がり、金利が上がる（3年間）。",f:()=>{G.mods.market=.85;G.mods.rate=.07;G.timed.push({y:1828,f:()=>{G.mods.market=1;G.mods.rate=.05;addLog("恐慌の影響が収まった。");}});}},
+  {y:1830,t:"鉄道の時代",d:"リバプール・マンチェスター鉄道と、カンタベリー・ウィスタブル鉄道が開業。鉄道が来た都市には駅を建てられる。ウィスタブルのオイスターがロンドンの食卓へ。"},
+  {y:1832,t:"コレラの流行",d:"都市でコレラが流行。大都市の家賃収入が今年は2割減る。衛生への関心が高まり、浴場の収入が上がる。",f:()=>{cholera();}},
+  {y:1842,t:"所得税の復活",d:"ピール首相が所得税を復活させた（約3%）。",f:()=>{G.mods.incomeTax=.03;}},
+  {y:1845,t:"鉄道狂時代",d:"鉄道への投機が過熱。地価が一時的に上がる。",f:()=>{G.mods.market=1.1;}},
+  {y:1846,t:"公衆浴場・洗濯場法／穀物法廃止",d:"コレラ対策として、どの都市でも公衆浴場が建てられるようになり、建設費の半分が補助される。一方、穀物法が廃止され、地主の農地収入は下がる。",f:()=>{G.mods.bathSubsidy=true;G.mods.estate=.85;}},
+  {y:1847,t:"鉄道バブル崩壊",d:"鉄道株が暴落。地価が少し下がる。",f:()=>{G.mods.market=.95;G.timed.push({y:1850,f:()=>{G.mods.market=1;}});}},
+  {y:1849,t:"コレラ再流行",d:"再びコレラが流行。大都市の家賃が今年は2割減る。浴場の需要が高まる。",f:()=>{cholera();}},
+  {y:1851,t:"ロンドン万国博覧会",d:"ハイドパークの水晶宮で万博が開かれ、ロンドンの地価が上がる。",f:()=>{G.mods.city.london=1.1;}},
+  {y:1854,t:"コレラ（ブロード・ストリート）",d:"ロンドンでコレラ。スノウ医師が井戸が原因だと突き止めた。ロンドンの家賃が今年は2割減。",f:()=>{G.mods.rent.london=.8;G.timed.push({y:1855,f:()=>{G.mods.rent.london=1;}});}},
+  {y:1857,t:"トルコ風呂ブーム",d:"ヴィクトリア朝の人々の間で豪華なトルコ風呂が大流行。浴場の収入が5割増しに。",f:()=>{G.mods.bath=1.5;}},
+  {y:1858,t:"大悪臭",d:"テムズ川の悪臭で議会も機能停止。下水道の建設が決まり、ロンドンの衛生と地価が改善へ。",f:()=>{G.mods.city.london=1.15;}},
+  {y:1861,t:"アメリカ南北戦争・綿花飢饉",d:"アメリカからの綿花が止まり、マンチェスターの綿工場が止まる。ベルファストではハーランド・アンド・ウルフ造船所が本格始動。"},
+  {y:1863,t:"長州ファイブ",d:"長州藩の5人の若者が密航してロンドンへ。ユニバーシティ・カレッジ・ロンドンで学び、のちに日本の近代化を担う。"},
+  {y:1866,t:"オーバーエンド・ガーニー銀行の破綻",d:"大手の割引銀行が倒産し、金融恐慌に。金利が上がり、地価が下がる（2年間）。",f:()=>{G.mods.rate=.08;G.mods.market=.9;G.timed.push({y:1868,f:()=>{G.mods.rate=.05;G.mods.market=1;}});}},
+  {y:1866,t:"コレラ最後の大流行",d:"ロンドン東部でコレラ。家賃が今年は2割減る。",f:()=>{G.mods.rent.london=.8;G.timed.push({y:1867,f:()=>{G.mods.rent.london=1;}});}},
+  {y:1868,t:"明治維新",d:"日本で明治新政府が誕生。日本から軍艦や鉄道の注文が入り始め、グラスゴーとベルファストの工場（造船所）の収入が4割増しに。"},
+];
+function cholera(){
+  for(const c of ["london","manchester","glasgow","edinburgh"])G.mods.rent[c]=.8;
+  G.mods.bath=Math.max(G.mods.bath,1.3);
+  G.timed.push({y:G.year+1,f:()=>{for(const c of ["london","manchester","glasgow","edinburgh"])G.mods.rent[c]=1;}});
+}
+let pendingEvents=[];
+function runEvents(from,to){
+  const evs=EVENTS.filter(e=>e.y>=from&&e.y<=to&&!G.firedEvents[e.y+e.t]);
+  for(const e of evs){G.firedEvents[e.y+e.t]=1;const save=G.year;G.year=e.y;if(e.f)e.f();G.year=save;addLog(`【${e.t}】${e.d}`);pendingEvents.push(e);}
+}
+
+// ================= 行動 =================
+function me(){return G.houses[0];}
+function buildCost(hi,type,c){
+  const h=G.houses[hi];let m=h.buildMult;if(h.head.trait==="建築好き")m*=.85;
+  let cost=BTYPES[type].cost*cityCostF(c)*m;
+  if(type==="bath"&&G.mods.bathSubsidy)cost*=.5;
+  return cost;
+}
+function canBuildType(type,c){
+  if(type==="station")return G.year>=CITIES[c].rail;
+  if(type==="bath")return G.mods.bathSubsidy||c==="bath"||c==="london";
+  return true;
+}
+function pay(hi,amt){const h=G.houses[hi];h.cash-=amt;}
+function buyFree(hi,p){const v=plotTotal(p);if(G.houses[hi].cash<v)return false;pay(hi,v);p.free=hi;return true;}
+function buyLeasehold(hi,p){
+  const r=p.offer;let v=plotTotal(p)*leaseFactor(r);
+  if(p.free==="college"){v=plotTotal(p)*.5;if(G.houses[hi].head.trait==="学者肌")v*=.7;}
+  if(G.houses[hi].cash<v)return false;
+  pay(hi,v);p.lessee=hi;p.leaseEnd=G.year+r;p.groundRent=landValue(p)*(p.free==="college"?.03:.02);p.offer=0;return true;
+}
+function build(hi,p,type){
+  const c=buildCost(hi,type,p.city);if(G.houses[hi].cash<c)return false;pay(hi,c);p.b=type;return true;
+}
+function sellFree(hi,p){
+  if(G.houses[hi].entail)return false;
+  G.houses[hi].cash+=valueFor(p,hi)*.9;
+  if(p.lessee!=null){p.free="estate";p.offer=0;}else{p.free=null;}
+  return true;
+}
+function leaseOut(hi,p){ // 99年リースを売る
+  const v=plotTotal(p)*.8;G.houses[hi].cash+=v;p.lessee="tenant";p.leaseEnd=G.year+99;p.groundRent=landValue(p)*.02;return v;
+}
+function sellLeasehold(hi,p){
+  G.houses[hi].cash+=valueFor(p,hi)*.9;p.lessee="tenant";return true;
+}
+function borrow(hi,amt){const h=G.houses[hi];amt=Math.min(amt,creditLimit(hi));if(amt<=0)return 0;h.cash+=amt;h.debt+=amt;return amt;}
+function repay(hi,amt){const h=G.houses[hi];amt=Math.min(amt,h.debt,h.cash);h.cash-=amt;h.debt-=amt;return amt;}
+
+// ================= 移動 =================
+function reachable(from,pts){
+  const dist={};dist[from]=0;const q=[from];
+  while(q.length){
+    q.sort((a,b)=>dist[a]-dist[b]);const u=q.shift();
+    for(const [a,b,d] of EDGES){
+      const v=a===u?b:b===u?a:null;if(!v)continue;
+      const nd=dist[u]+d;if(nd<=pts&&(dist[v]===undefined||nd<dist[v])){dist[v]=nd;q.push(v);}
+    }
+  }
+  return dist;
+}
+function rollDice(){
+  G.dice=ri(1,6);G.reach=reachable(me().city,G.dice*speed());G.phase="move";render();
+}
+function moveTo(c){
+  if(G.phase!=="move"||G.reach[c]===undefined)return;
+  me().city=c;G.sel=c;G.phase="act";addLog(`${me().name}は${CITIES[c].name}へ向かった。`);render();
+}
+
+// ================= CPU =================
+function cpuTurn(hi){
+  const h=G.houses[hi];if(!h.alive)return;
+  const reach=reachable(h.city,ri(1,6)*speed());
+  // 行き先：買える区画のある都市で産業の強いところ
+  let best=h.city,bs=-1;
+  for(const c in reach){
+    const cand=G.plots.filter(p=>p.city===c&&canBuyAny(p)&&priceFor(hi,p)<=h.cash+creditLimit(hi)*.5);
+    const s=cand.length?indF(c)*(1+anchorSum(c))+Math.random()*.5:Math.random()*.2;
+    if(s>bs){bs=s;best=c;}
+  }
+  h.city=best;
+  // 行動
+  for(let n=0;n<3;n++){
+    const here=G.plots.filter(p=>p.city===h.city);
+    const empty=here.filter(p=>(p.free===hi&&p.lessee==null||p.lessee===hi)&&!p.b);
+    if(empty.length){
+      const p=empty[0];
+      let type=indF(p.city)>1.3?"factory":indF(p.city)>1.0?"terrace":"house";
+      if(canBuildType("station",p.city)&&!here.some(q=>q.b==="station")&&Math.random()<.4)type="station";
+      if(G.mods.bathSubsidy&&!here.some(q=>q.b==="bath")&&Math.random()<.4)type="bath";
+      if(h.cash<buildCost(hi,type,p.city)&&creditLimit(hi)>buildCost(hi,type,p.city)&&Math.random()<.5)borrow(hi,buildCost(hi,type,p.city)-h.cash+50);
+      if(build(hi,p,type))addLog(`${h.name}が${CITIES[p.city].name}に${BTYPES[type].name}を建てた。`);
+      continue;
+    }
+    const buy=here.filter(canBuyAny).sort((a,b)=>priceFor(hi,a)-priceFor(hi,b));
+    if(buy.length){
+      const p=buy[0],pr=priceFor(hi,p);
+      if(h.cash<pr+100&&creditLimit(hi)>pr&&Math.random()<.4)borrow(hi,pr-h.cash+150);
+      if(h.cash>=pr+50){
+        if(p.free===null){buyFree(hi,p);addLog(`${h.name}が${CITIES[p.city].name}の土地を買った。`);}
+        else{buyLeasehold(hi,p);addLog(`${h.name}が${CITIES[p.city].name}で${remain(p)}年のリースを買った。`);}
+        continue;
+      }
+    }
+    break;
+  }
+  if(h.debt>0&&h.cash>h.debt*.5+300)repay(hi,h.cash-300);
+  if(h.cash<0){ // 現金不足：貴族はリースで売る
+    const mine=G.plots.filter(p=>p.free===hi&&p.lessee==null&&p.b);
+    if(mine.length){const v=leaseOut(hi,mine[0]);addLog(`${h.name}は資金繰りのため${CITIES[mine[0].city].name}の家を99年リースで売り、${fmt(v)}を得た。`);}
+  }
+}
+function canBuyAny(p){return (p.free===null&&p.lessee==null)||((p.free==="college"||p.free==="estate")&&p.lessee==null&&p.offer>0);}
+function priceFor(hi,p){
+  if(p.free===null)return plotTotal(p);
+  if(p.free==="college")return plotTotal(p)*.5*(G.houses[hi].head.trait==="学者肌"?.7:1);
+  return plotTotal(p)*leaseFactor(p.offer);
+}
+
+// ================= 年の処理 =================
+async function endYear(){
+  if(G.phase==="roll"){const ok=await modal("<h3>年を終える</h3><p>まだサイコロを振っていません。移動せずに年を終えますか？</p>",[{label:"終える",v:true},{label:"戻る",v:false,ghost:true}]);if(!ok)return;}
+  for(let i=1;i<4;i++)cpuTurn(i);
+  for(let s=0;s<G.step;s++){
+    await yearlyProcess();
+    G.year++;
+    if(G.year>END)break;
+    for(const t of G.timed.filter(t=>t.y<=G.year)){t.f();}
+    G.timed=G.timed.filter(t=>t.y>G.year);
+    runEvents(G.year,G.year);
+  }
+  if(G.year>END){G.year=END;return finish();}
+  if(!me().alive)return finish();
+  G.phase="roll";G.dice=0;G.reach={};
+  render();
+  if(pendingEvents.length){
+    const html=`<h3>${G.year}年の出来事</h3>`+pendingEvents.map(e=>`<div class="ev"><b>${e.y}年　${e.t}</b>${e.d}</div>`).join("");
+    pendingEvents=[];await modal(html);
+  }
+}
+async function yearlyProcess(){
+  // 収入
+  const inc=[0,0,0,0];
+  for(const p of G.plots){
+    // リース満期
+    if(p.lessee!=null&&p.leaseEnd!=null&&G.year>=p.leaseEnd){
+      const who=p.lessee;
+      if(typeof who==="number")addLog(`${G.houses[who].name}の${CITIES[p.city].name}のリースが満期になり、土地と建物は${typeof p.free==="number"?G.houses[p.free].name:p.free==="college"?"カレッジ":"大地主"}に戻った。`);
+      if(typeof p.free==="number"&&who==="tenant")addLog(`${G.houses[p.free].name}が昔貸した${CITIES[p.city].name}の99年リースが満期に。建物ごと戻ってきた！`);
+      p.lessee=null;p.leaseEnd=null;p.groundRent=0;
+      if(p.free==="college"||p.free==="estate")p.offer=99;
+    }
+    const r=rentOf(p);
+    if(typeof p.lessee==="number"){inc[p.lessee]+=r;if(typeof p.free==="number")inc[p.free]+=p.groundRent;}
+    else if(p.lessee==="tenant"){if(typeof p.free==="number")inc[p.free]+=p.groundRent;}
+    else if(typeof p.free==="number")inc[p.free]+=r;
+    if(typeof p.lessee==="number")G.houses[p.lessee].cash-=p.groundRent;
+  }
+  for(let hi=0;hi<4;hi++){
+    const h=G.houses[hi];if(!h.alive)continue;
+    let i=inc[hi];
+    if(h.head.trait==="商才")i*=1.15;
+    i+=h.estate*(G.mods.estate||1)+h.trade;
+    i*=1-G.mods.incomeTax;
+    const living=h.bg==="aristo"?80:h.bg==="middle"?50:25;
+    h.cash+=i-living-h.debt*G.mods.rate;
+    if(h.head.trait==="浪費家"&&h.cash>0)h.cash*=.9;
+    if(h.head.trait==="博打好き")h.cash+=Math.max(-h.cash*.3,rnd(-.25,.3)*Math.max(h.cash,100));
+    if(hi===0)h.lastIncome=i;
+    // 資金ショート→強制売却
+    while(h.cash<0){
+      const own=G.plots.filter(p=>(p.free===hi&&p.lessee==null)||p.lessee===hi);
+      if(!own.length){
+        const lim=creditLimit(hi);
+        if(lim>-h.cash){borrow(hi,-h.cash+20);addLog(`${h.name}は借金で穴埋めした。`);break;}
+        h.alive=false;addLog(`${h.name}は破産した……。`);break;
+      }
+      own.sort((a,b)=>valueFor(a,hi)-valueFor(b,hi));
+      const p=own[0];const v=valueFor(p,hi)*.75;h.cash+=v;
+      if(p.lessee===hi)p.lessee="tenant";else p.free=null;
+      addLog(`${h.name}は借金返済のため${CITIES[p.city].name}の区画を安値（${fmt(v)}）で手放した。`);
+    }
+    // 年齢と死去
+    h.head.age++;
+    const a=h.head.age,pd=a<50?.005:a<60?.03:a<70?.07:.15;
+    if(Math.random()<pd)await succession(hi);
+  }
+  // ランダム出来事（自分）
+  if(Math.random()<.04)await marriageOffer();
+  if(Math.random()<.03)fireEvent();
+}
+function fireEvent(){
+  const mine=G.plots.filter(p=>(p.free===0&&p.lessee==null||p.lessee===0)&&p.b&&p.b!=="station");
+  if(!mine.length)return;
+  const p=pick(mine);p.b=null;
+  addLog(`火事で${me().name}の${CITIES[p.city].name}の建物が焼けてしまった。土地は残っている。`);
+  pendingEvents.push({y:G.year,t:"火事",d:`${CITIES[p.city].name}の建物が焼けてしまった。土地は残っている。`});
+}
+async function marriageOffer(){
+  const h=me();
+  if(h.bg!=="aristo"&&Math.random()<.5){
+    const cost=Math.round(300+h.gen*50);
+    const v=await modal(`<h3>縁談（${G.year}年）</h3><p>家格の高い貴族の家から、跡継ぎとの縁談が来ました。家の信用が上がり、お金を借りやすくなりますが、結婚の支度金${fmt(cost)}がかかります。</p>`,
+      [{label:"受ける",v:true},{label:"断る",v:false,ghost:true}]);
+    if(v){h.cash-=cost;h.ltv=Math.min(.7,h.ltv+.1);addLog(`${h.name}は貴族の家と縁組みした。信用が上がった。`);}
+  }else{
+    const dowry=Math.round(rnd(400,1200));
+    const v=await modal(`<h3>縁談（${G.year}年）</h3><p>裕福な商人の家から、持参金${fmt(dowry)}つきの縁談が来ました。${h.bg==="aristo"?"貴族の家としては家格が少し下がる、と陰口を言われるかもしれません。":""}</p>`,
+      [{label:"受ける",v:true},{label:"断る",v:false,ghost:true}]);
+    if(v){h.cash+=dowry;addLog(`${h.name}は商人の家と縁組みし、持参金${fmt(dowry)}を得た。`);}
+  }
+}
+async function succession(hi){
+  const h=G.houses[hi];const old=h.head;
+  const kids=ri(1,4);
+  let trait=h.edu?pick(GOOD_TRAITS):pick(ALL_TRAITS);
+  const heir={name:pick(FIRST),age:ri(22,34),trait};
+  let mode="primo";
+  if(hi===0){
+    const opts=[{label:"長子相続（長男にすべて継がせる）",v:"primo"},{label:"分割相続（子ども全員で分ける）",v:"split"}];
+    if(h.bg==="aristo")opts.push({label:"限嗣相続（土地を売れなくして守る）",v:"entail"});
+    mode=await modal(`<h3>当主の死去（${G.year}年）</h3><p>当主${old.name}が${old.age}歳で亡くなりました。子どもは${kids}人。跡継ぎは${heir.name}（${heir.age}歳・<b>${heir.trait}</b>：${TRAITS[heir.trait]}）です。</p>
+      <p>財産をどう相続させますか？</p><p class="hint">長子相続：家の財産はまとまるが、兄弟は何ももらえない。<br>分割相続：兄弟に公平だが、土地も現金も${kids}人で分けるので家は小さくなる。${h.bg==="aristo"?"<br>限嗣相続：この世代は土地を売れなくなるが、浪費家の当主でも土地は失われない。":""}</p>`,opts);
+  }else{
+    mode=h.bg==="aristo"?"primo":(Math.random()<.7?"primo":"split");
+  }
+  h.head=heir;h.gen++;h.edu=false;h.entail=mode==="entail";
+  if(h.bg==="immig")h.ltv=Math.min(.6,h.ltv+.12); // 信用履歴ができてくる
+  if(mode==="split"&&kids>1){
+    h.cash=h.cash/kids;
+    const own=G.plots.filter(p=>p.free===hi||p.lessee===hi);
+    let lost=0;
+    for(const p of own){if(Math.random()<(kids-1)/kids){lost++;if(p.lessee===hi)p.lessee="tenant";else p.free=null;}}
+    addLog(`${h.name}の${old.name}が死去。${kids}人で分割相続し、区画${lost}つと現金の大半が兄弟に渡った。新当主は${heir.name}（${heir.trait}）。`);
+  }else{
+    addLog(`${h.name}の${old.name}が死去。${mode==="entail"?"限嗣相続":"長子相続"}で${heir.name}（${heir.trait}）が家を継いだ。`);
+  }
+}
+
+// ================= 終了 =================
+function finish(){
+  G.over=true;render();
+  const rows=G.houses.map((h,hi)=>({h,w:worth(hi),r:worth(hi)/Math.max(1,h.startWorth)}));
+  const byR=[...rows].sort((a,b)=>b.r-a.r);
+  const aristoW=rows.find(x=>x.h.bg==="aristo").w;
+  const my=rows[0];
+  let title="";
+  if(my.h.bg!=="aristo"&&my.w>aristoW)title="🏆 称号「成り上がり」— 地主貴族の家を追い抜きました！";
+  else if(my.h.bg==="aristo"&&byR[0]===my)title="🏆 称号「不動の大地主」— 家を守りきりました。";
+  const html=`<h3>${G.year}年　物語の結末</h3>
+   <p>${me().alive?"100年が過ぎました。":"あなたの家は破産してしまいました……。"}順位は「出発時からの資産の伸び」で決まります。</p>
+   <table class="res"><tr><th>順位</th><th>家</th><th>出自</th><th>総資産</th><th>伸び</th><th>世代</th></tr>
+   ${byR.map((x,i)=>`<tr><td>${i+1}</td><td style="color:${x.h.color};font-weight:700">${x.h.name}${x.h.cpu?"":"（あなた）"}</td><td>${x.h.bgName}</td><td>${fmt(x.w)}</td><td>${x.r.toFixed(1)}倍</td><td>${x.h.gen}代</td></tr>`).join("")}
+   </table><p style="font-weight:700;margin-top:10px">${title}</p>`;
+  modal(html,[{label:"もう一度遊ぶ",v:1}]).then(()=>start());
+}
+
+// ================= 描画 =================
+function render(){
+  const h=me();
+  $("hYear").textContent=G.year;$("hEra").textContent=era();$("hMove").textContent=["馬車","運河・馬車","鉄道"][G.year<1790?0:G.year<1830?1:2];
+  $("hRate").textContent=(G.mods.rate*100).toFixed(0)+"%";$("hCash").textContent=fmt(h.cash);$("hWorth").textContent=fmt(worth(0));
+  renderMap();renderCity();renderHouses();renderMine();renderLog();
+  $("btnRoll").disabled=G.phase!=="roll"||G.over;
+  $("btnStay").disabled=G.phase!=="move";
+  $("btnEnd").disabled=G.over;
+  $("dice").textContent=G.dice?["","⚀","⚁","⚂","⚃","⚄","⚅"][G.dice]:"";
+  $("turnHint").textContent=G.phase==="roll"?"サイコロを振って移動しましょう。":G.phase==="move"?`移動力 ${(G.dice*speed()).toFixed(1)}。黄色の都市へ移動できます。`:`${CITIES[h.city].name}にいます。この都市の区画を売買・建設できます。終わったら「年を終える」。`;
+}
+const $=id=>document.getElementById(id);
+function renderMap(){
+  const svg=$("svg");
+  let s=`<path d="M175,30 L215,20 L255,40 L250,80 L230,105 L255,130 L250,160 L232,178 L252,205 L246,245 L266,282 L282,330 L300,372 L330,402 L378,440 L382,470 L356,494 L300,505 L250,510 L205,520 L160,540 L138,530 L180,500 L196,478 L170,460 L186,430 L176,400 L196,370 L206,332 L192,300 L202,272 L176,250 L186,222 L160,202 L134,190 L146,160 L130,130 L150,100 L140,70 L160,50 Z" fill="var(--land)" stroke="#a89670"/>
+  <path d="M40,222 L90,202 L122,222 L116,270 L104,320 L80,360 L40,372 L15,332 L20,272 Z" fill="var(--land)" stroke="#a89670"/>`;
+  for(const [a,b,d,sea] of EDGES){
+    const A=CITIES[a],B=CITIES[b];const rail=G.year>=Math.max(A.rail,B.rail)&&!sea;
+    s+=`<line class="edge ${sea?"sea":""} ${rail?"rail":""}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`;
+    s+=`<text x="${(A.x+B.x)/2+4}" y="${(A.y+B.y)/2-3}" font-size="9" fill="#6b5a45">${d}</text>`;
+  }
+  for(const c in CITIES){
+    const C=CITIES[c];const reach=G.phase==="move"&&G.reach[c]!==undefined&&c!==me().city;
+    s+=`<g class="city-node ${reach?"reach":""} ${G.sel===c?"sel":""}" data-c="${c}"><circle class="base" cx="${C.x}" cy="${C.y}" r="11"/>
+    <text x="${C.x+(C.lx??13)}" y="${C.y+(C.ly??4)}">${C.name}</text></g>`;
+  }
+  G.houses.forEach((h,i)=>{if(!h.alive)return;const C=CITIES[h.city];const dx=[-6,6,-6,6][i],dy=[-6,-6,6,6][i];
+    s+=`<circle cx="${C.x+dx}" cy="${C.y+dy}" r="5" fill="${h.color}" stroke="#fff" stroke-width="1.5" pointer-events="none"/>`;});
+  svg.innerHTML=s;
+  svg.querySelectorAll(".city-node").forEach(g=>g.onclick=()=>{
+    const c=g.dataset.c;
+    if(G.phase==="move"&&G.reach[c]!==undefined)moveTo(c);else{G.sel=c;render();}
+  });
+}
+function ownerLabel(p){
+  const nm=x=>typeof x==="number"?`<span style="color:${G.houses[x].color};font-weight:700">${G.houses[x].name}</span>`:x==="college"?"カレッジ":x==="estate"?"大地主":x==="tenant"?"借り手":"";
+  if(p.free===null&&p.lessee==null)return "売り出し中（フリーホールド）";
+  let s="土地："+nm(p.free);
+  if(p.lessee!=null)s+=`<br>リース：${nm(p.lessee)}（残り${remain(p)}年）`;
+  else if(p.offer)s+=`<br>リース売り出し（${p.offer}年）`;
+  return s;
+}
+function renderCity(){
+  const c=G.sel||me().city;const C=CITIES[c];const here=me().city===c&&G.phase==="act"&&!G.over;
+  let html=`<div class="city-head"><h2>${C.name}</h2><span class="ind">地場産業：<b>${IND[c].name}</b>（景気 ${indF(c).toFixed(2)}）・波及効果 +${Math.round(anchorSum(c)*100)}%・鉄道 ${G.year>=C.rail?"開通":C.rail+"年〜"}</span></div>`;
+  if(c==="oxford")html+=`<div class="hint">🎓 大学（買えない核施設）が周りの地価を支えている。カレッジは土地を売らず、99年リースで貸すだけ。</div>`;
+  if(c==="bath")html+=`<div class="hint">♨️ ローマ時代からの温泉（核施設）。${G.year<1820?"上流階級の社交場として大にぎわい。":"保養地の人気はブライトンなど海辺へ移りつつある。"}</div>`;
+  if(!here)html+=`<div class="hint">${G.phase==="act"?"ここは今いる都市ではないので、見るだけです。":"移動したあと、いる都市で売買・建設ができます。"}</div>`;
+  html+=`<div class="plots">`;
+  for(const p of G.plots.filter(p=>p.city===c)){
+    const mine=(p.free===0&&p.lessee==null)||p.lessee===0;
+    const icon=p.b?(p.b==="factory"?factoryIcon(c,G.year):BTYPES[p.b].icon):"🌱";
+    const bname=p.b?(p.b==="factory"?factoryName(c,G.year):BTYPES[p.b].name):"空き地";
+    html+=`<div class="plot ${mine||p.free===0?"mine":""}"><div class="iso">${icon}</div>
+      <div class="nm">${bname}</div>
+      <div class="val">評価 ${fmt(plotTotal(p))}${p.b?` ・年収 ${fmt(rentOf(p))}`:""}</div>
+      <div class="own">${ownerLabel(p)}</div><div class="acts">`;
+    if(here){
+      if(canBuyAny(p)){const pr=priceFor(0,p);html+=`<button data-a="buy" data-p="${p.id}" ${me().cash<pr?"disabled":""}>${p.free===null?"買う":"リースを買う"} ${fmt(pr)}</button>`;}
+      if(mine&&!p.b){
+        for(const t in BTYPES){if(!canBuildType(t,c))continue;const bc=buildCost(0,t,c);
+          html+=`<button data-a="build" data-t="${t}" data-p="${p.id}" ${me().cash<bc?"disabled":""}>${t==="factory"?factoryName(c,G.year):BTYPES[t].name} ${fmt(bc)}</button>`;}
+      }
+      if(p.free===0&&p.lessee==null){
+        html+=`<button class="ghost" data-a="sell" data-p="${p.id}" ${me().entail?"disabled":""}>売る ${fmt(plotTotal(p)*.9)}</button>`;
+        if(p.b)html+=`<button class="ghost" data-a="lease" data-p="${p.id}">99年リースで売る ${fmt(plotTotal(p)*.8)}</button>`;
+      }
+      if(p.lessee===0)html+=`<button class="ghost" data-a="selllh" data-p="${p.id}">リースを売る ${fmt(valueFor(p,0)*.9)}</button>`;
+    }
+    html+=`</div></div>`;
+  }
+  html+=`</div>`;
+  $("cityPanel").innerHTML=html;
+  $("cityPanel").querySelectorAll("button[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a,+b.dataset.p,b.dataset.t));
+}
+async function act(a,pid,t){
+  const p=G.plots[pid];
+  if(a==="buy"){if(p.free===null)buyFree(0,p);else buyLeasehold(0,p);addLog(`${me().name}が${CITIES[p.city].name}の${p.free===0?"土地":"リース"}を手に入れた。`);}
+  if(a==="build"){build(0,p,t);addLog(`${me().name}が${CITIES[p.city].name}に${t==="factory"?factoryName(p.city,G.year):BTYPES[t].name}を建てた。`);}
+  if(a==="sell"){const v=plotTotal(p)*.9;sellFree(0,p);addLog(`${me().name}が${CITIES[p.city].name}の土地を${fmt(v)}で売った。`);}
+  if(a==="lease"){
+    const ok=await modal(`<h3>99年リースで売る</h3><p>土地（フリーホールド）は持ったまま、99年間使う権利を借り手に売ります。いま${fmt(plotTotal(p)*.8)}が入り、毎年少しの地代（約${fmt(landValue(p)*.02)}）を受け取れます。家賃収入はなくなりますが、${G.year+99}年に満期になると建物ごと戻ってきます。</p>`,[{label:"売る",v:true},{label:"やめる",v:false,ghost:true}]);
+    if(ok){const v=leaseOut(0,p);addLog(`${me().name}が${CITIES[p.city].name}の家を99年リースで売り、${fmt(v)}を得た（${G.year+99}年に戻る）。`);}
+  }
+  if(a==="selllh"){const v=valueFor(p,0)*.9;sellLeasehold(0,p);addLog(`${me().name}がリースを${fmt(v)}で売った。`);}
+  render();
+}
+function renderHouses(){
+  $("houses").innerHTML=G.houses.map((h,hi)=>`<div class="house" style="border-color:${h.color}">
+    <div class="hn" style="color:${h.color}">${h.name}${h.cpu?"":"（あなた）"}${h.alive?"":"・破産"}</div>
+    <div>${h.bgName}・${h.gen}代目</div>
+    <div>当主 ${h.head.name}（${h.head.age}歳・${h.head.trait}）</div>
+    <div>総資産 ${fmt(worth(hi))}（出発時の${(worth(hi)/Math.max(1,h.startWorth)).toFixed(1)}倍）</div>
+    <div>いる所 ${CITIES[h.city].name}</div></div>`).join("");
+}
+function renderMine(){
+  const h=me();const lim=creditLimit(0);
+  const own=G.plots.filter(p=>p.free===0||p.lessee===0).length;
+  $("myPanel").innerHTML=`<div>当主：<b>${h.head.name}</b>（${h.head.age}歳）・性格 <span class="badge">${h.head.trait}</span>${TRAITS[h.head.trait]}</div>
+   <div>所持金 ${fmt(h.cash)}　借金 ${fmt(h.debt)}（金利${(G.mods.rate*100).toFixed(0)}%）　借りられる額 ${fmt(lim)}</div>
+   <div>持っている区画 ${own}　${h.estate?`農地収入 ${fmt(h.estate*(G.mods.estate||1))}/年　`:""}${h.trade?`${h.bg==="builder"?"大工仕事の手間賃":"絹織物の商い"} ${fmt(h.trade)}/年　`:""}${h.entail?'<span class="badge">限嗣相続中：土地は売れない</span>':""}</div>
+   <div class="row turnbar">
+    <button id="bBorrow" ${lim<100||G.over?"disabled":""}>£500借りる</button>
+    <button class="ghost" id="bRepay" ${h.debt<=0||h.cash<=0||G.over?"disabled":""}>£500返す</button>
+    <button class="ghost" id="bEdu" ${h.edu||h.cash<300||G.over?"disabled":""}>${h.edu?"跡継ぎの教育済み":"跡継ぎに教育を受けさせる £300"}</button>
+   </div>
+   <div class="hint">教育を受けた跡継ぎは、良い性格（商才・建築好き・学者肌・堅実）になります。</div>`;
+  $("bBorrow").onclick=()=>{const v=borrow(0,500);addLog(`${fmt(v)}を借りた。`);render();};
+  $("bRepay").onclick=()=>{const v=repay(0,500);addLog(`${fmt(v)}を返した。`);render();};
+  $("bEdu").onclick=()=>{h.cash-=300;h.edu=true;addLog(`跡継ぎの教育に£300を使った。`);render();};
+}
+function renderLog(){$("log").innerHTML=G.log.map(l=>`<div><span class="y">${l.y}</span>${l.t}</div>`).join("");}
+
+// ================= 開始画面 =================
+async function start(){
+  pendingEvents=[];
+  const root=$("modalRoot");
+  root.innerHTML=`<div class="modal-bg"><div class="modal">
+   <h3>英国不動産王朝 1770</h3>
+   <p>1770年、ジョージ王朝時代のイギリス。あなたの家は、これから100年、何世代にもわたって土地と建物で財をなせるでしょうか。順位は「出発時からの資産の伸び」で決まります。</p>
+   <label>1ターンの長さ：<select id="stepSel"><option value="1">1年（100ターン）</option><option value="2" selected>2年（50ターン）</option></select></label>
+   <p style="margin-bottom:0">家の出自を選んでください（★が多いほどむずかしい）</p>
+   <div class="bg-choice">${BACKGROUNDS.map((b,i)=>`<button data-i="${i}"><b>${b.family}</b>・${b.name} <span class="stars">${"★".repeat(b.stars)}</span><br><span class="hint">${b.desc}</span></button>`).join("")}</div>
+  </div></div>`;
+  root.querySelectorAll(".bg-choice button").forEach(b=>b.onclick=async()=>{
+    const step=+$("stepSel").value;root.innerHTML="";newGame(+b.dataset.i,step);
+    const html=`<h3>遊び方</h3><p>① サイコロを振って、黄色く光る都市へ移動します（時代が進むと運河・鉄道で遠くまで行けます）。<br>② いる都市で、土地を買う・建物を建てる・99年リースで売る、などができます。<br>③「年を終える」で家賃や地代が入り、ほかの家も動きます。</p>
+     <p>浴場・駅・工場・商店は、まわりの区画の地価を上げる「波及効果」があります。自分が建てると、同じ都市に土地を持つライバルも得をするので、先に周りを押さえるのがコツです。</p>
+     <p>当主はいずれ亡くなり、相続の仕方で家の運命が変わります。</p>`;
+    await modal(html);
+    if(pendingEvents.length){const h=`<h3>${G.year}年</h3>`+pendingEvents.map(e=>`<div class="ev"><b>${e.t}</b>${e.d}</div>`).join("");pendingEvents=[];await modal(h);}
+  });
+}
+$("btnRoll").onclick=rollDice;
+$("btnStay").onclick=()=>{if(G.phase==="move"){G.phase="act";G.sel=me().city;render();}};
+$("btnEnd").onclick=endYear;
+G={year:START,step:1,phase:"roll",dice:0,reach:{},sel:"london",log:[],mods:{market:1,city:{},rent:{},bath:1,rate:.05},houses:[],plots:[],timed:[],firedEvents:{}};
+start();
+</script>
+</body>
+</html>
