@@ -558,7 +558,9 @@ function rollDice(){
 async function moveTo(n){
   if(G.phase!=="move"||!G.ends[n]||G.anim)return;
   const path=G.ends[n];G.anim=true;G.phase="anim";
-  for(const step of path){me().pos=step;renderMap();await new Promise(r=>setTimeout(r,45));}
+  for(const step of path){me().pos=step;const N=NODES[step];
+    if(N.x<view.x+view.w*.1||N.x>view.x+view.w*.9||N.y<view.y+view.h*.1||N.y>view.y+view.h*.9)setView(N.x-view.w/2,N.y-view.h/2,view.w);
+    renderMap();await new Promise(r=>setTimeout(r,45));}
   G.anim=false;G.ends={};
   await landOn(0,n);
   G.phase="act";const c=cityAt(n);if(c)G.sel=c;render();
@@ -792,8 +794,16 @@ function renderMap(){
     s+=`<g class="city-node" data-n="${i}"><circle cx="${N.x.toFixed(1)}" cy="${N.y.toFixed(1)}" r="${end?cr*1.6:cr}" fill="${end?"#ffe9a8":"#fff"}" stroke="${G.sel===N.city?"var(--accent)":uni?"var(--gold)":"#5b4a3a"}" stroke-width="${(end?3:uni?2.2:1.4)*sc}"/>
       <text x="${(N.x+cr+1.5*sc).toFixed(1)}" y="${(N.y+fs*.35).toFixed(1)}" font-size="${fs.toFixed(1)}" stroke-width="${2.5*sc}">${uni?"🎓":""}${C.name}</text></g>`;
   });
-  G.houses.forEach((h,i)=>{if(!h.alive)return;const N=NODES[h.pos];const o=cr*.8,dx=[-o,o,-o,o][i],dy=[-o,-o,o,o][i];
-    s+=`<circle cx="${(N.x+dx).toFixed(1)}" cy="${(N.y+dy).toFixed(1)}" r="${cr*.75}" fill="${h.color}" stroke="#fff" stroke-width="${1.2*sc}" pointer-events="none"/>`;});
+  const ICON={aristo:"🎩",middle:"💼",builder:"🔨",immig:"🧵"};
+  [3,2,1,0].forEach(i=>{const h=G.houses[i];if(!h.alive)return;const N=NODES[h.pos];
+    const big=i===0,z=(big?30:18)*sc;
+    const off=big?0:[0,-1.3,1.3,2.6][i]*z;const x=N.x+off,y=N.y;
+    s+=`<g pointer-events="none">`;
+    if(big)s+=`<circle cx="${x}" cy="${y}" r="${z*.7}" fill="none" stroke="${h.color}" stroke-width="${2*sc}"><animate attributeName="r" values="${z*.5};${z*1.4};${z*.5}" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.6s" repeatCount="indefinite"/></circle>`;
+    s+=`<path d="M${x},${y} l${-z*.55},${-z*1.1} a${z*.62},${z*.62} 0 1,1 ${z*1.1},0 z" fill="${h.color}" stroke="#fff" stroke-width="${(big?1.8:1)*sc}"/>
+      <text x="${x}" y="${y-z*1.25}" font-size="${z*.75}" text-anchor="middle">${ICON[h.bg]}</text>`;
+    if(big)s+=`<text x="${x}" y="${y-z*2.15}" font-size="${z*.62}" text-anchor="middle" font-weight="700" fill="${h.color}" stroke="#fff" stroke-width="${2.5*sc}" paint-order="stroke">あなた</text>`;
+    s+=`</g>`;});
   svg.innerHTML=s;
 }
 function initMapEvents(){
@@ -919,7 +929,7 @@ async function act(a,pid,t){
 }
 function renderHouses(){
   $("houses").innerHTML=G.houses.map((h,hi)=>`<div class="house" style="border-color:${h.color}">
-    <div class="hn" style="color:${h.color}">${h.name}${h.cpu?"":"（あなた）"}${h.alive?"":"・破産"}</div>
+    <div class="hn" style="color:${h.color}">${{aristo:"🎩",middle:"💼",builder:"🔨",immig:"🧵"}[h.bg]} ${h.name}${h.cpu?"":"（あなた）"}${h.alive?"":"・破産"}</div>
     <div>${h.bgName}・${h.gen}代目</div>
     <div>当主 ${h.head.name}（${h.head.age}歳・${h.head.trait}）</div>
     <div>総資産 ${fmt(worth(hi))}（出発時の${(worth(hi)/Math.max(1,h.startWorth)).toFixed(1)}倍）</div>
