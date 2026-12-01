@@ -80,6 +80,7 @@ table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-a
   <span class="stat">年 <b id="hYear">1770</b></span>
   <span class="stat">時代 <b id="hEra"></b></span>
   <span class="stat">移動 <b id="hMove"></b></span>
+  <span class="stat">季節 <b id="hSeason"></b></span>
   <span class="stat">金利 <b id="hRate"></b></span>
   <span class="stat">所持金 <b id="hCash"></b></span>
   <span class="stat">総資産 <b id="hWorth"></b></span>
@@ -90,13 +91,14 @@ table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-a
       <h2>イギリス全図</h2>
       <div class="zoom"><button class="ghost" id="zIn">＋</button><button class="ghost" id="zOut">−</button><button class="ghost" id="zAll">全体</button><button class="ghost" id="zMe">自分の駒へ</button></div>
       <svg id="svg" viewBox="0 0 762 930"></svg>
-      <div class="legend">🔵お金・パラメータが上がる　🔴お金・パラメータが下がる　🟡うわさ（情報）　○都市　🎓大学のある都市　━ 鉄道　┅ 街道　青い線 海路</div>
+      <div class="legend">🔵お金・パラメータが上がる　🔴お金・パラメータが下がる　🟡カード駅　○都市　🎓大学のある都市　━ 鉄道　┅ 街道　青い線 海路</div>
       <div class="turnbar">
         <button id="btnRoll">サイコロを振る</button>
         <span class="dice" id="dice"></span>
         <button id="btnEnd">ターンを終える</button>
       </div>
       <div class="hint" id="turnHint"></div>
+      <div id="cards" style="margin-top:8px"></div>
     </div>
     <div class="card" style="margin-top:12px">
       <h2>各家の状況</h2>
@@ -115,7 +117,7 @@ table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-a
     </div>
   </section>
 </main>
-<footer>試作版 v0.7 ・ jtecpc.co.uk November 2026</footer>
+<footer>試作版 v0.8 ・ jtecpc.co.uk November 2026</footer>
 <div id="modalRoot"></div>
 
 <script>
@@ -226,6 +228,39 @@ const CITY_ROWS=[
  ["balmoral","バルモラル（ロイヤル・ディーサイド）",57.040,-3.230,20,1866,3,"ハイランドの狩猟地",[[1770,.3],[1851,.4],[1856,.9],[1870,1.1]],"狩猟小屋","🦌","",0],
  ["cowes","カウズ（ワイト島）",50.763,-1.298,50,0,3,"ヨット・海辺の保養地",[[1770,.5],[1845,.8],[1855,1.2],[1870,1.4]],"ヨットクラブ","⛵","",0],
  ["kingslynn","キングズ・リン（サンドリンガム）",52.754,0.398,90,1847,3,"港・穀物の取引",[[1770,1],[1870,1.1]],"穀物倉庫","🌾","",0],
+ ["plymouth","プリマス",50.375,-4.143,180,1849,5,"海軍の港・造船",[[1770,1.2],[1815,1.3],[1817,1],[1870,1.3]],"海軍工廠","⚓","",0],
+ ["truro","トゥルーロ",50.263,-5.051,80,1859,3,"錫の取引・大聖堂の町",[[1770,1],[1870,1]],"錫の取引所","⛏️","",0],
+ ["redruth","レッドルース（鉱山地帯）",50.233,-5.226,60,1852,3,"錫・銅の鉱山",[[1770,1],[1830,1.5],[1865,1.4],[1867,.8],[1870,.7]],"鉱山","⛏️","",0],
+ ["penzance","ペンザンス",50.119,-5.537,70,1852,3,"漁港・錫の積み出し",[[1770,.9],[1870,1.1]],"漁港","🐟","",0],
+ ["stives","セント・アイヴス",50.211,-5.480,40,0,3,"イワシ漁",[[1770,.8],[1870,.9]],"イワシの塩漬け場","🐟","",0],
+ ["falmouth","ファルマス",50.153,-5.066,70,1863,3,"郵便船の港",[[1770,1.2],[1850,.9],[1870,1]],"港の倉庫","⚓","",0],
+ ["newquay","ニューキー",50.415,-5.074,20,0,3,"漁港",[[1770,.6],[1870,.7]],"漁港","🐟","",0],
+ ["torquay","トーキー",50.462,-3.525,60,1848,3,"海辺の保養地",[[1770,.5],[1830,.9],[1870,1.4]],"海辺のホテル","🏖️","",0],
+ ["barnstaple","バーンスタプル",51.080,-4.058,60,1854,3,"市場町・陶器",[[1770,.9],[1870,1]],"陶器の窯","🏺","",0],
+ ["salisbury","ソールズベリー",51.069,-1.795,100,1847,3,"大聖堂・市場町",[[1770,1],[1870,1.05]],"市場","🏪","",0],
+ ["hereford","ヘレフォード",52.056,-2.716,80,1853,3,"サイダー・牛",[[1770,1],[1870,1]],"サイダー醸造所","🍏","",0],
+ ["worcester","ウスター",52.193,-2.220,110,1850,3,"陶磁器・ソース",[[1770,1],[1837,1.05],[1870,1.2]],"ソース工場","🫙","",0],
+ ["northampton","ノーサンプトン",52.240,-0.902,110,1845,3,"靴づくり",[[1770,1],[1870,1.4]],"靴工場","👞","",0],
+ ["bedford","ベッドフォード",52.136,-0.467,80,1846,3,"レース・農業",[[1770,1],[1870,1.05]],"市場","🏪","",0],
+ ["ipswich","イプスウィッチ",52.059,1.155,120,1846,4,"港・農業機械",[[1770,1],[1870,1.3]],"農業機械工場","🚜","",0],
+ ["yarmouth","グレート・ヤーマス",52.608,1.729,90,1844,3,"ニシン漁・海辺の保養地",[[1770,1],[1870,1.3]],"ニシンの燻製場","🐟","",0],
+ ["dover","ドーヴァー",51.128,1.313,110,1844,4,"フランスへの港",[[1770,1],[1870,1.3]],"港の倉庫","⚓","",0],
+ ["margate","マーゲイト",51.389,1.386,70,1846,3,"海辺の保養地",[[1770,.9],[1815,1.2],[1870,1.5]],"海辺のホテル","🏖️","",0],
+ ["hastings","ヘイスティングス",50.856,0.573,70,1846,3,"漁港・海辺の保養地",[[1770,.9],[1870,1.3]],"海辺のホテル","🏖️","",0],
+ ["lincoln","リンカーン",53.230,-0.540,100,1846,3,"大聖堂・農業機械",[[1770,.9],[1850,1.1],[1870,1.4]],"農業機械工場","🚜","",0],
+ ["hull","ハル",53.745,-0.336,180,1840,5,"港・捕鯨・漁業",[[1770,1.1],[1830,1.3],[1870,1.6]],"ドック","⚓","ハル大学",1927],
+ ["scarborough","スカーバラ",54.283,-0.400,70,1845,3,"海辺の保養地",[[1770,1],[1845,1.3],[1870,1.5]],"海辺のホテル","🏖️","",0],
+ ["whitby","ウィットビー",54.486,-0.615,60,1836,3,"捕鯨・造船",[[1770,1.1],[1830,.9],[1870,1]],"造船所","⚓","",0],
+ ["middlesbrough","ミドルズブラ",54.574,-1.235,10,1830,3,"製鉄",[[1770,.2],[1830,.6],[1850,1.4],[1870,2]],"製鉄所","🔥","",0],
+ ["sunderland","サンダーランド",54.906,-1.383,120,1836,4,"造船・ガラス",[[1770,1],[1840,1.4],[1870,1.8]],"造船所","⚓","",0],
+ ["bradford","ブラッドフォード",53.796,-1.759,120,1846,4,"羊毛（ウーステッド）",[[1770,.9],[1830,1.5],[1870,1.9]],"毛織物工場","🧶","ブラッドフォード大学",1966],
+ ["harrogate","ハロゲート",53.992,-1.541,60,1848,3,"温泉保養地",[[1770,1],[1870,1.4]],"温泉宿","🏨","",0],
+ ["dumfries","ダンフリース",55.070,-3.605,80,1848,3,"市場町",[[1770,1],[1870,1]],"市場","🏪","",0],
+ ["ayr","エア",55.458,-4.629,80,1840,3,"港・競馬",[[1770,1],[1870,1.1]],"港の倉庫","⚓","",0],
+ ["derry","デリー（ロンドンデリー）",54.997,-7.309,100,1847,4,"シャツ縫製・港",[[1770,.9],[1850,1.2],[1870,1.4]],"シャツ工場","👔","",0],
+ ["bushmills","ブッシュミルズ",55.204,-6.518,25,0,3,"アイリッシュ・ウイスキー",[[1770,.5],[1870,.8]],"ウイスキー蒸溜所","🥃","",0],
+ ["armagh","アーマー",54.349,-6.654,70,1848,3,"リネン・大聖堂",[[1770,1],[1870,1]],"リネン工場","🧵","",0],
+ ["newry","ニューリー",54.176,-6.338,70,1849,3,"運河の港",[[1770,1],[1870,1.05]],"港の倉庫","⚓","",0],
 
 ];
 // 路線 [A, B, 経由地[[緯度,経度]...], 海路, マス数の指定]
@@ -254,13 +289,25 @@ const ROUTES=[
  ["chester","llandudno",[]],["llandudno","bangor",[]],["bangor","holyhead",[]],["bangor","snowdonia",[]],["snowdonia","aberystwyth",[]],
  ["shrewsbury","aberystwyth",[]],["aberystwyth","carmarthen",[]],["carmarthen","swansea",[]],["carmarthen","pembroke",[]],
  ["cardiff","merthyr",[]],
+ ["exeter","plymouth",[]],["exeter","torquay",[]],["torquay","plymouth",[]],["plymouth","truro",[]],["truro","redruth",[]],["redruth","penzance",[]],
+ ["penzance","stives",[]],["stives","redruth",[]],["truro","falmouth",[]],["truro","newquay",[]],["exeter","barnstaple",[]],["barnstaple","taunton",[]],
+ ["winchester","salisbury",[]],["salisbury","bath",[]],["salisbury","dorchester",[]],
+ ["birmingham","worcester",[]],["worcester","gloucester",[]],["worcester","hereford",[]],["hereford","shrewsbury",[]],["hereford","brecon",[]],
+ ["london","bedford",[]],["bedford","northampton",[]],["northampton","leicester",[]],["bedford","cambridge",[]],
+ ["colchester","ipswich",[]],["ipswich","norwich",[]],["norwich","yarmouth",[]],
+ ["canterbury","dover",[]],["canterbury","margate",[]],["whitstable","margate",[]],["brighton","hastings",[]],["hastings","dover",[]],
+ ["lincoln","grantham",[]],["lincoln","doncaster",[]],["york","hull",[]],["hull","lincoln",[]],
+ ["york","scarborough",[]],["scarborough","whitby",[]],["whitby","middlesbrough",[]],["middlesbrough","durham",[]],["durham","sunderland",[]],["sunderland","newcastle",[]],
+ ["leeds","bradford",[]],["leeds","harrogate",[]],["harrogate","york",[]],
+ ["gretna","dumfries",[]],["dumfries","stranraer",[]],["glasgow","ayr",[]],["ayr","stranraer",[]],
+ ["belfast","armagh",[]],["armagh","newry",[]],["newry","belfast",[]],["belfast","bushmills",[]],["bushmills","derry",[]],["derry","armagh",[]],
  ["heathrow","windsor",[]],["windsor","egham",[]],["aberdeen","balmoral",[]],["southampton","cowes",[],1],["portsmouth","cowes",[],1],
  ["peterborough","kingslynn",[]],["kingslynn","norwich",[]],
  ["inverness","fortwilliam",[]],["fortwilliam","oban",[]],["oban","glasgow",[]],["oban","tobermory",[],1],["fortwilliam","kyle",[]],
  ["kyle","portree",[],1],["portree","talisker",[]],["portree","stornoway",[],1],["inverness","ullapool",[]],["ullapool","stornoway",[],1],
  ["inverness","tain",[]],["tain","wick",[]],["wick","thurso",[]],["thurso","kirkwall",[],1],["tarbert","campbeltown",[]],["merthyr","brecon",[]],["brecon","llandrindod",[]],["llandrindod","shrewsbury",[]],["douglas","belfast",[],1],
 ];
-const KM_PER_SQ=8;
+const KM_PER_SQ=5.5;
 // 投影（ロンドン周辺を虫眼鏡のように拡大）
 const KP=100, LON0=-10.8, LAT0=59.0, W=762, H=930;
 function baseXY(lat,lon){return [(lon-LON0)*KP*.6,(LAT0-lat)*KP];}
@@ -448,7 +495,7 @@ function worth(hi){const h=G.houses[hi];let w=h.cash-h.debt;for(const p of G.plo
 function creditLimit(hi){const h=G.houses[hi];const l=h.ltv+P(h,"cred")/500;return Math.max(0,(worth(hi)+h.debt)*l-h.debt);}
 function rateFor(h){return Math.max(.01,G.mods.rate-P(h,"cred")/5000);}
 function era(){return G.year<1790?"馬車の時代":G.year<1830?"運河の時代":"鉄道の時代";}
-function diceCount(){return G.year<1790?2:G.year<1830?3:G.year<1850?4:5;}
+function diceCount(){return G.year<1790?3:G.year<1830?4:G.year<1850?5:6;}
 function cityAt(n){return NODES[n].type==="city"?NODES[n].city:null;}
 function placeName(n){const N=NODES[n];return N.type==="city"?CITIES[N.city].name:`${CITIES[N.between[0]].name}〜${CITIES[N.between[1]].name}間のマス`;}
 
@@ -479,7 +526,7 @@ async function showLineage(){
 
 // ================= 初期化 =================
 function newGame(bgIdx,step){
-  G={year:START,month:0,step,phase:"roll",dice:[],ends:{},sel:null,log:[],anim:false,
+  G={year:START,month:0,seasonM:ri(0,11),step,phase:"roll",dice:[],ends:{},sel:null,log:[],anim:false,
      mods:{market:1,city:{},rent:{},bath:1,rate:.05,bathSubsidy:false,incomeTax:0,estate:1},
      firedEvents:{},timed:[],houses:[],plots:[],over:false};
   const order=[bgIdx,...[0,1,2,3].filter(i=>i!==bgIdx)];
@@ -488,7 +535,7 @@ function newGame(bgIdx,step){
     G.houses.push({bg:B.id,bgName:B.name,name:B.family,color:COLORS[i],cpu:i>0,cash:B.cash,debt:0,ltv:B.ltv,
       buildMult:B.buildMult,estate:B.estate,trade:B.trade||0,civil:B.civil||0,pos:CITY_NODE[B.city],gen:1,
       head:makePerson(START-ri(30,40),{female:false,params:i===0?{...B.params}:Object.fromEntries(PK.map(k=>[k,clampP(B.params[k]+rnd(-15,15))]))}),
-      kids:[],planned:[],alive:true,startWorth:0,end:"",scandals:0,fallen:false});
+      kids:[],planned:[],alive:true,startWorth:0,end:"",scandals:0,fallen:false,cards:i===0?["express","news"]:[],extraDice:0});
   });
   let id=0;
   for(const c in CITIES){
@@ -554,6 +601,7 @@ const EVENTS=[
   {y:1827,t:"グロスター・シャープネス運河",d:"大型船がグロスターまで入れる運河が開通し、内陸の港として栄える。"},
   {y:1830,t:"鉄道の時代",d:"リバプール・マンチェスター鉄道と、カンタベリー・ウィスタブル鉄道が開業。サイコロが4つになり、鉄道が来た都市には駅を建てられる。"},
   {y:1830,t:"ウィリアム4世の即位",d:"ジョージ4世が亡くなり、弟のウィリアム4世が即位。"},
+  {y:1830,t:"ミドルズブラの誕生",d:"ストックトン・ダーリントン鉄道の石炭積み出し港として、何もない土地に新しい町ミドルズブラが作られる。"},
   {y:1832,t:"コレラの流行",d:"都市でコレラが流行。大都市の家賃収入が今年は2割減る。衛生への関心が高まり、浴場の収入が上がる。",f:()=>{cholera();}},
   {y:1838,t:"ニューカッスル・カーライル鉄道",d:"北海側とアイリッシュ海側を結ぶ鉄道が全線開通。カーライルが鉄道の要衝になっていく。"},
   {y:1837,t:"ヴィクトリア女王の即位",d:"18歳のヴィクトリアが女王に。バッキンガム宮殿が初めて国王の住まいになる。のちのエリザベス2世へつながる時代の始まり。"},
@@ -581,9 +629,11 @@ const EVENTS=[
   {y:1861,t:"アメリカ南北戦争・綿花飢饉",d:"アメリカからの綿花が止まり、マンチェスターの綿工場が止まる。ベルファストではハーランド・アンド・ウルフ造船所が本格始動。"},
   {y:1861,t:"アルバート公の死去",d:"アルバート公が亡くなり、女王は長く喪に服す。"},
   {y:1862,t:"サンドリンガム",d:"王太子（のちのエドワード7世）のためにノーフォークのサンドリンガムの屋敷が買われる。キングズ・リンの周りが注目される。",f:()=>{G.mods.city.kingslynn=1.2;}},
+  {y:1859,t:"ロイヤル・アルバート橋",d:"ブルネルの鉄道橋がテイマー川に架かり、コーンウォールが鉄道でロンドンとつながる。"},
   {y:1863,t:"長州ファイブ",d:"長州藩の5人の若者が密航してロンドンへ。ユニバーシティ・カレッジ・ロンドンで学び、のちに日本の近代化を担う。"},
   {y:1866,t:"オーバーエンド・ガーニー銀行の破綻",d:"大手の割引銀行が倒産し、金融恐慌に。金利が上がり、地価が下がる（2年間）。",f:()=>{G.mods.rate=.08;G.mods.market=.9;G.timed.push({y:1868,f:()=>{G.mods.rate=.05;G.mods.market=1;}});}},
   {y:1866,t:"コレラ最後の大流行",d:"ロンドン東部でコレラ。家賃が今年は2割減る。",f:()=>{G.mods.rent.london=.8;G.timed.push({y:1867,f:()=>{G.mods.rent.london=1;}});}},
+  {y:1866,t:"コーンウォールの鉱山不況",d:"銅の値段が暴落し、コーンウォールの鉱山が次々に閉山。多くの鉱夫が海外へ移住する。"},
   {y:1868,t:"明治維新",d:"日本で明治新政府が誕生。日本から軍艦や鉄道の注文が入り始め、グラスゴー・ベルファスト・ニューカッスルの工場（造船所）の収入が4割増しに。"},
 ];
 for(const k in CITIES){const C=CITIES[k];if(C.uniY>START&&C.uniY<=END)EVENTS.push({y:C.uniY,t:`大学の誕生（${C.name}）`,d:`${C.name}に${C.uni}が生まれた。大学は周りの地価を押し上げる核施設になる。`});}
@@ -610,7 +660,7 @@ function buildCost(hi,type,c){
 }
 function canBuildType(type,c){
   if(type==="station")return G.year>=CITIES[c].rail;
-  if(type==="bath")return G.mods.bathSubsidy||["bath","london","brighton","moffat","llandrindod"].includes(c);
+  if(type==="bath")return G.mods.bathSubsidy||["bath","london","brighton","moffat","llandrindod","harrogate"].includes(c);
   return true;
 }
 function pay(hi,amt){G.houses[hi].cash-=amt;}
@@ -654,7 +704,7 @@ function endsFrom(start,N){
   return ends;
 }
 function rollDice(){
-  G.dice=Array.from({length:diceCount()},()=>ri(1,6));
+  G.dice=Array.from({length:diceCount()+me().extraDice},()=>ri(1,6));me().extraDice=0;
   const N=G.dice.reduce((a,b)=>a+b,0);
   G.ends=endsFrom(me().pos,N);G.phase="move";render();
 }
@@ -668,7 +718,32 @@ async function moveTo(n){
   await landOn(0,n);
   G.phase="act";const c=cityAt(n);if(c)G.sel=c;render();
 }
-function squareAmount(){return Math.round(rnd(30,110)*(1+(G.year-START)/80));}
+// 季節：桃鉄のように、夏は青マスがおいしく、冬は赤マスが重い
+function seasonOf(){const m=G.step<12?G.month:G.seasonM;return [2,3,4].includes(m)?"春":[5,6,7].includes(m)?"夏":[8,9,10].includes(m)?"秋":"冬";}
+const SEASON_MULT={春:[1.1,.9],夏:[1.5,.6],秋:[1,1.1],冬:[.6,1.5]};
+function squareAmount(kind){const s=SEASON_MULT[seasonOf()][kind==="red"?1:0];return Math.round(rnd(30,110)*(1+(G.year-START)/80)*s);}
+// カード（黄色マス＝カード駅でもらえる）
+const CARDS={
+  express:{name:"急行カード",icon:"🚂",desc:"このターン、サイコロが2個増える",when:"roll",w:20},
+  limited:{name:"特急カード",icon:"🚄",desc:"このターン、サイコロが4個増える",when:"roll",w:8},
+  jump:{name:"ぶっとびカード",icon:"🌀",desc:"どこかの都市へランダムに飛ぶ",when:"roll",w:10},
+  cityjump:{name:"都市飛びカード",icon:"🗺️",desc:"好きな都市へ飛べる",when:"roll",w:4},
+  news:{name:"新聞カード",icon:"📰",desc:"この先の出来事のうわさを3つ聞ける",when:"any",w:14},
+  hush:{name:"もみ消しカード",icon:"🤫",desc:"持っていると醜聞を1回だけ防ぐ（自動で使う）",when:"passive",w:8},
+  letter:{name:"大学の推薦状",icon:"📜",desc:"知識+15",when:"any",w:10},
+  tailor:{name:"仕立て屋カード",icon:"🎩",desc:"魅力+10",when:"any",w:10},
+  spa:{name:"湯治カード",icon:"♨️",desc:"健康+10",when:"any",w:10},
+  charity:{name:"慈善カード",icon:"⛪",desc:"品行+10",when:"any",w:8},
+  debt:{name:"徳政令カード",icon:"📃",desc:"借金がすべて帳消しになる",when:"any",w:2},
+};
+const MAX_CARDS=8;
+function drawCard(){const ks=Object.keys(CARDS);let t=ks.reduce((s,k)=>s+CARDS[k].w,0)*Math.random();for(const k of ks){t-=CARDS[k].w;if(t<=0)return k;}return "express";}
+function applyParamCard(h,k){
+  const m={letter:["know",15],tailor:["charm",10],spa:["health",10],charity:["virtue",10]}[k];
+  if(m){h.head.params[m[0]]=clampP(h.head.params[m[0]]+m[1]);return `${PN[m[0]]}が${m[1]}上がった（${PN[m[0]]} ${h.head.params[m[0]]}）`;}
+  if(k==="debt"){const d=h.debt;h.debt=0;return `借金${fmt(d)}が帳消しになった！`;}
+  return "";
+}
 async function landOn(hi,n){
   const h=G.houses[hi],N=NODES[n];
   if(N.type==="city"){if(hi===0)addLog(`${h.name}は${CITIES[N.city].name}に着いた。`);return;}
@@ -678,29 +753,50 @@ async function landOn(hi,n){
       cred:"銀行家と懇意になった",charm:"仕立て屋で身なりを整え、社交界で評判になった",health:"湯治場で体を休めた",virtue:"教会の慈善活動に加わった"};
     const DOWN={health:"旅の疲れで病にかかった",charm:"すっかりやつれてしまった",virtue:"旅先の賭場に入りびたってしまった",cred:"支払いが遅れて評判を落とした"};
     if(N.type==="blue"){
-      if(r<.45){const a=squareAmount();h.cash+=a;txt=pick(["市場で掘り出し物を売った","親戚から少し遺産が入った","宿で商人と取引がまとまった","道中で地主に家の修理を頼まれた"])+`。<b>${fmt(a)}</b>の臨時収入！`;}
+      if(r<.45){const a=squareAmount("blue");h.cash+=a;txt=pick(["市場で掘り出し物を売った","親戚から少し遺産が入った","宿で商人と取引がまとまった","道中で地主に家の修理を頼まれた"])+`。<b>${fmt(a)}</b>の臨時収入！`;}
       else{const k=pick(PK);const d=ri(4,10);hd.params[k]=clampP(hd.params[k]+d);txt=`${UP[k]}。<b>${PN[k]}が${d}上がった</b>（${PN[k]} ${hd.params[k]}）。`;}
     }else{
-      if(r<.5){const a=squareAmount();h.cash-=a;txt=pick(["馬車が壊れて修理代がかかった","追いはぎに遭った","宿代と通行料がかさんだ","病気になって医者にかかった"])+`。<b>${fmt(a)}</b>の出費……。`;}
+      if(r<.5){const a=squareAmount("red");h.cash-=a;txt=pick(["馬車が壊れて修理代がかかった","追いはぎに遭った","宿代と通行料がかさんだ","病気になって医者にかかった"])+`。<b>${fmt(a)}</b>の出費……。`;}
       else if(r<.85){const k=pick(Object.keys(DOWN));const d=ri(4,10);hd.params[k]=clampP(hd.params[k]-d);txt=`${DOWN[k]}。<b>${PN[k]}が${d}下がった</b>（${PN[k]} ${hd.params[k]}）。`;}
       else if(hd.params.charm>hd.params.virtue){await scandal(hi);return;}
-      else{const a=squareAmount();h.cash-=a;txt=`荷物を盗まれた。<b>${fmt(a)}</b>の損……。`;}
+      else{const a=squareAmount("red");h.cash-=a;txt=`荷物を盗まれた。<b>${fmt(a)}</b>の損……。`;}
     }
-    if(hi===0){addLog((N.type==="blue"?"青マス：":"赤マス：")+txt.replace(/<[^>]+>/g,""));await modal(`<h3>${N.type==="blue"?"🔵 青マス":"🔴 赤マス"}</h3><p>${txt}</p>`);}
+    if(hi===0){addLog((N.type==="blue"?"青マス：":"赤マス：")+txt.replace(/<[^>]+>/g,""));await modal(`<h3>${N.type==="blue"?"🔵 青マス":"🔴 赤マス"}（${seasonOf()}）</h3><p>${txt}</p><p class="hint">季節によって金額が変わります（夏は青マスが多く、冬は赤マスが重い）。</p>`);}
   }
-  if(N.type==="yellow"&&hi===0){
-    const fut=EVENTS.filter(e=>e.y>G.year&&e.y<=G.year+20&&!G.firedEvents[e.y+e.t]);
-    let txt;
-    if(fut.length){const e=pick(fut);txt=`旅の途中で耳寄りなうわさを聞いた。<br><b>「${e.y}年ごろ、${e.t}が起きるらしい」</b><br><span class="hint">${e.d}</span>`;}
-    else{const c=pick(Object.keys(CITIES));txt=`うわさ：${CITIES[c].name}の景気は今${indF(c).toFixed(2)}。地場産業は「${IND[c].name}」。`;}
-    addLog(`黄マス：うわさを聞いた。`);await modal(`<h3>🟡 黄マス（情報）</h3><p>${txt}</p>`);
+  if(N.type==="yellow"){
+    const k=drawCard(),C=CARDS[k];
+    if(hi===0){
+      let txt;
+      if(h.cards.length>=MAX_CARDS)txt=`「${C.icon}${C.name}」が出たが、カードがいっぱい（${MAX_CARDS}枚）で持てなかった。`;
+      else{h.cards.push(k);txt=`「<b>${C.icon}${C.name}</b>」を手に入れた！<br><span class="hint">${C.desc}</span>`;}
+      addLog(`カード駅：${txt.replace(/<[^>]+>/g,"")}`);await modal(`<h3>🟡 カード駅</h3><p>${txt}</p>`);
+    }else{
+      if(["letter","tailor","spa","charity"].includes(k)||(k==="debt"&&h.debt>0))applyParamCard(h,k);
+      else if(h.cards.length<MAX_CARDS)h.cards.push(k);
+    }
   }
+}
+
+// ================= カードを使う =================
+async function useCard(i){
+  const h=me(),k=h.cards[i],C=CARDS[k];
+  if(C.when==="roll"&&G.phase!=="roll")return;
+  if(C.when==="passive")return;
+  h.cards.splice(i,1);
+  if(k==="express"||k==="limited"){h.extraDice+=k==="limited"?4:2;addLog(`${C.name}を使った。このターンはサイコロが${diceCount()+h.extraDice}個。`);render();return;}
+  if(k==="jump"){const cs=Object.keys(CITIES);const c=pick(cs);h.pos=CITY_NODE[c];G.sel=c;G.phase="act";addLog(`ぶっとびカードで${CITIES[c].name}に飛んだ！`);centerOn(h.pos,2.5);render();
+    await modal(`<h3>🌀 ぶっとびカード</h3><p>${CITIES[c].name}に飛びました！</p>`);return;}
+  if(k==="cityjump"){G.phase="pickcity";addLog("都市飛びカードを使った。");view.reset();render();return;}
+  if(k==="news"){const fut=EVENTS.filter(e=>e.y>G.year&&!G.firedEvents[e.y+e.t]).slice(0,3);
+    await modal(`<h3>📰 新聞</h3>`+(fut.length?fut.map(e=>`<div class="ev"><b>${e.y}年ごろ　${e.t}</b>${e.d}</div>`).join(""):"<p>めぼしいうわさはなかった。</p>"));render();return;}
+  const t=applyParamCard(h,k);addLog(`${C.name}を使った。${t}`);render();
 }
 
 // ================= CPU =================
 function cpuTurn(hi){
   const h=G.houses[hi];if(!h.alive)return;
-  const N=Array.from({length:diceCount()},()=>ri(1,6)).reduce((a,b)=>a+b,0);
+  let extra=0;const ci=h.cards.findIndex(k=>k==="express"||k==="limited");if(ci>=0){extra=h.cards[ci]==="limited"?4:2;h.cards.splice(ci,1);}
+  const N=Array.from({length:diceCount()+extra},()=>ri(1,6)).reduce((a,b)=>a+b,0);
   const ends=endsFrom(h.pos,N);
   let best=h.pos,bs=-99;
   for(const k in ends){
@@ -775,7 +871,7 @@ async function endYear(){
   }
   if(G.year>END){G.year=END;return finish();}
   if(!me().alive)return finish();
-  G.phase="roll";G.dice=[];G.ends={};
+  G.phase="roll";G.dice=[];G.ends={};G.seasonM=ri(0,11);
   render();
   if(pendingEvents.length){
     const html=`<h3>${G.year}年の出来事</h3>`+pendingEvents.map(e=>`<div class="ev"><b>${e.y}年　${e.t}</b>${e.d}</div>`).join("");
@@ -836,6 +932,8 @@ function fireEvent(){
 }
 async function scandal(hi){
   const h=G.houses[hi],hd=h.head;
+  if(h.cards.includes("hush")){h.cards.splice(h.cards.indexOf("hush"),1);addLog(`${h.name}の当主${hd.name}に醜聞が持ち上がったが、もみ消しカードで握りつぶした。`);
+    if(hi===0)await modal(`<h3>🤫 もみ消し（${G.year}年）</h3><p>当主${hd.name}の不倫が新聞に載りかけましたが、もみ消しカードを使って握りつぶしました。</p>`);return;}
   const royal=h.bg==="royal";
   const loss=Math.max(0,h.cash)*(royal?.25:.15)+100;
   h.cash-=loss;hd.params.charm=clampP(hd.params.charm-10);hd.params.cred=clampP(hd.params.cred-10);
@@ -1001,7 +1099,8 @@ function initMapEvents(){
     if(drag&&!moved){
       const t=ev.target.closest&&ev.target.closest("[data-n]");
       if(t&&svg.contains(t)){const n=+t.dataset.n;
-        if(G.phase==="move"&&G.ends[n])moveTo(n);
+        if(G.phase==="pickcity"&&NODES[n].type==="city"){me().pos=n;G.sel=NODES[n].city;G.phase="act";addLog(`都市飛びカードで${CITIES[NODES[n].city].name}に飛んだ。`);centerOn(n,2.5);render();}
+        else if(G.phase==="move"&&G.ends[n])moveTo(n);
         else if(NODES[n].type==="city"){G.sel=NODES[n].city;render();}
       }
     }
@@ -1016,6 +1115,8 @@ function initMapEvents(){
 function render(){
   const h=me();
   $("hYear").textContent=G.step<12?`${G.year}年${G.month+1}月`:G.year;$("hEra").textContent=era();$("hMove").textContent=`サイコロ${diceCount()}個`;
+  $("hSeason").textContent=seasonOf();
+  renderCards();
   $("hRate").textContent=(G.mods.rate*100).toFixed(0)+"%";$("hCash").textContent=fmt(h.cash);$("hWorth").textContent=fmt(worth(0));
   renderMap();renderCity();renderHouses();renderMine();renderLog();
   $("btnRoll").disabled=G.phase!=="roll"||G.over;
@@ -1023,9 +1124,9 @@ function render(){
   const faces=["","⚀","⚁","⚂","⚃","⚄","⚅"];
   $("dice").textContent=G.dice.length?G.dice.map(d=>faces[d]).join("")+" = "+G.dice.reduce((a,b)=>a+b,0):"";
   const ne=Object.keys(G.ends).length;
-  $("turnHint").textContent=G.phase==="roll"?`サイコロを${diceCount()}個振って、出た目の数だけマスを進みます。`:
+  $("turnHint").textContent=G.phase==="roll"?`サイコロを${diceCount()+me().extraDice}個振って、出た目の数だけマスを進みます（季節：${seasonOf()}）。`:
     G.phase==="move"?`ちょうど止まれるマスが黄色く光っています（${ne}か所）。地図をクリックして選んでください。ホイールや＋−で拡大できます。`:
-    G.phase==="anim"?"移動中……":
+    G.phase==="anim"?"移動中……":G.phase==="pickcity"?"都市飛びカード：地図で飛びたい都市をクリックしてください。":
     cityAt(h.pos)?`${CITIES[cityAt(h.pos)].name}にいます。この都市の区画を売買・建設できます。終わったら「ターンを終える」。`:`${placeName(h.pos)}にいます。都市ではないので売買はできません。「ターンを終える」で次へ。`;
 }
 function ownerLabel(p){
@@ -1070,6 +1171,15 @@ function renderCity(){
     balmoral:"🦌 ディー川沿いの静かな谷。のちにヴィクトリア女王とアルバート公がここに城を構える。",
     cowes:"⛵ ワイト島のヨットの町。近くにのちのヴィクトリア女王の離宮オズボーン・ハウスができる。",
     kingslynn:"🌾 近くのサンドリンガムに、のちに王太子（エドワード7世）の屋敷ができる。",
+    penzance:"🏝️ イングランドの西の果て。近くのランズ・エンドが本島の最西端。",
+    redruth:"⛏️ コーンウォールの鉱山地帯。19世紀前半には世界有数の銅と錫の産地。",
+    middlesbrough:"🔥 1830年、鉄道の港として何もない場所に作られた町。のちに製鉄で急成長する。",
+    sunderland:"⚓ 造船の町。ずっと後に日本の自動車工場（日産）がやってくる。",
+    harrogate:"♨️ 鉱泉で知られる温泉保養地。のちに豪華なトルコ風呂ができる。",
+    worcester:"🫙 1837年、薬剤師リーとペリンがウスターソースを売り出す。",
+    scarborough:"🏖️ イギリスで最も早く海水浴が流行った町の一つ。",
+    whitby:"⚓ キャプテン・クックの船が造られた港町。",
+    bushmills:"🥃 1608年に蒸溜の許可が出たと伝わる、アイリッシュ・ウイスキーの町。",
     portsmouth:"⚓ イギリス海軍の母港。戦争の時代は景気が良いが、平和になると仕事が減る。"};
   if(NOTE[c])html+=`<div class="hint">${NOTE[c]}</div>`;
   if(!here)html+=`<div class="hint">${G.phase==="act"?"ここは今いる都市ではないので、見るだけです。":"移動して都市に止まると、その都市で売買・建設ができます。"}</div>`;
@@ -1160,6 +1270,13 @@ function renderMine(){
   $("bRepay").onclick=()=>{const v=repay(0,500);addLog(`${fmt(v)}を返した。`);render();};
   $("bEdu").onclick=()=>{h.cash-=300;for(const c of h.kids){if(c.edu)continue;c.edu=true;c.params.know=clampP(c.params.know+15);c.params.virtue=clampP(c.params.virtue+10);}addLog(`子どもたちの教育に£300を使った。`);render();};
 }
+function renderCards(){
+  const h=me();
+  $("cards").innerHTML=`<b>カード（${h.cards.length}/${MAX_CARDS}）</b> `+(h.cards.length?h.cards.map((k,i)=>{const C=CARDS[k];const ok=!G.over&&C.when!=="passive"&&(C.when!=="roll"||G.phase==="roll");
+    return `<button class="ghost" data-card="${i}" title="${C.desc}" style="padding:3px 7px;font-size:12px;margin:2px" ${ok?"":"disabled"}>${C.icon}${C.name}</button>`;}).join(""):'<span class="hint">黄色マス（カード駅）に止まるともらえます。</span>')+
+    (h.extraDice?`<div class="hint">次のサイコロ +${h.extraDice}個</div>`:"")+`<div class="hint">移動系のカードはサイコロを振る前に使います。🤫もみ消しカードは持っているだけで効きます。</div>`;
+  $("cards").querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>useCard(+b.dataset.card));
+}
 function renderLog(){$("log").innerHTML=G.log.map(l=>`<div><span class="y">${l.y}</span>${l.t}</div>`).join("");}
 
 // ================= 開始画面 =================
@@ -1176,7 +1293,7 @@ async function start(){
   root.querySelectorAll(".bg-choice button").forEach(b=>b.onclick=async()=>{
     const step=+$("stepSel").value;root.innerHTML="";newGame(+b.dataset.i,step);
     await modal(`<h3>遊び方</h3><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
-     <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。🟡黄マスでは、この先の出来事のうわさが聞けます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
+     <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。お金の額は季節で変わり、夏は青マスが多く、冬は赤マスが重くなります。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
      <p>③ 都市に止まると、土地を買う・建物を建てる・99年リースで売る、などができます。🎓の付いた都市には大学があり、地価が支えられています。</p>
      <p>④「ターンを終える」で家賃や地代が入り、ほかの家も動きます。</p>
      <p>⑤ 当主には8つのパラメータ（商才・建築・知識・目利き・信用・魅力・健康・品行）があり、すごろくで上がり下がりします。当主は20〜100歳のどこかで亡くなります（時代の平均寿命が目安、健康が高いほど長生き）。子どもの中から跡継ぎを選ぶと、パラメータ・お金・土地は<b>すべて半分</b>になり、<b>一つだけ100%</b>受け継げます。子どもがいなければ家系断絶でゲームオーバーです。魅力が高く品行が低いと、不倫などの醜聞が起きやすくなります。</p>
