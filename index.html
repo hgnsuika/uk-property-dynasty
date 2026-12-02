@@ -23,8 +23,16 @@ main{display:grid;grid-template-columns:minmax(320px,1.1fr) 1fr;gap:12px;padding
 @media(max-width:820px){main{grid-template-columns:1fr}}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
 .card h2{font-size:15px;margin:0 0 8px;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif}
-#map svg{width:100%;height:auto;max-height:78vh;aspect-ratio:762/930;display:block;background:var(--sea);border-radius:8px;touch-action:none;cursor:grab}
+#map svg{width:100%;height:auto;max-height:78vh;aspect-ratio:100/66;display:block;background:var(--sea);border-radius:8px;touch-action:none;cursor:grab}
 .zoom{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap}.zoom button{padding:3px 9px;font-size:13px}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hud .hud-left{position:absolute;top:10px;right:10px;background:#fbf6e8;border:3px solid #6b5a45;border-radius:8px;padding:6px 16px;font-size:20px;font-weight:700;color:#3b2f25;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+#hud .hud-left b{font-size:28px;color:#c0392b}
+#hud .hud-btns{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}
+#hud .hud-btns button{background:#2f8f7a;border:2px solid #fff;border-radius:18px;padding:5px 14px;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+#hud .hud-btns button.on{background:#e67e22}
+#hud .hud-btns button:disabled{opacity:.5}
+#hud .hud-tip{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.85);border-radius:6px;padding:3px 8px;font-size:12px}
 .legend{font-size:11px;color:var(--muted);margin-top:4px}
 .city-node{cursor:pointer}
 .city-node circle.base{fill:#fff;stroke:#5b4a3a;stroke-width:2}
@@ -90,8 +98,8 @@ table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-a
     <div class="card" id="map">
       <h2>イギリス全図</h2>
       <div class="zoom"><button class="ghost" id="zIn">＋</button><button class="ghost" id="zOut">−</button><button class="ghost" id="zAll">全体</button><button class="ghost" id="zMe">自分の駒へ</button></div>
-      <svg id="svg" viewBox="0 0 762 930"></svg>
-      <div class="legend">🔵お金・パラメータが上がる　🔴お金・パラメータが下がる　🟡カード駅　○都市　🎓大学のある都市　━ 鉄道　┅ 街道　青い線 海路</div>
+      <div style="position:relative"><svg id="svg" viewBox="0 0 762 503"></svg><div id="hud"></div></div>
+      <div class="legend">🟦青マス：お金・パラメータが上がる　🟥赤マス：下がる　🟨黄マス：カード駅　🏠駅：都市　🎓大学のある都市　線路：鉄道　茶色の道：鉄道が来る前の街道　白い点線：航路</div>
       <div class="turnbar">
         <button id="btnRoll">サイコロを振る</button>
         <span class="dice" id="dice"></span>
@@ -117,7 +125,7 @@ table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-a
     </div>
   </section>
 </main>
-<footer>試作版 v1.0 ・ jtecpc.co.uk November 2026</footer>
+<footer>試作版 v1.1 ・ jtecpc.co.uk November 2026</footer>
 <div id="modalRoot"></div>
 
 <script>
@@ -544,7 +552,7 @@ async function showLineage(){
 
 // ================= 初期化 =================
 function newGame(bgIdx,step){
-  G={year:START,month:0,seasonM:ri(0,11),step,phase:"roll",dice:[],ends:{},sel:null,log:[],anim:false,
+  G={year:START,month:0,seasonM:ri(0,11),step,phase:"roll",dice:[],mv:null,showReach:false,sel:null,log:[],anim:false,
      mods:{market:1,city:{},rent:{},bath:1,rate:.05,bathSubsidy:false,incomeTax:0,estate:1},
      firedEvents:{},timed:[],houses:[],plots:[],over:false};
   const order=[bgIdx,...[0,1,2,3].filter(i=>i!==bgIdx)];
@@ -575,7 +583,7 @@ function newGame(bgIdx,step){
   G.sel=cityAt(me().pos);
   addLog(`${me().name}（${me().bgName}）の物語が始まる。当主は${me().head.name}（${ageOf(me().head)}歳）。子どもは${me().kids.length}人。`);
   runEvents(START,START);
-  view.reset();centerOn(me().pos,2.2);
+  follow(me().pos,true);
   render();
 }
 
@@ -710,8 +718,8 @@ function priceFor(hi,p){
 }
 
 // ================= 移動（ちょうどの目で止まる） =================
-function endsFrom(start,N){
-  let states=[{n:start,prev:-1,path:[start]}];
+function endsFrom(start,N,prev=-1){
+  let states=[{n:start,prev,path:[start]}];
   for(let i=0;i<N;i++){
     const next=[],seen={};
     for(const s of states){
@@ -723,18 +731,36 @@ function endsFrom(start,N){
   const ends={};for(const s of states)if(!ends[s.n])ends[s.n]=s.path;
   return ends;
 }
+// 桃鉄のように、サイコロの目の数だけ1マスずつ進む（分かれ道では方向を選ぶ）
 function rollDice(){
   G.dice=Array.from({length:diceCount()+me().extraDice+(S(me(),"stride")?1:0)},()=>ri(1,6));me().extraDice=0;
   const N=G.dice.reduce((a,b)=>a+b,0);
-  G.ends=endsFrom(me().pos,N);G.phase="move";render();
+  G.mv={total:N,path:[me().pos]};G.showReach=false;G.phase="move";
+  follow(me().pos,true);render();
 }
-async function moveTo(n){
-  if(G.phase!=="move"||!G.ends[n]||G.anim)return;
-  const path=G.ends[n];G.anim=true;G.phase="anim";
-  for(const step of path){me().pos=step;const N=NODES[step];
-    if(N.x<view.x+view.w*.1||N.x>view.x+view.w*.9||N.y<view.y+view.h*.1||N.y>view.y+view.h*.9)setView(N.x-view.w/2,N.y-view.h/2,view.w);
-    renderMap();await new Promise(r=>setTimeout(r,45));}
-  G.anim=false;G.ends={};
+function mvLeft(){return G.mv?G.mv.total-(G.mv.path.length-1):0;}
+function nextOptions(){
+  if(!G.mv||mvLeft()<=0)return [];
+  const p=G.mv.path,cur=p[p.length-1],prev=p.length>1?p[p.length-2]:-1;
+  let o=ADJ[cur].filter(m=>m!==prev);if(!o.length)o=ADJ[cur];return o;
+}
+function reachEnds(){const p=G.mv.path;return endsFrom(p[p.length-1],mvLeft(),p.length>1?p[p.length-2]:-1);}
+async function stepTo(n){
+  if(G.phase!=="move"||G.anim||!nextOptions().includes(n))return;
+  G.mv.path.push(n);me().pos=n;follow(n);
+  if(mvLeft()===0){await arrive();return;}
+  render();
+}
+function stepBack(){if(G.phase!=="move"||!G.mv||G.mv.path.length<2)return;G.mv.path.pop();me().pos=G.mv.path[G.mv.path.length-1];follow(me().pos);render();}
+async function moveTo(n){ // 「いけるかな」で光ったマスをクリックすると、そこまで自動で進む
+  if(G.phase!=="move"||G.anim)return;
+  const ends=reachEnds();if(!ends[n])return;
+  G.anim=true;
+  for(const step of ends[n].slice(1)){G.mv.path.push(step);me().pos=step;follow(step);renderMap();renderHud();await new Promise(r=>setTimeout(r,90));}
+  G.anim=false;await arrive();
+}
+async function arrive(){
+  const n=me().pos;G.mv=null;G.showReach=false;G.phase="anim";render();
   await landOn(0,n);
   G.phase="act";const c=cityAt(n);if(c)G.sel=c;render();
 }
@@ -811,7 +837,7 @@ async function useCard(i){
   if(C.when==="passive")return;
   h.cards.splice(i,1);
   if(k==="express"||k==="limited"){h.extraDice+=k==="limited"?4:2;addLog(`${C.name}を使った。このターンはサイコロが${diceCount()+h.extraDice}個。`);render();return;}
-  if(k==="jump"){const cs=Object.keys(CITIES);const c=pick(cs);h.pos=CITY_NODE[c];G.sel=c;G.phase="act";addLog(`ぶっとびカードで${CITIES[c].name}に飛んだ！`);centerOn(h.pos,2.5);render();
+  if(k==="jump"){const cs=Object.keys(CITIES);const c=pick(cs);h.pos=CITY_NODE[c];G.sel=c;G.phase="act";addLog(`ぶっとびカードで${CITIES[c].name}に飛んだ！`);follow(h.pos,true);render();
     await modal(`<h3>🌀 ぶっとびカード</h3><p>${CITIES[c].name}に飛びました！</p>`);return;}
   if(k==="cityjump"){G.phase="pickcity";addLog("都市飛びカードを使った。");view.reset();render();return;}
   if(k==="news"){const fut=EVENTS.filter(e=>e.y>G.year&&!G.firedEvents[e.y+e.t]).slice(0,3+Math.floor(P(h,"know")/25));
@@ -880,7 +906,7 @@ function cpuAct(hi,city){
 async function endYear(){
   if(G.anim)return;
   if(G.phase==="roll"){const ok=await modal("<h3>ターンを終える</h3><p>まだサイコロを振っていません。移動せずにターンを終えますか？</p>",[{label:"終える",v:true},{label:"戻る",v:false,ghost:true}]);if(!ok)return;}
-  if(G.phase==="move"){const ok=await modal("<h3>ターンを終える</h3><p>まだ移動先を選んでいません。移動せずにターンを終えますか？</p>",[{label:"終える",v:true},{label:"戻る",v:false,ghost:true}]);if(!ok)return;}
+  if(G.phase==="move"){if(mvLeft()>0){await modal("<h3>まだ移動中です</h3><p>サイコロの目の数だけ進み切ってから、ターンを終えてください。</p>");return;}const ok=await modal("<h3>ターンを終える</h3><p>まだ移動先を選んでいません。移動せずにターンを終えますか？</p>",[{label:"終える",v:true},{label:"戻る",v:false,ghost:true}]);if(!ok)return;}
   for(let i=1;i<G.houses.length;i++)cpuTurn(i);
   // G.step は1ターンの月数（2・12・24）
   for(let left=G.step;left>0;left-=12){
@@ -898,7 +924,7 @@ async function endYear(){
   }
   if(G.year>END){G.year=END;return finish();}
   if(!me().alive)return finish();
-  G.phase="roll";G.dice=[];G.ends={};G.seasonM=ri(0,11);
+  G.phase="roll";G.dice=[];G.mv=null;G.seasonM=ri(0,11);follow(me().pos,true);
   render();
   if(pendingEvents.length){
     const html=`<h3>${G.year}年の出来事</h3>`+pendingEvents.map(e=>`<div class="ev"><b>${e.y}年　${e.t}</b>${e.d}</div>`).join("");
@@ -1076,47 +1102,124 @@ function finish(){
   modal(html,[{label:"もう一度遊ぶ",v:1}]).then(()=>start());
 }
 
-// ================= 地図の表示（ズーム・移動） =================
-const view={x:0,y:0,w:W,h:H,reset(){this.x=0;this.y=0;this.w=W;this.h=H;}};
+// ================= 地図の表示（桃鉄風） =================
+const VA=0.66;               // 画面の縦横比（横長）
+const CLOSE_W=120;           // 駒に寄ったときに見える幅
+const view={x:0,y:0,w:W,h:W*VA,reset(){setView(-80,0,H/VA*1.02);}};
 function setView(x,y,w){
-  w=Math.max(60,Math.min(W*1.05,w));const h=w*H/W;
-  view.w=w;view.h=h;view.x=Math.max(-40,Math.min(W-w+40,x));view.y=Math.max(-40,Math.min(H-h+40,y));
+  w=Math.max(40,Math.min(H/VA*1.1,w));const h=w*VA;
+  view.w=w;view.h=h;view.x=Math.max(-w*.5,Math.min(W-w*.5,x));view.y=Math.max(-h*.5,Math.min(H-h*.5,y));
 }
 function zoomAt(cx,cy,f){const w=view.w/f;setView(cx-(cx-view.x)/f,cy-(cy-view.y)/f,w);renderMap();}
-function centerOn(n,z){const N=NODES[n];const w=W/(z||W/view.w);setView(N.x-w/2,N.y-w*H/W/2,w);}
-const OUTLINE_D=OUTLINE.map(r=>"M"+r.map(([lon,lat])=>proj(lat,lon).map(v=>v.toFixed(1)).join(",")).join("L")+"Z").join("");
+function centerOn(n,z){const N=NODES[n];const w=z?Math.min(view.w,W/z):view.w;setView(N.x-w/2,N.y-w*VA/2,w);}
+function follow(n,force){ // カメラが駒を追いかける
+  const N=NODES[n];if(!N)return;
+  const w=(force||view.w>CLOSE_W*2.5)?CLOSE_W:view.w;
+  if(force||w!==view.w||N.x<view.x+view.w*.25||N.x>view.x+view.w*.75||N.y<view.y+view.h*.25||N.y>view.y+view.h*.75)setView(N.x-w/2,N.y-w*VA/2,w);
+}
+const OUT_P=OUTLINE.map(r=>r.map(([lon,lat])=>proj(lat,lon)));
+const OUTLINE_D=OUT_P.map(r=>"M"+r.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")+"Z").join("");
+// 陸地に木を植える（点が陸地の中にあるかを判定）
+const OUT_BB=OUT_P.map(r=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of r){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y);}return[a,b,c,d];});
+function onLand(x,y){for(let i=0;i<OUT_P.length;i++){const[a,b,c,d]=OUT_BB[i];if(x<a||x>c||y<b||y>d)continue;const r=OUT_P[i];let ins=false;
+  for(let j=0,k=r.length-1;j<r.length;k=j++){const[xi,yi]=r[j],[xk,yk]=r[k];if((yi>y)!==(yk>y)&&x<(xk-xi)*(y-yi)/(yk-yi)+xi)ins=!ins;}if(ins)return true;}return false;}
+const TREES=(()=>{const rng=mulberry(42),t=[];
+  for(let i=0;i<14000&&t.length<5000;i++){const x=rng()*W,y=rng()*H;if(!onLand(x,y))continue;
+    if(NODES.some(N=>Math.abs(N.x-x)<1.6&&Math.abs(N.y-y)<1.6))continue;
+    const north=y<330;t.push({x,y,k:rng()<(north?.35:.12)?"pine":rng()<.08?"blossom":"oak",s:.8+rng()*.6});}
+  return t;})();
+function svgPx(){const r=$("svg").getBoundingClientRect();return r.width?view.w/r.width:view.w/600;}
+function inView(x,y,m){return x>view.x-m&&x<view.x+view.w+m&&y>view.y-m&&y<view.y+view.h+m;}
+const MAJOR=c=>CITIES[c].base>=180||CITIES[c].plots>=5;
 function renderMap(){
-  const svg=$("svg");const sc=view.w/W;
+  const svg=$("svg");const u=svgPx();       // u = 画面の1ピクセルが地図の何単位か
   svg.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} ${view.h}`);
-  const fs=Math.max(3.2,11*sc),r=Math.max(1.3,3.2*Math.sqrt(sc)),cr=Math.max(2.6,6.5*Math.sqrt(sc));
-  let s=`<rect x="-200" y="-200" width="${W+400}" height="${H+400}" fill="var(--sea)"/><path d="${OUTLINE_D}" fill="var(--land)" stroke="#a89670" stroke-width="${.8*sc}"/>`;
+  const close=view.w<CLOSE_W*2.2,mid=view.w<CLOSE_W*5;
+  const T=u*15;                            // マスの大きさ（画面で約15px）
+  const RW=Math.min(u*11,3.4),k=RW/(u*11); // 線路の太さ（引いて見るときは細く）
+  let s=`<defs><pattern id="waves" width="${u*40}" height="${u*20}" patternUnits="userSpaceOnUse"><rect width="${u*40}" height="${u*20}" fill="#4aa8e0"/><path d="M0 ${u*10} q${u*10} ${-u*5} ${u*20} 0 t${u*20} 0" fill="none" stroke="#7cc4ef" stroke-width="${u*1.5}"/></pattern></defs>`;
+  s+=`<rect x="${view.x-50}" y="${view.y-50}" width="${view.w+100}" height="${view.h+100}" fill="${close?"url(#waves)":"#4aa8e0"}"/>`;
+  s+=`<path d="${OUTLINE_D}" fill="#7fcf5b" stroke="#e9e3c8" stroke-width="${u*(close?5:2)}" stroke-linejoin="round"/><path d="${OUTLINE_D}" fill="none" stroke="#4f9a36" stroke-width="${u*1.2}"/>`;
+  // 木
+  if(mid){const ts=u*(close?9:5);
+    for(const t of TREES){if(!inView(t.x,t.y,ts))continue;const z=ts*t.s;
+      if(t.k==="pine")s+=`<path d="M${t.x},${t.y-z} l${z*.45},${z*.9} h${-z*.9}z" fill="#2f7d4a"/>`;
+      else s+=`<circle cx="${t.x}" cy="${t.y-z*.3}" r="${z*.45}" fill="${t.k==="blossom"?"#f4b6cf":"#3e9b3a"}"/><circle cx="${t.x-z*.12}" cy="${t.y-z*.42}" r="${z*.18}" fill="${t.k==="blossom"?"#fbd6e5":"#5cb84d"}"/>`;}}
+  // 線路（鉄道が来る前は街道、海は航路）
   for(const e of EDGE_NODES){
+    if(!e.chain.some(n=>inView(NODES[n].x,NODES[n].y,T*3)))continue;
     const rail=!e.sea&&G.year>=Math.max(CITIES[e.a].rail,CITIES[e.b].rail);
-    const d=e.chain.map(n=>NODES[n].x.toFixed(1)+","+NODES[n].y.toFixed(1)).join(" ");
-    s+=`<polyline points="${d}" fill="none" stroke="${e.sea?"#5d8aa8":rail?"#3b2f25":"#9b8668"}" stroke-width="${(rail?2.2:1.2)*sc}" ${rail?"":`stroke-dasharray="${2*sc} ${2*sc}"`}/>`;
+    const d=e.chain.map(n=>NODES[n].x.toFixed(2)+","+NODES[n].y.toFixed(2)).join(" ");
+    if(e.sea)s+=`<polyline points="${d}" fill="none" stroke="#ffffff" stroke-width="${u*2*k}" stroke-dasharray="${u*6*k} ${u*5*k}" opacity=".85"/>`;
+    else if(rail&&close)s+=`<polyline points="${d}" fill="none" stroke="#8d8d8d" stroke-width="${RW}" stroke-linejoin="round"/>
+      <polyline points="${d}" fill="none" stroke="#f1f1f1" stroke-width="${RW}" stroke-dasharray="${u*2.2} ${u*2.6}"/>
+      <polyline points="${d}" fill="none" stroke="#7a7a7a" stroke-width="${RW*.4}" stroke-linejoin="round"/>`;
+    else if(rail)s+=`<polyline points="${d}" fill="none" stroke="#6f6f6f" stroke-width="${RW}" stroke-linejoin="round"/>`;
+    else s+=`<polyline points="${d}" fill="none" stroke="#c9a46a" stroke-width="${RW*.75}" stroke-linejoin="round" stroke-linecap="round"/>
+      ${close?`<polyline points="${d}" fill="none" stroke="#e2c592" stroke-width="${u*3}" stroke-dasharray="${u*4} ${u*4}"/>`:""}`;
   }
-  const col={blue:"#3d7cc9",red:"#c94a3d",yellow:"#e0b52f"};
+  // 進める方向・いけるかな
+  const opts=G.phase==="move"?nextOptions():[];
+  const ends=G.phase==="move"&&G.showReach?reachEnds():{};
+  const col={blue:["#2f6fd6","#1d4fa3","#6ea1ef"],red:["#d8363a","#9f1f24","#f07a7d"],yellow:["#f0b51d","#b9850c","#ffd96b"]};
   NODES.forEach((N,i)=>{
-    const end=G.phase==="move"&&G.ends[i];
-    if(N.type!=="city")s+=`<circle class="sq" data-n="${i}" cx="${N.x.toFixed(1)}" cy="${N.y.toFixed(1)}" r="${end?r*2:r}" fill="${col[N.type]}" stroke="${end?"#ffd200":"#fff"}" stroke-width="${(end?2:.6)*sc}"/>`;
+    if(N.type==="city"||!inView(N.x,N.y,T*2))return;
+    const [c1,c2,c3]=col[N.type];const t=close?T:Math.min(T*.75,3.6);
+    const hl=opts.includes(i)||ends[i];
+    s+=`<g class="sq" data-n="${i}"><rect x="${N.x-t/2}" y="${N.y-t/2}" width="${t}" height="${t}" rx="${t*.12}" fill="${c2}"/>
+      <rect x="${N.x-t/2}" y="${N.y-t/2-t*.1}" width="${t}" height="${t}" rx="${t*.12}" fill="${c1}" stroke="${hl?"#fff200":"#ffffff"}" stroke-width="${hl?u*3:u*1}"/>
+      ${close?`<rect x="${N.x-t*.32}" y="${N.y-t*.45}" width="${t*.64}" height="${t*.2}" rx="${t*.08}" fill="${c3}" opacity=".7"/>`:""}</g>`;
+    if(opts.includes(i))s+=`<circle cx="${N.x}" cy="${N.y-t*.1}" r="${t*.9}" fill="none" stroke="#fff200" stroke-width="${u*3}" pointer-events="none"><animate attributeName="r" values="${t*.6};${t*1.1};${t*.6}" dur="1s" repeatCount="indefinite"/></circle>`;
   });
+  // 駅（都市）マスと駅名
   NODES.forEach((N,i)=>{
-    if(N.type!=="city")return;const C=CITIES[N.city];const end=G.phase==="move"&&G.ends[i];
-    const uni=uniOpen(N.city);
-    s+=`<g class="city-node" data-n="${i}"><circle cx="${N.x.toFixed(1)}" cy="${N.y.toFixed(1)}" r="${end?cr*1.6:cr}" fill="${end?"#ffe9a8":"#fff"}" stroke="${G.sel===N.city?"var(--accent)":uni?"var(--gold)":"#5b4a3a"}" stroke-width="${(end?3:uni?2.2:1.4)*sc}"/>
-      <text x="${(N.x+cr+1.5*sc).toFixed(1)}" y="${(N.y+fs*.35).toFixed(1)}" font-size="${fs.toFixed(1)}" stroke-width="${2.5*sc}">${uni?"🎓":""}${C.name}</text></g>`;
+    if(N.type!=="city"||!inView(N.x,N.y,T*6))return;const c=N.city,C=CITIES[c];
+    const t=close?T*1.15:Math.min(T*.85,6);const hl=opts.includes(i)||ends[i];
+    s+=`<g class="city-node" data-n="${i}"><rect x="${N.x-t/2}" y="${N.y-t/2}" width="${t}" height="${t}" rx="${t*.1}" fill="#b9b9c9"/>
+      <rect x="${N.x-t/2}" y="${N.y-t/2-t*.1}" width="${t}" height="${t}" rx="${t*.1}" fill="#ffffff" stroke="${hl?"#fff200":G.sel===c?"#c0392b":"#9a8fb0"}" stroke-width="${hl?u*3:u*1.2}"/>
+      <path d="M${N.x-t*.32},${N.y-t*.08} L${N.x},${N.y-t*.4} L${N.x+t*.32},${N.y-t*.08} Z" fill="#9b59b6"/>
+      <rect x="${N.x-t*.24}" y="${N.y-t*.08}" width="${t*.48}" height="${t*.3}" fill="#f8b6d2"/>
+      <rect x="${N.x-t*.06}" y="${N.y+t*.04}" width="${t*.12}" height="${t*.18}" fill="#7a4f9a"/>`;
+    if(close||(MAJOR(c)&&(view.w<500||C.base>=250))){
+      const fs=u*(close?12:10),name=C.name.replace(/（.*）/,"");const bw=name.length*fs+u*8;
+      const ly=N.y-t*.6-fs*(close?2.4:1.1); // 駒と重ならないよう少し上に
+      s+=`<rect x="${N.x-bw/2}" y="${ly-fs*.95}" width="${bw}" height="${fs*1.35}" rx="${u*2}" fill="#ffffff" stroke="#333" stroke-width="${u*1.2}"/>
+        <text x="${N.x}" y="${ly}" font-size="${fs}" text-anchor="middle" font-weight="700" fill="#222">${uniOpen(c)?"🎓":""}${name}</text>`;
+      if(close)s+=`<text x="${N.x+t*.85}" y="${N.y+t*.95}" font-size="${u*16}" text-anchor="middle" pointer-events="none">${factoryIcon(c)}</text>`;
+    }
+    s+=`</g>`;
   });
+  // 駒（家ごとの機関車）
   const ICON={aristo:"🎩",middle:"💼",builder:"🔨",immig:"🧵",royal:"👑"};
   [...G.houses.keys()].reverse().forEach(i=>{const h=G.houses[i];if(!h.alive)return;const N=NODES[h.pos];
-    const big=i===0,z=(big?30:18)*sc;
-    const off=big?0:[0,-1.3,1.3,2.6,-2.6][i]*z;const x=N.x+off,y=N.y;
+    if(!inView(N.x,N.y,T*4))return;
+    const big=i===0,z=Math.min(u*(big?26:18),big?22:13);const off=big?0:[0,-1.1,1.1,2.2,-2.2][i]*z;const x=N.x+off,y=N.y-T*.2;
     s+=`<g pointer-events="none">`;
-    if(big)s+=`<circle cx="${x}" cy="${y}" r="${z*.7}" fill="none" stroke="${h.color}" stroke-width="${2*sc}"><animate attributeName="r" values="${z*.5};${z*1.4};${z*.5}" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.6s" repeatCount="indefinite"/></circle>`;
-    s+=`<path d="M${x},${y} l${-z*.55},${-z*1.1} a${z*.62},${z*.62} 0 1,1 ${z*1.1},0 z" fill="${h.color}" stroke="#fff" stroke-width="${(big?1.8:1)*sc}"/>
-      <text x="${x}" y="${y-z*1.25}" font-size="${z*.75}" text-anchor="middle">${ICON[h.bg]}</text>`;
-    if(big)s+=`<text x="${x}" y="${y-z*2.15}" font-size="${z*.62}" text-anchor="middle" font-weight="700" fill="${h.color}" stroke="#fff" stroke-width="${2.5*sc}" paint-order="stroke">あなた</text>`;
+    if(big)s+=`<ellipse cx="${x}" cy="${y+z*.35}" rx="${z*.9}" ry="${z*.3}" fill="#000" opacity=".2"/>`;
+    s+=`<rect x="${x-z*.7}" y="${y-z*.55}" width="${z*.95}" height="${z*.6}" rx="${z*.12}" fill="${h.color}" stroke="#fff" stroke-width="${u*1.5}"/>
+      <rect x="${x+z*.15}" y="${y-z*.85}" width="${z*.55}" height="${z*.9}" rx="${z*.08}" fill="${h.color}" stroke="#fff" stroke-width="${u*1.5}"/>
+      <rect x="${x+z*.25}" y="${y-z*.75}" width="${z*.35}" height="${z*.25}" fill="#dff3ff"/>
+      <rect x="${x-z*.6}" y="${y-z*.95}" width="${z*.18}" height="${z*.4}" fill="#333"/>
+      <circle cx="${x-z*.45}" cy="${y+z*.1}" r="${z*.17}" fill="#333"/><circle cx="${x}" cy="${y+z*.1}" r="${z*.17}" fill="#333"/><circle cx="${x+z*.45}" cy="${y+z*.1}" r="${z*.17}" fill="#333"/>
+      <text x="${x-z*.22}" y="${y-z*.08}" font-size="${z*.42}" text-anchor="middle">${ICON[h.bg]}</text>`;
+    if(big)s+=`<text x="${x}" y="${y-z*1.15}" font-size="${Math.min(u*12,z*.9)}" text-anchor="middle" font-weight="700" fill="${h.color}" stroke="#fff" stroke-width="${u*3}" paint-order="stroke">あなた</text>`;
     s+=`</g>`;});
   svg.innerHTML=s;
+  renderHud();
+}
+// 「あと○マス」などの表示
+function renderHud(){
+  const hud=$("hud");if(!hud)return;
+  if(G.phase==="move"&&G.mv){
+    const left=mvLeft();
+    hud.innerHTML=`<div class="hud-left">あと <b>${left}</b> マス</div>
+      <div class="hud-btns"><button id="hBack" ${G.mv.path.length<2?"disabled":""}>1マスもどる</button><button id="hReach" class="${G.showReach?"on":""}">いけるかな</button><button id="hAll">全体マップ</button></div>
+      <div class="hud-tip">黄色く光るマスをクリック（または矢印キー）で1マスずつ進みます</div>`;
+    $("hBack").onclick=stepBack;
+    $("hReach").onclick=()=>{G.showReach=!G.showReach;if(G.showReach)view.w<CLOSE_W*3&&setView(view.x-view.w,view.y-view.h,view.w*3);renderMap();};
+    $("hAll").onclick=()=>{view.reset();renderMap();};
+  }else hud.innerHTML=`<div class="hud-btns"><button id="hAll2">${view.w>CLOSE_W*3?"自分の駒へ":"全体マップ"}</button></div>`,
+    $("hAll2").onclick=()=>{if(view.w>CLOSE_W*3)follow(me().pos,true);else view.reset();renderMap();};
 }
 function initMapEvents(){
   const svg=$("svg");
@@ -1132,16 +1235,26 @@ function initMapEvents(){
     if(drag&&!moved){
       const t=ev.target.closest&&ev.target.closest("[data-n]");
       if(t&&svg.contains(t)){const n=+t.dataset.n;
-        if(G.phase==="pickcity"&&NODES[n].type==="city"){me().pos=n;G.sel=NODES[n].city;G.phase="act";addLog(`都市飛びカードで${CITIES[NODES[n].city].name}に飛んだ。`);centerOn(n,2.5);render();}
-        else if(G.phase==="move"&&G.ends[n])moveTo(n);
+        if(G.phase==="pickcity"&&NODES[n].type==="city"){me().pos=n;G.sel=NODES[n].city;G.phase="act";addLog(`都市飛びカードで${CITIES[NODES[n].city].name}に飛んだ。`);follow(n,true);render();}
+        else if(G.phase==="move"&&nextOptions().includes(n))stepTo(n);
+        else if(G.phase==="move"&&G.showReach&&reachEnds()[n])moveTo(n);
         else if(NODES[n].type==="city"){G.sel=NODES[n].city;render();}
       }
     }
     drag=null;});
+  // 矢印キーで進む方向を選ぶ（Backspaceで1マスもどる）
+  window.addEventListener("keydown",ev=>{
+    if(G.phase!=="move"||$("modalRoot").innerHTML)return;
+    if(ev.key==="Backspace"){ev.preventDefault();stepBack();return;}
+    const v={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[ev.key];if(!v)return;ev.preventDefault();
+    const cur=NODES[me().pos];let best=null,bd=.3;
+    for(const n of nextOptions()){const N=NODES[n];const dx=N.x-cur.x,dy=N.y-cur.y,l=Math.hypot(dx,dy)||1;const d=(dx*v[0]+dy*v[1])/l;if(d>bd){bd=d;best=n;}}
+    if(best!=null)stepTo(best);
+  });
   $("zIn").onclick=()=>zoomAt(view.x+view.w/2,view.y+view.h/2,1.5);
   $("zOut").onclick=()=>zoomAt(view.x+view.w/2,view.y+view.h/2,1/1.5);
   $("zAll").onclick=()=>{view.reset();renderMap();};
-  $("zMe").onclick=()=>{centerOn(me().pos,2.5);renderMap();};
+  $("zMe").onclick=()=>{follow(me().pos,true);renderMap();};
 }
 
 // ================= 画面 =================
@@ -1156,9 +1269,8 @@ function render(){
   $("btnEnd").disabled=G.over||G.anim;
   const faces=["","⚀","⚁","⚂","⚃","⚄","⚅"];
   $("dice").textContent=G.dice.length?G.dice.map(d=>faces[d]).join("")+" = "+G.dice.reduce((a,b)=>a+b,0):"";
-  const ne=Object.keys(G.ends).length;
   $("turnHint").textContent=G.phase==="roll"?`サイコロを${diceCount()+me().extraDice}個振って、出た目の数だけマスを進みます（季節：${seasonOf()}）。`:
-    G.phase==="move"?`ちょうど止まれるマスが黄色く光っています（${ne}か所）。地図をクリックして選んでください。ホイールや＋−で拡大できます。`:
+    G.phase==="move"?`あと${mvLeft()}マス。黄色く光る隣のマスをクリック（または矢印キー）して進みます。「いけるかな」で止まれるマスが見えます。`:
     G.phase==="anim"?"移動中……":G.phase==="pickcity"?"都市飛びカード：地図で飛びたい都市をクリックしてください。":
     cityAt(h.pos)?`${CITIES[cityAt(h.pos)].name}にいます。この都市の区画を売買・建設できます。終わったら「ターンを終える」。`:`${placeName(h.pos)}にいます。都市ではないので売買はできません。「ターンを終える」で次へ。`;
 }
