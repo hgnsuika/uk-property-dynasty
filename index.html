@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国不動産王朝 1770 — v1.6</title>
+<title>英国不動産王朝 1770 — v1.7</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -176,7 +176,7 @@ button:active{transform:translateY(1px)}
     </div>
   </section>
 </main>
-<footer>英国周遊版 v1.6 ・ jtecpc.co.uk November 2026</footer>
+<footer>英国周遊版 v1.7 ・ jtecpc.co.uk November 2026</footer>
 <div id="modalRoot"></div>
 
 <script>
@@ -1362,7 +1362,68 @@ const TREES=(()=>{const rng=mulberry(42),t=[];
     const north=y<330;t.push({x,y,k:rng()<(north?.35:.12)?"pine":rng()<.08?"blossom":"oak",s:.8+rng()*.6});}
   return t;})();
 function svgPx(){const r=$("svg").getBoundingClientRect();return r.width?view.w/r.width:view.w/600;}
-function inView(x,y,m){return x>=view.x-m&&x<=view.x+view.w+m&&Math.abs(y-view.y-view.h/2)<=view.h/(tilted?1.52:2)+m;}
+// Orthographic relief in map units. Routes are drawn above the relief.
+const BOARD_PITCH=.63;
+const surfaceDefs=`<defs>
+ <clipPath id="island"><path d="${OUTLINE_D}"/></clipPath>
+ <radialGradient id="canopy" cx=".26" cy=".18" r=".85">
+ <stop stop-color="#fff8ad" stop-opacity=".68"/><stop offset=".45" stop-color="#9ef554" stop-opacity=".05"/><stop offset="1" stop-color="#064b48" stop-opacity=".68"/></radialGradient>
+ <linearGradient id="enamel" x2=".28" y2="1"><stop stop-color="white" stop-opacity=".46"/><stop offset=".5" stop-color="white" stop-opacity=".04"/><stop offset="1" stop-color="#082653" stop-opacity=".27"/></linearGradient>
+ <linearGradient id="ridge" x2=".95" y2=".3"><stop stop-color="#fff8ae" stop-opacity=".6"/><stop offset=".52" stop-color="#8dbc68" stop-opacity=".12"/><stop offset="1" stop-color="#305f45" stop-opacity=".5"/></linearGradient>
+ </defs>`;
+const reliefGrid=new Map();
+function reliefPoint(i,j){
+  const key=i+','+j;
+  if(reliefGrid.has(key))return reliefGrid.get(key);
+  const rand=mulberry(319*i+19001*j);
+  const x=(i+rand()*.46)*9,y=(j+rand()*.46)*9;
+  const hills=(Math.sin(x*.139+y*.073)+Math.cos(y*.175-x*.047)+2)/4;
+  const highlands=y<340||x<380&&y<650;
+  const z=(highlands?8:4.3)*hills*hills;
+  const p={x,y,z,pt:x.toFixed(2)+','+(y-z).toFixed(2)};
+  reliefGrid.set(key,p);return p;
+}
+function countryside(pitch){
+ const top=view.y+view.h/2-view.h/(2*pitch),bottom=top+view.h/pitch;
+ const cells=[];
+ for(let j=Math.floor(top/9)-2;j<=Math.ceil(bottom/9)+1;j++){
+   for(let i=Math.floor(view.x/9)-2;i<=Math.ceil((view.x+view.w)/9)+1;i++){
+     const a=reliefPoint(i,j),b=reliefPoint(i+1,j),c=reliefPoint(i+1,j+1),d=reliefPoint(i,j+1);
+     const points=[a.pt,b.pt,c.pt,d.pt].join(' ');
+     const light=(b.z-a.z+c.z-d.z)*.065+(d.z-a.z+c.z-b.z)*.028;
+     const rand=mulberry(389*i+j*527),grain=rand();
+     const tint=light>0?'#ffffbe':'#155f47';
+     const alpha=Math.min(.36,.035+Math.abs(light)+grain*.06);
+     cells.push(`<polygon points="${points}" fill="${tint}" fill-opacity="${alpha.toFixed(2)}" stroke="#446434" stroke-width=".09" stroke-opacity=".24"/>`);
+     if(grain<.15&&j>42&&seasonOf()!=="冬"){
+       cells.push(`<polygon points="${points}" fill="#ffcf59" opacity=".33"/>`);
+       let lines="";
+       for(let r=.12;r<1;r+=.15){
+         const mix=(p,q)=>[(p.x+(q.x-p.x)*r).toFixed(2),(p.y-p.z+(q.y-q.z-p.y+p.z)*r).toFixed(2)].join(',');
+         lines+="M"+mix(a,b)+"L"+mix(d,c);
+       }
+       cells.push(`<path d="${lines}" stroke="#fff3a9" stroke-width=".18" opacity=".55"/>`);
+     }
+     if(grain>.89){
+       const snowy=j<38||seasonOf()==="冬";
+       cells.push(`<g transform="translate(${a.pt}) scale(${snowy?1.3:.91})"><ellipse cx="2" cy="1" rx="6" ry="1.8" fill="#143f42" opacity=".15"/>
+         <path d="M-6 0Q-1 -10 6 0Q0 2 -6 0" fill="${snowy?'#9ab4b3':'#89ba5d'}"/>
+         <path d="M-6 0Q-1 -10 6 0Q0 2 -6 0" fill="url(#ridge)"/>
+         ${snowy?'<path d="M-3 -4Q-1 -6 2 -4L.8 -3L-.6 -3.7L-2 -2.9Z" fill="white"/>':''}</g>`);
+     }
+   }
+ }
+ return '<g clip-path="url(#island)" pointer-events="none">'+cells.join('')+'</g>';
+}
+function grove(t,z,leaf,pitch){
+ const pine=t.k==="pine",snow=seasonOf()==="冬";
+ const boughs=pine?[-.2,-.74,-1.19].map((y,i)=>
+   `<g transform="translate(0 ${y}) scale(${1-i*.17})"><path d="M-.74 0L0 -1.35L.74 0Q0 .32 -.74 0" fill="${leaf}"/><path d="M0 -1.35L.74 0Q.32 .15 -.16 .15Z" fill="#064b49" opacity=".46"/><path d="M-.53 -.37L0 -1.35L-.12 -.52Z" fill="${snow?'white':'#d8f983'}" opacity=".8"/></g>`).join(""):
+   [[-.32,-.9,.56],[.32,-.93,.65],[-.08,-1.47,.68]].map(([x,y,r])=>
+     `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${leaf}"/><circle r="${r}" fill="url(#canopy)"/>${snow?'<ellipse cx="-.1" cy="-.32" rx=".49" ry=".25" fill="#fff"/>':''}</g>`).join("");
+ return `<g transform="translate(${t.x} ${t.y}) scale(${z} ${z/pitch})" pointer-events="none"><ellipse cx=".5" cy=".04" rx="1.17" ry=".34" fill="#123f36" opacity=".24"/><path d="M-.13 0L-.08 -1H.14V0Z" fill="#70462e"/>${boughs}</g>`;
+}
+function inView(x,y,m){return x>=view.x-m&&x<=view.x+view.w+m&&Math.abs(y-view.y-view.h/2)<=view.h/(tilted?2*BOARD_PITCH:2)+m;}
 const MAJOR=c=>CITIES[c].base>=180||CITIES[c].plots>=5;
 let tilted=true;
 const fleet=['駅馬車','蒸気機関車','二階建てバス','高速列車','帆船','蒸気船','客船','高速フェリー'];
@@ -1453,12 +1514,14 @@ for(const [kind,title,places] of [
 function landmark(key){
  const {kind:k}=townArt[key],seed=CITY_NODE[key],ink='#233e56',stone=['#ffd693','#f4ab73','#ffdfb4','#e2c5ac'][seed%4],
  roof=['#266486','#b93836','#167d7c','#594f78'][seed%4],red='#d94b38',white='#fff6d9';
- let a='<ellipse cy="1" rx="29" ry="6" fill="#193847" opacity=".24"/><g stroke="'+ink+'" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">';
+ let a='<ellipse cx="7" cy="3" rx="30" ry="7" fill="#143744" opacity=".3"/><g transform="matrix(.89 .14 0 1 -3 0)" stroke="'+ink+'" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">';
  function path(d,c,w=1.25){a+='<path d="'+d+'" fill="'+c+'" stroke-width="'+w+'"/>'}
  function rect(x,y,w,h,c){a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
  function dot(x,y,r,c){a+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
  function wall(x,y,w,h,c=stone){
-   path(`M${x+w} ${y}l5 -3v${h}l-5 3Z`,'#98705c');
+   path(`M${x} ${y}l9 -7h${w}l-9 7Z`,'#ffedb7');
+   path(`M${x+w} ${y}l9 -7v${h}l-9 7Z`,'#996449');
+   if(h>=16)for(let row=4;row<h-4;row+=9)path(`M${x+w+3} ${y+row-2}l3 -2v5l-3 2Z`,'#433f4b',.6);
    rect(x,y,w,h,c);
  }
  function pane(x,y){rect(x-1.5,y,3,5,'#34566c');path('M'+(x-1)+' '+(y+1)+'h2','#fff',.4)}
@@ -1469,7 +1532,10 @@ function landmark(key){
    pane(x,y+5);
  }
  function house(x,y,w,c,r){
-   wall(x,y,w,-y,c);path(`M${x-2} ${y}l${w/2+2} -9 ${w/2+2} 9Z`,r);
+   wall(x,y,w,-y,c);
+   path(`M${x+w/2} ${y-9}l9 -7 ${w/2+2} 9 -9 7Z`,r);
+   path(`M${x+w/2} ${y-9}l9 -7 ${w/2+2} 9 -9 7Z`,'#182d4480',.5);
+   path(`M${x-2} ${y}l${w/2+2} -9 ${w/2+2} 9Z`,r);
    for(let j=x+4;j<x+w-1;j+=7)pane(j,y+3);
  }
  function dial(x,y){dot(x,y,6,white);path(`M${x} ${y-4}v4l3 2`,'none',1.7)}
@@ -1543,24 +1609,28 @@ function renderMap(){
   const svg=$("svg");const u=svgPx();       // u = 画面の1ピクセルが地図の何単位か
   svg.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} ${view.h}`);
   const close=view.w<CLOSE_W*2.2,mid=view.w<CLOSE_W*5;
-  const T=u*15;                            // マスの大きさ（画面で約15px）
+  const T=u*16;                            // マスの大きさ（画面で約15px）
   const RW=Math.max(u*1.6,Math.min(u*11,3.4)),k=RW/(u*11); // 線路の太さ（引いて見るときは細く）
-  let s=`<defs><pattern id="waves" width="${u*40}" height="${u*20}" patternUnits="userSpaceOnUse"><rect width="${u*40}" height="${u*20}" fill="#4aa8e0"/><path d="M0 ${u*10} q${u*10} ${-u*5} ${u*20} 0 t${u*20} 0" fill="none" stroke="#7cc4ef" stroke-width="${u*1.5}"/></pattern></defs>`;
-  const pitch=tilted?.76:1,cy=view.y+view.h/2;
+  let s=(tilted?surfaceDefs:"")+`<defs><pattern id="waves" width="${u*40}" height="${u*20}" patternUnits="userSpaceOnUse"><rect width="${u*40}" height="${u*20}" fill="#299dc8"/><path d="M0 ${u*10} q${u*10} ${-u*5} ${u*20} 0 t${u*20} 0" fill="none" stroke="#7cc4ef" stroke-width="${u*1.5}"/></pattern></defs>`;
+  const pitch=tilted?BOARD_PITCH:1,cy=view.y+view.h/2;
   s+='<rect x="'+view.x+'" y="'+view.y+'" width="'+view.w+'" height="'+view.h+'" fill="'+(close?'url(#waves)':'#4aa8e0')+'"/>';
   s+='<g transform="translate(0 '+(cy*(1-pitch))+') scale(1 '+pitch+')">';
-  if(tilted)s+='<path d="'+OUTLINE_D+'" transform="translate(0 '+u*9+')" fill="#97734f" stroke="#286a86" stroke-width="'+u*3+'"/>';
+  if(tilted)for(const [h,c] of [[15,'#1a7492'],[12,'#886448'],[8,'#ca915a'],[4,'#f1cc85']]){
+    s+='<path d="'+OUTLINE_D+'" transform="translate(0 '+u*h+')" fill="'+c+'" stroke="'+c+'" stroke-width="'+u*3+'"/>';
+  }
   s+=`<path d="${OUTLINE_D}" fill="${({春:'#ace07c',夏:'#8dd563',秋:'#e3cc78',冬:'#dbefec'})[seasonOf()]}" stroke="#e9e3c8" stroke-width="${u*(close?5:2)}" stroke-linejoin="round"/><path d="${OUTLINE_D}" fill="none" stroke="#4f9a36" stroke-width="${u*1.2}"/>`;
-  // 木
-  if(mid){const ts=u*(close?11:5);
+  if(tilted&&close)s+=countryside(pitch);
+  if(mid){const ts=u*(close?8:4);
     for(const t of TREES){if(!inView(t.x,t.y,ts))continue;const z=ts*t.s;
       const leaf=({春:t.k==="blossom"?"#fd99b2":"#64b85d",夏:"#38a869",秋:t.s>1?"#e57933":"#db9c28",冬:"#83b6b0"})[seasonOf()];
+      if(tilted){s+=grove(t,z,leaf,pitch);continue;}
       s+='<g transform="translate('+t.x+' '+t.y+') scale('+z+')" pointer-events="none"><ellipse rx=".72" ry=".29" fill="#1a604a" opacity=".19"/><path d="M0 0V-.8" stroke="#815036" stroke-width=".22"/><path d="'+(t.k==="pine"?"M-.7 -.32L-.39 -.91H-.56L0 -2L.56 -.91H.39L.7 -.32Z":"M0 -.31C-1 -.31 -.78 -1.8 0 -1.8S1 -.31 0 -.31")+'" fill="'+leaf+'" stroke="#246749" stroke-width=".07"/><circle cx="-.14" cy="-1.26" r=".2" fill="white" opacity=".4"/></g>';}}
   // 線路（鉄道が来る前は街道、海は航路）
   for(const e of EDGE_NODES){
     if(!e.chain.some(n=>inView(NODES[n].x,NODES[n].y,T*3)))continue;
     const rail=!e.sea&&G.year>=Math.max(CITIES[e.a].rail,CITIES[e.b].rail);
     const d=e.chain.map(n=>NODES[n].x.toFixed(2)+","+NODES[n].y.toFixed(2)).join(" ");
+    if(tilted&&close&&!e.sea)s+=`<polyline points="${d}" transform="translate(0 ${u*3})" stroke="#634824" stroke-opacity=".35" stroke-width="${RW*1.05}" fill="none" stroke-linejoin="round"/>`;
     if(e.sea)s+=`<polyline points="${d}" fill="none" stroke="#ffffff" stroke-width="${Math.max(u*1.4,u*3*k)}" stroke-dasharray="${u*6} ${u*4}" opacity=".85"/>`;
     else if(rail&&close)s+=`<polyline points="${d}" fill="none" stroke="#8d8d8d" stroke-width="${RW}" stroke-linejoin="round"/>
       <polyline points="${d}" fill="none" stroke="#f1f1f1" stroke-width="${RW}" stroke-dasharray="${u*2.2} ${u*2.6}"/>
@@ -1577,7 +1647,18 @@ function renderMap(){
     if(N.type==="city"||!inView(N.x,N.y,T*2))return;
     const [c1,c2,c3]=col[N.type];const t=close?T:Math.min(T*.75,3.6);
     const hl=opts.includes(i)||ends[i];if(!mid&&!hl)return;
-    s+=`<g class="sq" data-n="${i}"><rect x="${N.x-t/2}" y="${N.y-t/2+(tilted?t*.19:0)}" width="${t}" height="${t}" rx="${t*.12}" fill="${c2}"/>
+    if(tilted&&close){
+      const edge=hl?'#fff824':'#fff8df';
+      s+=`<g class="sq" data-n="${i}" transform="translate(${N.x} ${N.y}) scale(${t})">
+        <ellipse cx=".16" cy=".36" rx=".79" ry=".53" fill="#143541" opacity=".3"/>
+        <path d="M-.62 -.46L.41 -.76L.69 .26V.71L-.34 1.01L-.62 -.01Z" fill="${c2}" stroke="#193d56" stroke-width=".06"/>
+        <path d="M-.62 -.46L-.34 .56V1.01L-.62 -.01Z" fill="${c3}"/>
+        <g transform="matrix(1 -.29 .28 1 .035 -.1)">
+          <rect x="-.51" y="-.51" width="1.02" height="1.02" rx=".12" fill="${c1}" stroke="${edge}" stroke-width="${hl?.18:.078}"/>
+          <rect x="-.48" y="-.48" width=".96" height=".96" rx=".11" fill="url(#enamel)"/>
+          <path d="M-.36 -.18V-.36H.1" fill="none" stroke="#fff" opacity=".73" stroke-width=".07" stroke-linecap="round"/>
+        </g></g>`;
+    }else s+=`<g class="sq" data-n="${i}"><rect x="${N.x-t/2}" y="${N.y-t/2+(tilted?t*.19:0)}" width="${t}" height="${t}" rx="${t*.12}" fill="${c2}"/>
       <rect x="${N.x-t/2}" y="${N.y-t/2-t*.1}" width="${t}" height="${t}" rx="${t*.12}" fill="${c1}" stroke="${hl?"#fff200":"#ffffff"}" stroke-width="${hl?u*3:u*1}"/>
       ${close?`<rect x="${N.x-t*.32}" y="${N.y-t*.45}" width="${t*.64}" height="${t*.2}" rx="${t*.08}" fill="${c3}" opacity=".7"/>`:""}</g>`;
     if(opts.includes(i))s+=`<circle cx="${N.x}" cy="${N.y-t*.1}" r="${t*.9}" fill="none" stroke="#fff200" stroke-width="${u*3}" pointer-events="none"><animate attributeName="r" values="${t*.6};${t*1.1};${t*.6}" dur="1s" repeatCount="indefinite"/></circle>`;
@@ -1620,7 +1701,9 @@ function renderMap(){
         <title>${name}・${label}</title>
         <path d="M0 0L${dx} ${dy}" stroke="#fff6d0" stroke-width="3" stroke-dasharray="3 3" pointer-events="none"/>
         <g transform="translate(${dx} ${dy})">
-        <g transform="translate(0 13) scale(${scale})">${landmark(c)}</g>
+        <g transform="translate(0 10) scale(${scale})">
+          ${tilted?'<path d="M-32 0L-6 10L34 0V5L-6 15L-32 5Z" fill="#915936"/><path d="M-32 0L4 -10L34 0L-6 10Z" fill="#fbe6b3" stroke="#fff4c9"/>':''}
+          ${landmark(c)}</g>
         <rect x="${-width/2}" y="15" width="${width}" height="18" rx="6" fill="${G.goal===c?'#ad3429':'#153957'}" stroke="#ffdf92" stroke-width="1.5"/>
         <text y="28" text-anchor="middle" font-size="12" font-weight="800" fill="white" ${name.length>10?'textLength="122" lengthAdjust="spacingAndGlyphs"':''}>${name}</text></g></g>`);
     }else if(MAJOR(c)&&(view.w<500||C.base>=250)){
@@ -1698,12 +1781,12 @@ function renderHud(){
 function initMapEvents(){
   const svg=$("svg");
   $("angle").onclick=()=>{tilted=!tilted;$("angle").textContent=tilted?"真上から":"3D表示";renderMap();};
-  const toSvg=(ev)=>{const r=svg.getBoundingClientRect();return [view.x+(ev.clientX-r.left)/r.width*view.w,view.y+view.h*(.5+((ev.clientY-r.top)/r.height-.5)/(tilted?.76:1))];};
+  const toSvg=(ev)=>{const r=svg.getBoundingClientRect();return [view.x+(ev.clientX-r.left)/r.width*view.w,view.y+view.h*(.5+((ev.clientY-r.top)/r.height-.5)/(tilted?BOARD_PITCH:1))];};
   svg.addEventListener("wheel",ev=>{ev.preventDefault();const [x,y]=toSvg(ev);zoomAt(x,y,ev.deltaY<0?1.25:.8);},{passive:false});
   let drag=null,moved=false;
   svg.addEventListener("pointerdown",ev=>{drag={cx:ev.clientX,cy:ev.clientY,vx:view.x,vy:view.y};moved=false;});
   window.addEventListener("pointermove",ev=>{if(!drag)return;const r=svg.getBoundingClientRect();
-    const dx=(ev.clientX-drag.cx)/r.width*view.w,dy=(ev.clientY-drag.cy)/r.height*view.h/(tilted?.76:1);
+    const dx=(ev.clientX-drag.cx)/r.width*view.w,dy=(ev.clientY-drag.cy)/r.height*view.h/(tilted?BOARD_PITCH:1);
     if(Math.abs(ev.clientX-drag.cx)+Math.abs(ev.clientY-drag.cy)>5)moved=true;
     if(moved){setView(drag.vx-dx,drag.vy-dy,view.w);renderMap();}});
   window.addEventListener("pointerup",ev=>{
