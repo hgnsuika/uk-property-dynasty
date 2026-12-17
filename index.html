@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国不動産王朝 1770 — v1.3</title>
+<title>英国不動産王朝 1770 — v1.4</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -131,7 +131,7 @@ button:active{transform:translateY(1px)}
 .bg-choice .pip{position:absolute;left:4px;top:2px;font:24px/1.1 sans-serif;color:#ad3627;background:white;border-radius:5px}
 #familyDie{display:inline-block;font:42px/1 sans-serif;color:#b8271a;vertical-align:middle;margin-right:8px}
 #familyRoll[hidden],#goTrip[hidden]{display:none}
-</style>
+.postcard{display:flex;align-items:center;gap:12px;border-radius:13px;background:linear-gradient(#9ddff9,#fff5d0 75%,#aed975 75%);padding:6px 12px;margin-bottom:9px;color:#163650}.postcard h2{margin:0;font-size:19px}.postcard b{font-size:13px}.postcard svg{flex:none}</style>
 </head>
 <body>
 <header>
@@ -176,7 +176,7 @@ button:active{transform:translateY(1px)}
     </div>
   </section>
 </main>
-<footer>英国周遊版 v1.3 ・ jtecpc.co.uk November 2026</footer>
+<footer>英国周遊版 v1.4 ・ jtecpc.co.uk November 2026</footer>
 <div id="modalRoot"></div>
 
 <script>
@@ -1391,6 +1391,119 @@ function miniature(kind,color){
   }
   return out;
 }
+// Souvenir miniatures evoke local landmarks and trades across the centuries.
+const townArt={};
+for(const [kind,title,places] of [
+ ['clock','ビッグ・ベン','london'],
+ ['spa','ローマ浴場','bath'],
+ ['bridge','吊り橋','bristol'],
+ ['arch','アーチ橋','newcastle middlesbrough sunderland'],
+ ['palace','ロイヤル・パビリオン','brighton'],
+ ['keep','丘の上の城','edinburgh stirling inverness lancaster nottingham carlisle cardiff pembroke rochester dover chepstow colchester shrewsbury kendal guildford'],
+ ['royal','王城','windsor balmoral'],
+ ['dome','大学図書館','oxford'],
+ ['chapel','大学の礼拝堂','cambridge standrews egham'],
+ ['spire','尖塔の大聖堂','salisbury norwich truro peterborough wrexham'],
+ ['abbey','大聖堂','york canterbury durham exeter gloucester winchester lincoln hereford worcester armagh kirkwall bangor brecon coventry'],
+ ['kiln','ボトル窯','stoke'],
+ ['mill','織物工場','manchester leeds bradford leicester derby preston dundee'],
+ ['works','製造工場','birmingham sheffield swansea merthyr redruth reading northampton'],
+ ['dock','造船所','belfast glasgow southampton hull'],
+ ['port','港の倉庫','liverpool plymouth portsmouth aberdeen ipswich kingslynn newry'],
+ ['malt','蒸留所','islay talisker bushmills campbeltown tain wick pitlochry elgin oban'],
+ ['light','灯台','holyhead newquay penzance whitby thurso llandudno falmouth scarborough margate'],
+ ['cottages','海辺の家並み','tobermory portree stornoway ullapool stives torquay cowes douglas whitstable hastings montrose tarbert stranraer kirkcaldy yarmouth berwick aberystwyth bournemouth kyle ayr'],
+ ['inn','山の宿','windermere aviemore fortwilliam snowdonia moffat llandrindod'],
+ ['station','鉄道駅','doncaster swindon grantham'],
+ ['timber','木組みの商家','chester thetford bedford taunton barnstaple carmarthen dumfries dorchester perth'],
+ ['pump','温泉保養館','harrogate'],
+ ['hall','市庁舎','derry loughborough'],
+ ['smith','鍛冶屋','gretna'],
+ ['farm','村の農家','heathrow']
+])for(const key of places.split(' '))townArt[key]={kind,title};
+function landmark(key){
+ const {kind:k}=townArt[key],seed=CITY_NODE[key],ink='#233e56',stone=['#ffd693','#f4ab73','#ffdfb4','#e2c5ac'][seed%4],
+ roof=['#266486','#b93836','#167d7c','#594f78'][seed%4],red='#d94b38',white='#fff6d9';
+ let a='<ellipse cy="1" rx="29" ry="6" fill="#193847" opacity=".24"/><g stroke="'+ink+'" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">';
+ function path(d,c,w=1.25){a+='<path d="'+d+'" fill="'+c+'" stroke-width="'+w+'"/>'}
+ function rect(x,y,w,h,c){a+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
+ function dot(x,y,r,c){a+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+ function wall(x,y,w,h,c=stone){
+   path(`M${x+w} ${y}l5 -3v${h}l-5 3Z`,'#98705c');
+   rect(x,y,w,h,c);
+ }
+ function pane(x,y){rect(x-1.5,y,3,5,'#34566c');path('M'+(x-1)+' '+(y+1)+'h2','#fff',.4)}
+ function flag(x,y){path(`M${x} ${y}v-10l10 3 -10 3`,red)}
+ function tower(x,y,w=10){
+   wall(x-w/2,y,w,-y);rect(x-w/2-1,y-2,w+2,4,white);
+   for(let j=-1;j<=1;j++)rect(x+j*(w/2-1)-1,y-5,2,4,stone);
+   pane(x,y+5);
+ }
+ function house(x,y,w,c,r){
+   wall(x,y,w,-y,c);path(`M${x-2} ${y}l${w/2+2} -9 ${w/2+2} 9Z`,r);
+   for(let j=x+4;j<x+w-1;j+=7)pane(j,y+3);
+ }
+ function dial(x,y){dot(x,y,6,white);path(`M${x} ${y-4}v4l3 2`,'none',1.7)}
+ function water(){path('M-28 0q5 4 10 0t10 0t10 0t10 0t10 0t10 0v3h-60Z','#46c7db',.6)}
+ function dome(x,y,r){path(`M${x-r} ${y}q-1 ${-r*.7} ${r} ${-r*1.4}q${r+1} ${r*.7} ${r} ${r*1.4}Z`,'#60b5ad');dot(x,y-r*1.4,1.6,'#ffca52')}
+ function stack(x,h){rect(x,-h,6,h,red);rect(x-1,-h,8,4,white)}
+ switch(k){
+ case 'clock':
+  wall(-25,-14,47,14,'#efac4a');for(let x=-22;x<21;x+=6)pane(x,-10);
+  wall(-7,-37,14,37,'#ffd16c');rect(-9,-38,18,17,'#c88940');dial(0,-30);
+  path('M-10 -38L-4 -46H4L10 -38ZM-4 -46L0 -58L4 -46Z','#275875');rect(-9,-21,18,3,white);break;
+ case 'pump':case 'spa':case 'hall':case 'dome':
+  wall(-21,-22,40,20,white);
+  for(let x=-18;x<=17;x+=7)rect(x,-22,3,20,stone);
+  path('M-25 -22L0 -35L24 -22Z',red);
+  if(k==='dome'){wall(-12,-31,24,9);dome(0,-31,14)}
+  if(k==='spa'||k==='pump'){path('M-19 -5H18L28 4H-28Z','#4ac8c1');path('M-10 -1h16M1 2h12','none',.6)}
+  if(k==='hall')dial(0,-27);break;
+ case 'bridge':case 'arch':
+  if(k==='bridge'){for(const x of [-19,16])wall(x-3,-30,6,30);path('M-30 -13L-19 -30Q0 1 16 -30L30 -13','none',2)}
+  else path('M-28 -10Q0 -49 28 -10M-26 -9Q0 -39 26 -9','none',3);
+  for(let x=-12;x<=12;x+=6)path('M'+x+' -10V'+(k==='arch'?-24:-16),'none',1);
+  rect(-30,-11,60,4,red);water();break;
+ case 'keep':case 'royal':
+  path('M-30 1L-21 -16L8 -23L29 1Z','#758879');
+  tower(0,-34,17);flag(0,-38);wall(-20,-18,40,17);
+  tower(-20,-23);tower(18,-25);path('M-5 0V-7A5 5 0 0 1 5 -7V0Z',ink);
+  if(k==='royal')for(const x of [-20,18])path('M'+(x-7)+' -27l7 -14 7 14Z',roof);break;
+ case 'abbey':case 'spire':case 'chapel':case 'palace':
+  house(-20,-22,40,white,roof);
+  for(const x of [-17,16]){
+    tower(x,k==='chapel'?-23:-29,8);
+    if(k==='palace')dome(x,-31,6);
+    if(k==='chapel'||k==='spire')path('M'+(x-5)+' -31l5 -13 5 13Z',roof);
+  }
+  if(k==='spire')path('M-7 -25L0 -54L7 -25Z',roof);
+  if(k==='palace')dome(0,-23,14);
+  dot(0,-17,5,'#86cdde');path('M-4 0V-7L0 -11L4 -7V0Z',ink);break;
+ case 'light':
+  path('M-16 0L-9 -37H9L16 0Z',white);path('M-12 -23H12L14 -13H-14Z',red);
+  rect(-8,-44,16,8,'#ffce40');path('M-12 -44L0 -52L12 -44ZM-13 -36H13V-33H-13Z',red);water();break;
+ case 'kiln':case 'malt':
+  house(-23,-15,42,white,roof);
+  for(const x of [-12,9])path(k==='kiln'?`M${x-10} 0q-1 -14 6 -26v-10h8v10q7 12 6 26Z`:`M${x-12} -16l9 -16v-6h6v6l9 16Z`,k==='kiln'?'#bf6443':ink);
+  if(k==='malt')rect(-18,-38,12,4,red);break;
+ case 'works':case 'mill':case 'dock':case 'port':
+  if(k==='dock'){path('M-22 -5V-35H24L-17 -26V-5ZM15 -33V-18H11','#ffbf31',2)}
+  else {stack(-20,36);if(k==='works')stack(-10,43)}
+  wall(-24,-16,44,16,'#c96243');
+  for(let x=-24;x<18;x+=15){path('M'+x+' -16l14 -9v9Z',roof);pane(x+5,-12);pane(x+11,-12)}
+  if(k==='port'||k==='dock'){path('M-15 -5H29L22 3H-9Z',ink);water()}break;
+ case 'station':
+  wall(-24,-16,46,16);path('M-27 -16H25L19 -22H-22Z',roof);house(-9,-24,18,white,red);dial(0,-18);rect(-4,-9,8,9,ink);break;
+ case 'cottages':
+  ['#ed8764','#ffda64','#63c5be','#f5aad0'].forEach((c,i)=>house(i*13-26,-13-(seed+i*3)%9,13,c,roof));water();break;
+ default:
+  if(k==='inn')path('M-31 0L-10 -41L0 -24L10 -36L31 0Z','#8aaaba');
+  stack(9,31);house(-20,-20,39,white,k==='smith'?ink:roof);
+  if(k==='timber')path('M-19 -19L-6 -2M-19 -2L-6 -19M6 -19L18 -2M6 -2L18 -19M-20 -11H19','none',2);
+  rect(-4,-10,8,10,k==='smith'?'#ff892b':roof);
+ }
+ return a+'</g>';
+}
 function renderMap(){
   const banner=$("goalBtn");
   banner.style.display=G.goal?"block":"none";
@@ -1440,24 +1553,53 @@ function renderMap(){
       ${close?`<rect x="${N.x-t*.32}" y="${N.y-t*.45}" width="${t*.64}" height="${t*.2}" rx="${t*.08}" fill="${c3}" opacity=".7"/>`:""}</g>`;
     if(opts.includes(i))s+=`<circle cx="${N.x}" cy="${N.y-t*.1}" r="${t*.9}" fill="none" stroke="#fff200" stroke-width="${u*3}" pointer-events="none"><animate attributeName="r" values="${t*.6};${t*1.1};${t*.6}" dur="1s" repeatCount="indefinite"/></circle>`;
   });
+  // Place scenery in open spaces around the station, using screen pixels.
+  const scenery=[],occupied=[];
+  const sx=n=>(n.x-view.x)/u,sy=n=>(n.y-cy)*pitch/u+view.h/(2*u);
+  if(close)for(const [j,n] of NODES.entries()){
+    if(!inView(n.x,n.y,80*u))continue;
+    const player=G.houses.some(h=>h.alive&&h.pos===j);
+    occupied.push([sx(n),sy(n)-(player?9:0),player?32:opts.includes(j)?16:9,player?29:10]);
+  }
+  function scenicSpot(n){
+    const x=sx(n),y=sy(n);
+    let best=Infinity,spot;
+    for(const [dx,dy] of [[0,-54],[43,-38],[-43,-38],[49,5],[-49,5],[0,53],[72,-10],[-72,-10],[50,49],[-50,49]]){
+      let cost=Math.hypot(dx,dy)*.1;
+      if(x+dx<29||x+dx>view.w/u-29||y+dy<37||y+dy>view.h/u-37)cost+=5000;
+      for(const [px,py,w,h] of occupied){
+        cost+=Math.max(0,w+26-Math.abs(px-x-dx))*Math.max(0,h+31-Math.abs(py-y-dy));
+      }
+      if(cost<best){best=cost;spot=[dx,dy]}
+    }
+    occupied.push([x+spot[0],y+spot[1],32,32]);
+    return spot;
+  }
   // 駅（都市）マスと駅名
   NODES.forEach((N,i)=>{
     if(N.type!=="city"||!inView(N.x,N.y,T*6))return;const c=N.city,C=CITIES[c];
     const t=close?T*1.15:Math.min(T*.85,6);const hl=opts.includes(i)||ends[i];
     s+=`<g class="city-node" data-n="${i}"><rect x="${N.x-t/2}" y="${N.y-t/2}" width="${t}" height="${t}" rx="${t*.1}" fill="#b9b9c9"/>
       <rect x="${N.x-t/2}" y="${N.y-t/2-t*.1}" width="${t}" height="${t}" rx="${t*.1}" fill="#ffffff" stroke="${hl?"#fff200":G.sel===c?"#c0392b":"#9a8fb0"}" stroke-width="${hl?u*3:u*1.2}"/>
-      ${tilted&&close?'<g transform="translate('+N.x+' '+N.y+') scale('+t/25+')">'+miniature(8,ADJ[i].some(n=>NODES[n].sea)?'#167db3':'#df5451')+'</g>':'<circle cx="'+N.x+'" cy="'+N.y+'" r="'+t*.3+'" fill="#9554a8"/>'}`;
+      <circle cx="${N.x}" cy="${N.y}" r="${t*.29}" fill="${ADJ[i].some(n=>NODES[n].sea)?'#1187a3':'#ba4544'}"/></g>`;
+    const name=(ADJ[i].some(n=>NODES[n].sea)?"⚓":"")+C.name.split('（')[0],label=townArt[c].title;
+    if(close){
+      const [dx,dy]=scenicSpot(N),scale=view.w<165?.94:.72;
+      const width=Math.max(54,Math.min(134,name.length*12+14));
 
-
-    if(close||(MAJOR(c)&&(view.w<500||C.base>=250))){
-      const fs=u*(close?12:10),name=(ADJ[i].some(n=>NODES[n].sea)?"⚓":"")+C.name.replace(/（.*）/,"");const bw=name.length*fs+u*8;
-      const ly=N.y-t*.6-fs*(close?3.6:1.1); // 駒と重ならないよう少し上に
-      s+=`<rect x="${N.x-bw/2}" y="${ly-fs*.95}" width="${bw}" height="${fs*1.35}" rx="${u*2}" fill="#173d59" stroke="#ffdf92" stroke-width="${u*1.2}"/>
-        <text x="${N.x}" y="${ly}" font-size="${fs}" text-anchor="middle" font-weight="800" fill="#fff">${uniOpen(c)?"🎓":""}${name}</text>`;
-      if(close)s+=`<text x="${N.x+t*.85}" y="${N.y+t*.95}" font-size="${u*16}" text-anchor="middle" pointer-events="none">${factoryIcon(c)}</text>`;
+      scenery.push(`<g data-n="${i}" class="city-node" transform="translate(${N.x} ${N.y}) scale(${u} ${u/pitch})" pointer-events="${G.phase==="move"?"none":"visiblePainted"}">
+        <title>${name}・${label}</title>
+        <path d="M0 0L${dx} ${dy}" stroke="#fff6d0" stroke-width="3" stroke-dasharray="3 3" pointer-events="none"/>
+        <g transform="translate(${dx} ${dy})">
+        <g transform="translate(0 13) scale(${scale})">${landmark(c)}</g>
+        <rect x="${-width/2}" y="15" width="${width}" height="18" rx="6" fill="${G.goal===c?'#ad3429':'#153957'}" stroke="#ffdf92" stroke-width="1.5"/>
+        <text y="28" text-anchor="middle" font-size="12" font-weight="800" fill="white" ${name.length>10?'textLength="122" lengthAdjust="spacingAndGlyphs"':''}>${name}</text></g></g>`);
+    }else if(MAJOR(c)&&(view.w<500||C.base>=250)){
+      s+=`<g class="city-node" data-n="${i}" transform="translate(${N.x} ${N.y}) scale(${u} ${u/pitch})"><text y="-10" font-size="11" text-anchor="middle" font-weight="800" stroke="#fff" paint-order="stroke" stroke-width="3" fill="#163651">${name}</text></g>`;
     }
-    s+=`</g>`;
+
   });
+  s+=scenery.join("");
   if(G.goal){
     const dest=CITY_NODE[G.goal],p=NODES[dest];
     s+='<g transform="translate('+p.x+' '+p.y+') scale('+u+' '+u/pitch+')" pointer-events="none"><circle r="14" fill="none" stroke="#ffcb2f" stroke-width="4"/><path d="M0 0V-36" stroke="#472332" stroke-width="3"/><path d="M0 -37H32L25 -28L32 -19H0Z" fill="#cb243c" stroke="white" stroke-width="2"/><text x="13" y="-23" fill="white" text-anchor="middle" font-size="14">★</text></g>';
@@ -1580,7 +1722,7 @@ function ownerLabel(p){
 function renderCity(){
   const c=G.sel||cityAt(me().pos)||"london";const C=CITIES[c];
   const here=cityAt(me().pos)===c&&G.phase==="act"&&!G.over;
-  let html=`<div class="city-head"><h2>${C.name}</h2><span class="ind">地場産業：<b>${IND[c].name}</b>（景気 ${indF(c).toFixed(2)}）・波及効果 +${Math.round(anchorSum(c)*100)}%・鉄道 ${C.rail>3000?"なし":G.year>=C.rail?"開通":C.rail+"年〜"}</span></div>`;
+  let html=`<div class="postcard"><svg viewBox="-36 -61 72 70" width="86" height="82" aria-hidden="true">${landmark(c)}</svg><div><h2>${C.name}</h2><b>${townArt[c].title}</b>　${factoryIcon(c)} ${uniOpen(c)?"🎓":""}</div></div><div class="city-head"><span class="ind">地場産業：<b>${IND[c].name}</b>（景気 ${indF(c).toFixed(2)}）・波及効果 +${Math.round(anchorSum(c)*100)}%・鉄道 ${C.rail>3000?"なし":G.year>=C.rail?"開通":C.rail+"年〜"}</span></div>`;
   if(C.uni)html+=`<div class="hint">🎓 ${C.uni}：${uniOpen(c)?"大学が周りの地価を支えている（買えない核施設）。":`${C.uniY}年に誕生予定（この試作版の時代より後のものもあります）。`}${(c==="oxford"||c==="cambridge")?"カレッジは土地を売らず、99年リースで貸すだけ。":""}</div>`;
   if(c==="bath")html+=`<div class="hint">♨️ ローマ時代からの温泉（核施設）。${G.year<1820?"上流階級の社交場として大にぎわい。":"保養地の人気はブライトンなど海辺へ移りつつある。"}</div>`;
   if(c==="heathrow")html+=`<div class="hint">🌾 今はロンドン西の小さな村。この先どうなるかは、まだ誰も知らない。</div>`;
