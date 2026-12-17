@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国不動産王朝 1770 — v1.8</title>
+<title>英国不動産王朝 1770 — v1.9</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -135,6 +135,18 @@ button:active{transform:translateY(1px)}
 .local-friend{cursor:pointer}
 @keyframes friendlyHop{0%,65%,100%{transform:translateY(0)}78%{transform:translateY(-4px) rotate(-4deg)}89%{transform:translateY(-1px) rotate(3deg)}}
 @media(prefers-reduced-motion:no-preference){.friend-bob{animation:friendlyHop 2.9s ease-in-out infinite}.local-friend:hover .friend-bob{animation-duration:.8s}}
+#toss{width:min(92vw,680px);max-height:95dvh;border:3px solid #ffda75;border-radius:26px;padding:16px;background:radial-gradient(ellipse at 50% 39%,#197c79,#103650 78%);box-shadow:0 14px 65px #07162888;color:#fff9dc;text-align:center;overflow:auto}
+#toss::backdrop{background:#061b32af;backdrop-filter:blur(3px)}
+#toss strong{display:block;font-size:clamp(17px,3vw,25px);letter-spacing:.07em}
+#toss .tray{display:grid;grid-template-columns:repeat(var(--cols),var(--side));justify-content:center;gap:calc(var(--side)*.44);padding:calc(var(--side)*.77) 0 calc(var(--side)*.38)}
+#toss .slot{position:relative;width:var(--side);height:var(--side);perspective:650px}
+#toss .slot:before{content:"";position:absolute;inset:78% -6% -14%;background:#061830aa;border-radius:50%;filter:blur(5px)}
+#toss .cube{position:absolute;inset:0;transform-style:preserve-3d}
+#toss .facet{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10%;border-radius:15%;background:linear-gradient(145deg,#fff,#fff7dd 76%,#e3c795);box-shadow:inset 0 0 0 1px #ccba92,inset -2px -3px 3px #97632440;backface-visibility:hidden;transform:var(--face) translateZ(calc(var(--side)*.49))}
+#toss .facet i{background:#172f4b;border-radius:50%;margin:12%;box-shadow:inset 1px 2px 2px #010d1a99}
+#toss .facet:first-child i{background:#e63529;transform:scale(1.58)}
+#toss output{display:block;min-height:1.4em;line-height:1.4;font-size:clamp(24px,5vw,44px);font-weight:950;color:#ffe379;text-shadow:0 3px #622f1e}
+#toss button{background:#11324e;border:1px solid #97cfc9;padding:6px 20px;color:white;font-size:13px}
 </style>
 </head>
 <body>
@@ -180,7 +192,8 @@ button:active{transform:translateY(1px)}
     </div>
   </section>
 </main>
-<footer>英国周遊版 v1.8 ・ jtecpc.co.uk November 2026</footer>
+<footer>英国周遊版 v1.9 ・ jtecpc.co.uk November 2026</footer>
+<dialog id="toss" aria-label="サイコロ"></dialog>
 <div id="modalRoot"></div>
 
 <script>
@@ -940,8 +953,69 @@ function endsFrom(start,N,prev=-1){
   return ends;
 }
 // 桃鉄のように、サイコロの目の数だけ1マスずつ進む（分かれ道では方向を選ぶ）
-function rollDice(){se("dice");const diceBox=$("dice");diceBox.classList.remove("bounce");void diceBox.offsetWidth;diceBox.classList.add("bounce");
+// Each cube settles on the pre-rolled value used by movement.
+const dieSides=[
+ [0,0,[5]],[0,90,[1,9]],[90,0,[1,5,9]],[-90,0,[1,3,7,9]],[0,-90,[1,3,5,7,9]],[0,180,[1,3,4,6,7,9]]
+];
+function dieHTML(value){
+ const faces=dieSides.map(([x,y,pips])=>'<span class="facet" style="--face:rotateX('+x+'deg) rotateY('+y+'deg)">'+pips.map(p=>'<i style="grid-area:'+(1+Math.floor((p-1)/3))+' / '+(1+(p-1)%3)+'"></i>').join("")+'</span>').join("");
+ return '<div class="slot" aria-label="'+value+'の目"><div class="cube">'+faces+'</div></div>';
+}
+async function showThrow(values,family=false){
+ const panel=$("toss"),reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ const cols=Math.min(5,values.length<=5?values.length:Math.ceil(values.length/2));
+ const total=values.reduce((a,b)=>a+b,0),timers=[];
+ const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+ const result=family?(total===6?"6！ もう一度":"出目 "+total):"合計 "+total+" マス！";
+ try{
+   se("dice");
+   if(!panel.showModal)return;
+   panel.style.setProperty("--cols",cols);
+   panel.style.setProperty("--side","min(86px, 17dvh, "+(54/cols)+"vw)");
+   panel.innerHTML='<strong>'+(family?"運命のサイコロ":G.year+"年 "+(G.month+1)+"月　サイコロ "+values.length+"個")+'</strong><div class="tray">'+values.map(dieHTML).join("")+'</div><output aria-live="polite">…</output><button type="button">演出をスキップ</button>';
+   panel.showModal();
+   const cubes=panel.querySelectorAll(".cube"),out=panel.querySelector("output");
+   const duration=reduced?0:960;
+   const delay=reduced?0:Math.min(110,440/Math.max(1,values.length-1));
+   cubes.forEach((cube,i)=>{
+     const [x,y]=dieSides[values[i]-1],sign=i%2?1:-1;
+     const pose=(lift,spin,tilt)=>'translateY('+lift+'%) rotateX('+(tilt+spin*360)+'deg) rotateY('+(sign*spin*360-tilt)+'deg) rotateY('+(-y)+'deg) rotateX('+(-x)+'deg)';
+     cube.style.transform=pose(0,0,7);
+     if(!reduced&&cube.animate)cube.animate([
+       {transform:pose(-82,2,28),opacity:0,offset:0},
+       {transform:pose(0,1.1,12),opacity:1,offset:.4,easing:"ease-out"},
+       {transform:pose(-42,.63,22),offset:.58,easing:"ease-in"},
+       {transform:pose(0,.21,9),offset:.78,easing:"ease-out"},
+       {transform:pose(-11,.08,14),offset:.88,easing:"ease-in"},
+       {transform:cube.style.transform,offset:1}
+     ],{duration,delay:i*delay,fill:"backwards"});
+     if(!reduced&&i<6)later(()=>se("tick"),duration+i*delay);
+   });
+   const end=duration+(values.length-1)*delay;
+   await new Promise(resolve=>{
+     panel.oncancel=e=>{e.preventDefault();resolve()};
+     panel.querySelector("button").onclick=()=>resolve();
+     if(!reduced)later(()=>se("dice"),380);
+     later(()=>{
+       out.textContent=result;
+       if(!family)se("stop");
+       if(!reduced&&out.animate)out.animate([{transform:"scale(.65)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:320});
+     },end+45);
+     later(resolve,end+(reduced?550:900));
+   });
+ }finally{
+   timers.forEach(t=>clearTimeout(t));panel.oncancel=null;
+   if(panel.open)panel.close();
+   panel.innerHTML="";
+ }
+}
+async function rollDice(){
+  if(G.anim||G.over||G.phase!=="roll")return;
+  G.anim=true;
+  $("btnRoll").disabled=true;$("btnEnd").disabled=true;
+  unlockSound();
   G.dice=Array.from({length:diceCount()+me().extraDice+(S(me(),"stride")?1:0)},()=>ri(1,6));me().extraDice=0;
+  try{await showThrow(G.dice)}catch(err){console.warn(err)}finally{G.anim=false}
   const N=G.dice.reduce((a,b)=>a+b,0);
   G.mv={total:N,path:[me().pos]};G.showReach=false;G.phase="move";
   follow(me().pos,true);render();
@@ -2175,16 +2249,11 @@ async function start(){
   draw.onclick=async()=>{
     if(rolling||choice!==null)return;
     rolling=true;draw.disabled=true;
-    const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     for(;;){
-      se("dice");
       draw.textContent="抽選中…";
-      if(!reduced)for(let j=0;j<12;j++){
-        $("bio").innerHTML='<span id="familyDie">'+faces[(j*5)%6]+'</span>';
-        await wait(36+j*6);
-      }
       const n=ri(1,6);
+      try{await showThrow([n],true)}catch(err){console.warn(err)}
       if(n===6){
         $("bio").innerHTML='<span id="familyDie">⚅</span>6が出た！ もう一度振ります';
         se("tick");await wait(850);continue;
