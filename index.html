@@ -97,8 +97,8 @@ table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-a
   <section>
     <div class="card" id="map">
       <h2>イギリス全図</h2>
-      <div class="zoom"><button class="ghost" id="zIn">＋</button><button class="ghost" id="zOut">−</button><button class="ghost" id="angle">真上から</button><button class="ghost" id="zAll">全体</button><button class="ghost" id="zMe">自分の駒へ</button></div>
-      <div style="position:relative"><svg id="svg" viewBox="0 0 762 503"></svg><div id="hud"></div></div><div id="branches" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:5px 0"></div>
+      <div class="zoom"><button class="ghost" id="soundBtn">SE</button><button class="ghost" id="zIn">＋</button><button class="ghost" id="zOut">−</button><button class="ghost" id="angle">真上から</button><button class="ghost" id="zAll">全体</button><button class="ghost" id="zMe">自分の駒へ</button></div>
+      <button id="goalBtn" style="display:none;width:100%;background:#163d59;color:#fff2ba;border:2px solid #e9bf68;padding:7px;margin:4px 0;font-weight:700"></button><div style="position:relative"><svg id="svg" viewBox="0 0 762 503"></svg><div id="hud"></div></div><div id="branches" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:5px 0"></div>
       <div class="legend">🟦青マス：お金・パラメータが上がる　🟥赤マス：下がる　🟨黄マス：カード駅　🏠駅：都市　🎓大学のある都市　線路：鉄道　茶色の道：鉄道が来る前の街道　白い点線：航路</div>
       <div class="turnbar">
         <button id="btnRoll">サイコロを振る</button>
@@ -658,6 +658,89 @@ function newGame(bgIdx,step){
 
 // ================= ログ・モーダル =================
 function addLog(t){G.log.unshift({y:G.year,t});if(G.log.length>400)G.log.pop();}
+// Local Web Audio effects. Audio is only unlocked from a user gesture.
+let audioCtx, sounds=true;
+try{sounds=localStorage.getItem("dynasty-se")!=="off"}catch{}
+function unlockSound(){
+  if(!sounds)return;
+  try{
+    const AudioEngine=window.AudioContext||window.webkitAudioContext;
+    if(!AudioEngine)return;
+    audioCtx??=new AudioEngine();
+    if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+  }catch{}
+}
+function se(key){
+  if(!sounds||!audioCtx||audioCtx.state!=="running")return;
+  const notes={tick:[960],stop:[523,659,784,1047],arrival:[392,523,659,784,659,1047],dice:[190,310,230,415,540],step:[480],card:[659,988],sea:[330,494]}[key];
+  const dt=key==="dice"?.042:key==="tick"?.04:key==="step"?.065:.108;
+  notes.forEach((hz,i)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+dt*i;
+    o.type=key==="dice"?"triangle":"sine";o.frequency.value=hz;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.085,t+.005);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dt*1.45);
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dt*1.5);
+  });
+}
+function soundControls(){
+  const b=$("soundBtn");
+  const label=()=>{b.textContent=sounds?"🔊 SE オン":"🔇 SE オフ";b.setAttribute("aria-pressed",String(sounds))};
+  label();
+  b.onclick=()=>{
+    sounds=!sounds;label();unlockSound();se("card");
+    try{localStorage.setItem("dynasty-se",sounds?"on":"off")}catch{}
+  };
+  document.addEventListener("click",unlockSound,true);
+  document.addEventListener("keydown",unlockSound,true);
+}
+function distances(goal){
+  const d=Array(NODES.length).fill(Infinity),q=[goal];d[goal]=0;
+  for(const i of q)for(const j of ADJ[i])if(d[j]===Infinity){d[j]=d[i]+1;q.push(j)}
+  return d;
+}
+function wheelCities(){
+  const pool=Object.keys(CITIES).filter(c=>c!==G.goal&&!G.houses.some(h=>h.alive&&h.pos===CITY_NODE[c]));
+  return Array.from({length:8},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+}
+async function spinGoal(){
+  const cities=wheelCities(),winner=Math.floor(Math.random()*8);
+  const labels=cities.map(c=>CITIES[c].name.split("（")[0]);
+  const slices=labels.map((name,i)=>
+    '<g transform="rotate('+i*45+')"><path d="M0 0L-55.1 -133.04A144 144 0 0 1 55.1 -133.04Z" fill="'+["#13577b","#bf4246","#127568","#704481"][i%4]+'" stroke="#ffe7a4" stroke-width="2"/>'+
+    '<text transform="rotate(-90)" x="85" y="5" text-anchor="middle" font-weight="bold" fill="white" font-size="'+Math.min(15,105/name.length)+'">'+name+'</text></g>').join("");
+  const done=modal(`<div style="text-align:center"><h3>次の目的地はどこ？</h3>
+    <svg viewBox="-156 -165 312 318" style="display:block;width:min(100%,38vh,320px);margin:auto">
+    <circle r="149" fill="#f4ba48" stroke="#75461a" stroke-width="4"/>
+    <g id="rotor">${slices}</g><circle r="26" fill="#ffe4a0" stroke="#8e5622" stroke-width="4"/>
+    <text y="8" text-anchor="middle" font-size="24">⚓</text>
+    <path d="M-14 -162H14L0 -128Z" fill="#ffdb42" stroke="#522b16" stroke-width="3"/></svg>
+    <strong id="wheelName" style="font-size:1.3em;color:#9a3927" aria-live="polite">英国を巡る旅</strong>
+    <p id="wheelInfo">ぴったり止まった最初の家に賞金！</p></div>`,[{label:"出発！",v:true}]);
+  const go=$("mbtns").firstElementChild,rotor=$("rotor");
+  go.disabled=true;
+  const steps=24+winner,reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  for(let i=reduced?steps:0;i<=steps;i++){
+    rotor.setAttribute("transform","rotate("+(-45*i)+")");
+    $("wheelName").textContent=labels[i%8];
+    if(i<steps){se("tick");await new Promise(resolve=>setTimeout(resolve,50+190*(i/steps)**5))}
+  }
+  G.goal=cities[winner];G.distance=distances(CITY_NODE[G.goal]);
+  G.prize=200+Math.min(600,G.distance[me().pos]*5);
+  $("wheelInfo").textContent="現在地から最短 "+G.distance[me().pos]+" マス　賞金 "+fmt(G.prize);
+  se("stop");go.disabled=false;addLog("次の目的地は"+CITIES[G.goal].name+"。賞金は"+fmt(G.prize)+"。");
+  render();await done;
+}
+async function goalCheck(i){
+  const h=G.houses[i];
+  if(!G.goal||h.pos!==CITY_NODE[G.goal])return;
+  const name=CITIES[G.goal].name,bonus=G.prize;
+  G.goal=null;G.distance=null;h.cash+=bonus;se("arrival");
+  const msg=h.name+"が"+name+"に一番乗り！";
+  addLog(msg+" 賞金 "+fmt(bonus)+" を獲得。");
+  await modal("<h3>🏆 "+msg+"</h3><p>賞金 "+fmt(bonus)+" を獲得しました。</p>",[{label:"次の目的地を抽選",v:true}]);
+  await spinGoal();
+}
+
 function modal(html,buttons){
   return new Promise(res=>{
     const root=$("modalRoot");
@@ -801,7 +884,7 @@ function endsFrom(start,N,prev=-1){
   return ends;
 }
 // 桃鉄のように、サイコロの目の数だけ1マスずつ進む（分かれ道では方向を選ぶ）
-function rollDice(){
+function rollDice(){se("dice");
   G.dice=Array.from({length:diceCount()+me().extraDice+(S(me(),"stride")?1:0)},()=>ri(1,6));me().extraDice=0;
   const N=G.dice.reduce((a,b)=>a+b,0);
   G.mv={total:N,path:[me().pos]};G.showReach=false;G.phase="move";
@@ -816,7 +899,7 @@ function nextOptions(){
 function reachEnds(){const p=G.mv.path;return endsFrom(p[p.length-1],mvLeft(),p.length>1?p[p.length-2]:-1);}
 async function stepTo(n){
   if(G.phase!=="move"||G.anim||!nextOptions().includes(n))return;
-  G.mv.path.push(n);me().pos=n;follow(n);
+  se(NODES[n].sea?"sea":"step");G.mv.path.push(n);me().pos=n;follow(n);
   if(mvLeft()===0){await arrive();return;}
   render();
 }
@@ -825,12 +908,12 @@ async function moveTo(n){ // 「いけるかな」で光ったマスをクリッ
   if(G.phase!=="move"||G.anim)return;
   const ends=reachEnds();if(!ends[n])return;
   G.anim=true;
-  for(const step of ends[n].slice(1)){G.mv.path.push(step);me().pos=step;follow(step);renderMap();renderHud();await new Promise(r=>setTimeout(r,90));}
+  for(const step of ends[n].slice(1)){se(NODES[step].sea?"sea":"step");G.mv.path.push(step);me().pos=step;follow(step);renderMap();renderHud();await new Promise(r=>setTimeout(r,90));}
   G.anim=false;await arrive();
 }
 async function arrive(){
   const n=me().pos;G.mv=null;G.showReach=false;G.phase="anim";render();
-  await landOn(0,n);
+  await landOn(0,n);await goalCheck(0);
   G.phase="act";const c=cityAt(n);if(c)G.sel=c;render();
 }
 // 季節：桃鉄のように、夏は青マスがおいしく、冬は赤マスが重い
@@ -904,10 +987,10 @@ async function useCard(i){
   const h=me(),k=h.cards[i],C=CARDS[k];
   if(C.when==="roll"&&G.phase!=="roll")return;
   if(C.when==="passive")return;
-  h.cards.splice(i,1);
+  se("card");h.cards.splice(i,1);
   if(k==="express"||k==="limited"){h.extraDice+=k==="limited"?4:2;addLog(`${C.name}を使った。このターンはサイコロが${diceCount()+h.extraDice}個。`);render();return;}
   if(k==="jump"){const cs=Object.keys(CITIES);const c=pick(cs);h.pos=CITY_NODE[c];G.sel=c;G.phase="act";addLog(`ぶっとびカードで${CITIES[c].name}に飛んだ！`);follow(h.pos,true);render();
-    await modal(`<h3>🌀 ぶっとびカード</h3><p>${CITIES[c].name}に飛びました！</p>`);return;}
+    await modal(`<h3>🌀 ぶっとびカード</h3><p>${CITIES[c].name}に飛びました！</p>`);await goalCheck(0);return;}
   if(k==="cityjump"){G.phase="pickcity";addLog("都市飛びカードを使った。");view.reset();render();return;}
   if(k==="news"){const fut=EVENTS.filter(e=>e.y>G.year&&!G.firedEvents[e.y+e.t]).slice(0,3+Math.floor(P(h,"know")/25));
     await modal(`<h3>📰 新聞</h3>`+(fut.length?fut.map(e=>`<div class="ev"><b>${e.y}年ごろ　${e.t}</b>${e.d}</div>`).join(""):"<p>めぼしいうわさはなかった。</p>"));render();return;}
@@ -915,7 +998,7 @@ async function useCard(i){
 }
 
 // ================= CPU =================
-function cpuTurn(hi){
+async function cpuTurn(hi){
   const h=G.houses[hi];if(!h.alive)return;
   let extra=0;const ci=h.cards.findIndex(k=>k==="express"||k==="limited");if(ci>=0){extra=h.cards[ci]==="limited"?4:2;h.cards.splice(ci,1);}
   const N=Array.from({length:diceCount()+extra+(S(h,"stride")?1:0)},()=>ri(1,6)).reduce((a,b)=>a+b,0);
@@ -929,10 +1012,11 @@ function cpuTurn(hi){
       const own=G.plots.filter(p=>p.city===c&&((p.free===hi&&p.lessee==null)||p.lessee===hi)&&!p.b);
       s=(cand.length||own.length)?2+indF(c)*(1+anchorSum(c)):.5;
     }else s=node.type==="blue"?1:node.type==="yellow"?.6:0;
+    if(G.goal)s+=n===CITY_NODE[G.goal]?1000:(G.distance[h.pos]-G.distance[n])*.32;
     s+=Math.random()*.6;
     if(s>bs){bs=s;best=n;}
   }
-  h.pos=best;landOn(hi,best);
+  h.pos=best;await landOn(hi,best);await goalCheck(hi);
   const city=cityAt(best);
   if(city)cpuAct(hi,city);
   if(h.debt>0&&h.cash>h.debt*.5+300)repay(hi,h.cash-300);
@@ -976,7 +1060,7 @@ async function endYear(){
   if(G.anim)return;
   if(G.phase==="roll"){const ok=await modal("<h3>ターンを終える</h3><p>まだサイコロを振っていません。移動せずにターンを終えますか？</p>",[{label:"終える",v:true},{label:"戻る",v:false,ghost:true}]);if(!ok)return;}
   if(G.phase==="move"){if(mvLeft()>0){await modal("<h3>まだ移動中です</h3><p>サイコロの目の数だけ進み切ってから、ターンを終えてください。</p>");return;}const ok=await modal("<h3>ターンを終える</h3><p>まだ移動先を選んでいません。移動せずにターンを終えますか？</p>",[{label:"終える",v:true},{label:"戻る",v:false,ghost:true}]);if(!ok)return;}
-  for(let i=1;i<G.houses.length;i++)cpuTurn(i);
+  for(let i=1;i<G.houses.length;i++)await cpuTurn(i);
   // G.step は1ターンの月数（2・12・24）
   for(let left=G.step;left>0;left-=12){
     const m=Math.min(12,left);
@@ -1257,6 +1341,12 @@ function miniature(kind,color){
   return out;
 }
 function renderMap(){
+  const banner=$("goalBtn");
+  banner.style.display=G.goal?"block":"none";
+  if(G.goal){
+    banner.textContent="🚩 "+CITIES[G.goal].name+"　最短 "+G.distance[me().pos]+" マス　賞金 "+fmt(G.prize)+"　⌖";
+    banner.onclick=()=>{follow(CITY_NODE[G.goal],true);renderMap()};
+  }
   const svg=$("svg");const u=svgPx();       // u = 画面の1ピクセルが地図の何単位か
   svg.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} ${view.h}`);
   const close=view.w<CLOSE_W*2.2,mid=view.w<CLOSE_W*5;
@@ -1317,6 +1407,10 @@ function renderMap(){
     }
     s+=`</g>`;
   });
+  if(G.goal){
+    const dest=CITY_NODE[G.goal],p=NODES[dest];
+    s+='<g transform="translate('+p.x+' '+p.y+') scale('+u+' '+u/pitch+')" pointer-events="none"><circle r="14" fill="none" stroke="#ffcb2f" stroke-width="4"/><path d="M0 0V-36" stroke="#472332" stroke-width="3"/><path d="M0 -37H32L25 -28L32 -19H0Z" fill="#cb243c" stroke="white" stroke-width="2"/><text x="13" y="-23" fill="white" text-anchor="middle" font-size="14">★</text></g>';
+  }
   // 家ごとの乗り物
 
   [...G.houses.keys()].reverse().forEach(i=>{const h=G.houses[i];if(!h.alive)return;const N=NODES[h.pos];
@@ -1352,6 +1446,10 @@ function renderHud(){
       const btn=document.createElement("button"),sea=NODES[n].sea||NODES[me().pos].sea;
       btn.textContent=(sea?"⚓ ":"→ ")+CITIES[NODES[dest].city].name.split("（")[0]+"方面";
       btn.style.cssText="padding:5px 9px;font-size:13px;color:white;background:"+(sea?"#176697":"#276448");
+      if(G.goal){
+        btn.textContent+="（残り最短"+G.distance[n]+"）";
+        if(G.distance[n]<G.distance[me().pos])btn.textContent="★ "+btn.textContent;
+      }
       btn.onclick=()=>stepTo(n);strip.appendChild(btn);
     }
   }
@@ -1381,7 +1479,7 @@ function initMapEvents(){
     if(drag&&!moved){
       const t=ev.target.closest&&ev.target.closest("[data-n]");
       if(t&&svg.contains(t)){const n=+t.dataset.n;
-        if(G.phase==="pickcity"&&NODES[n].type==="city"){me().pos=n;G.sel=NODES[n].city;G.phase="act";addLog(`都市飛びカードで${CITIES[NODES[n].city].name}に飛んだ。`);follow(n,true);render();}
+        if(G.phase==="pickcity"&&NODES[n].type==="city"){me().pos=n;G.sel=NODES[n].city;G.phase="act";addLog(`都市飛びカードで${CITIES[NODES[n].city].name}に飛んだ。`);follow(n,true);render();void goalCheck(0);}
         else if(G.phase==="move"&&nextOptions().includes(n))stepTo(n);
         else if(G.phase==="move"&&G.showReach&&reachEnds()[n])moveTo(n);
         else if(NODES[n].type==="city"){G.sel=NODES[n].city;render();}
@@ -1587,17 +1685,19 @@ async function start(){
   </div></div>`;
   root.querySelectorAll(".bg-choice button").forEach(b=>b.onclick=async()=>{
     END=+$("until").value;    const step=+$("stepSel").value;root.innerHTML="";newGame(+b.dataset.i,step);
-    await modal(`<h3>遊び方</h3><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
+    await modal(`<h3>遊び方</h3><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。★は最短距離が縮まる方向です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
      <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。お金の額は季節で変わり、夏は青マスが多く、冬は赤マスが重くなります。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
      <p>③ 都市に止まると、土地を買う・建物を建てる・99年リースで売る、などができます。🎓の付いた都市には大学があり、地価が支えられています。</p>
      <p>④「ターンを終える」で家賃や地代が入り、ほかの家も動きます。</p>
      <p>⑤ 当主には8つのパラメータ（意志力・魅力・健康・商才・器用さ・目利き・知識・信用）があり、すごろくで上がり下がりします。当主は20〜100歳のどこかで亡くなります（時代の平均寿命が目安、健康が高いほど長生き）。子どもの中から跡継ぎを選ぶと、パラメータ・お金・土地は<b>すべて半分</b>になり、特別なスキルは消えます。<b>パラメータ一つ、または特別なスキル一つだけ</b>をそのまま受け継げます。青マスでは、まれに特別なスキルを「閃く」ことがあります。子どもがいなければ家系断絶でゲームオーバーです。魅力が高く意志力が低いと、不倫などの醜聞が起きやすくなります。</p>
      <p class="hint">地図はマウスホイールや＋−で拡大、ドラッグで移動できます。ロンドン周辺は拡大して描いてあります。</p>`);
     if(pendingEvents.length){const h=`<h3>${G.year}年</h3>`+pendingEvents.map(e=>`<div class="ev"><b>${e.t}</b>${e.d}</div>`).join("");pendingEvents=[];await modal(h);}
+    await spinGoal();
   });
 }
 $("btnRoll").onclick=rollDice;
 $("btnEnd").onclick=endYear;
+soundControls();
 initMapEvents();
 start();
 
