@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国すごろく 代々大家！ — v2.3</title>
+<title>英国すごろく 代々大家！ — v2.4</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -221,6 +221,29 @@ header .switchLang button{font-size:12px;padding:3px 9px}
  :lang(en) .modal .res{font-size:10px;table-layout:fixed;overflow-wrap:anywhere;width:100%}
 }
 #hud .route{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:max-content;max-width:97%;background:#fff9e8ed;color:#163650;font-size:clamp(11px,1.6vw,16px);font-weight:bold;border-radius:12px;padding:5px 10px;text-align:center}
+#familyStrip{background:#fff5d9;color:#123754;border:1px solid #ebce8f;border-radius:12px;padding:7px 10px;margin-bottom:8px;line-height:1.3;font-variant-numeric:tabular-nums}
+.familyLine,.suitor{display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap}
+.familyLine{font-size:13px;font-weight:700}
+.familyLine+.familyLine{margin-top:4px}
+.familyLine b{font-size:14px}
+.wealthPos{margin-left:auto;color:#805123;font-size:12px}
+.pulse{font-size:12px;border-radius:15px;padding:3px 9px;background:#daf2df;color:#165d40}
+.pulse.caution{background:#fbe1a5;color:#784000}
+.pulse.risk{background:#ad3027;color:white}
+.familyHint{color:#694121;flex:1 1 110px;font-size:12px}
+.familyLine button{font-size:12px;border-radius:7px;padding:5px 11px;color:white;border:1px solid #075553;box-shadow:0 2px 0 #084f57}
+#seeOffer{background:#b13537;border-color:#a62a29;box-shadow:0 2px 0 #822518}
+.suitor{margin:12px 0;font-size:15px;background:#fff4d9;border-radius:10px;padding:8px 12px}
+.finale{text-align:center;text-wrap:pretty}
+.finale .eraLabel{font-size:13px;letter-spacing:.08em;font-weight:bold;color:#905922;margin-bottom:6px}
+.finale .portrait{display:block;margin:8px auto}
+.legacyRanks td:last-child,.legacyRanks th:last-child{text-align:right}
+.legacyRanks .myRank{font-weight:850;background:#ffedc0}
+.legacyRanks .outRank{color:#697481;background:#f0f2f3}
+.legacyRanks td,.legacyRanks th{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+:lang(en) .modal .legacyRanks.res{table-layout:auto;font-size:13px}
+@media(max-width:520px){#familyStrip{padding:6px 7px}.familyLine{gap:4px 5px}.familyLine b{font-size:12px}.pulse,.familyHint,.wealthPos{font-size:11px}.familyLine button{padding:6px 7px}.pulse{padding:2px 6px}table.legacyRanks.res td,table.legacyRanks.res th{font-size:11px;padding:4px 2px}}
+
 </style>
 </head>
 <body>
@@ -232,12 +255,13 @@ header .switchLang button{font-size:12px;padding:3px 9px}
   <span class="stat"><span data-ui="季節" data-en="Season">季節</span> <b id="hSeason"></b></span>
   <span class="stat"><span data-ui="金利" data-en="Interest">金利</span> <b id="hRate"></b></span>
   <span class="stat"><span data-ui="所持金" data-en="Cash">所持金</span> <b id="hCash"></b></span>
-  <span class="stat"><span data-ui="総資産" data-en="Net worth">総資産</span> <b id="hWorth"></b></span>
+  <span class="stat"><span data-ui="純資産" data-en="Net worth">純資産</span> <b id="hWorth"></b></span>
 </header>
 <main>
   <section>
     <div class="card" id="map">
       <h2><span data-ui="イギリス全図" data-en="Britain & Northern Ireland">イギリス全図</span> </h2>
+      <div id="familyStrip"></div>
       <div class="zoom"><button class="ghost" id="soundBtn">SE</button><button class="ghost" id="zIn">＋</button><button class="ghost" id="zOut">−</button><button class="ghost" id="angle"><span data-ui="真上から" data-en="Top view">真上から</span> </button><button class="ghost" id="zAll"><span data-ui="全体" data-en="Overview">全体</span> </button><button class="ghost" id="zMe"><span data-ui="自分の駒へ" data-en="My piece">自分の駒へ</span> </button></div>
       <button id="goalBtn" style="display:none;width:100%;background:#163d59;color:#fff2ba;border:2px solid #e9bf68;padding:7px;margin:4px 0;font-weight:700"></button><div style="position:relative"><svg id="svg" viewBox="0 0 762 503"></svg><div id="hud"></div></div><div id="branches" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:5px 0"></div>
 
@@ -266,7 +290,7 @@ header .switchLang button{font-size:12px;padding:3px 9px}
     </div>
   </section>
 </main>
-<footer><span data-ui="英国すごろく 代々大家！ · v2.3 · jtecpc.co.uk" data-en="Landlords & Legacies · v2.3 · jtecpc.co.uk">英国すごろく 代々大家！ · v2.3 · jtecpc.co.uk</span> </footer>
+<footer><span data-ui="英国すごろく 代々大家！ · v2.4 · jtecpc.co.uk" data-en="Landlords & Legacies · v2.4 · jtecpc.co.uk">英国すごろく 代々大家！ · v2.4 · jtecpc.co.uk</span> </footer>
 <dialog id="toss" aria-label="サイコロ"></dialog>
 <div id="modalRoot"></div>
 
@@ -661,7 +685,7 @@ const englishText={
  "意志力": "Willpower",
  "醜聞・浪費を防ぎ、赤マスの損を軽くする": "Resist scandals and waste. Lose less on red spaces.",
  "魅力": "Charm",
- "早く結婚し、子どもに恵まれやすい。縁談の持参金も増える": "Marry earlier, have more children and attract larger dowries.",
+ "子どもに恵まれやすく、縁談の持参金も増える": "More chance of children and larger dowries.",
  "健康": "Health",
  "長生きしやすく、病気に強い": "Live longer and resist illness.",
  "商才": "Business",
@@ -703,7 +727,7 @@ const englishText={
  "倹約術": "Thrift",
  "生活費が半分": "Halve living expenses.",
  "社交界の華": "Socialite",
- "縁談が2倍来やすく、醜聞の損が半分": "Double marriage offers and halve scandal costs.",
+ "縁談の候補が2人になり、醜聞の損が半分": "Two marriage proposals each year and half the scandal costs.",
  "長寿の家系": "Longevity",
  "寿命が5歳のびる": "Live five years longer.",
  "千里眼": "Foresight",
@@ -1417,7 +1441,7 @@ const BACKGROUNDS=[
     desc:"チートな家。何代替わっても、お金だけは必ず100%受け継げる。毎年、王室費（シビル・リスト）が入り、ロンドンとウィンザーの王室の土地を持つ。ただし不倫などの醜聞が3回起きると、王家の威信を失って没落する。※ゲームの当主は架空の人物です。"},
 ];
 // 人物のパラメータ（0〜100）
-const PARAMS=[["will","意志力","醜聞・浪費を防ぎ、赤マスの損を軽くする"],["charm","魅力","早く結婚し、子どもに恵まれやすい。縁談の持参金も増える"],["health","健康","長生きしやすく、病気に強い"],
+const PARAMS=[["will","意志力","醜聞・浪費を防ぎ、赤マスの損を軽くする"],["charm","魅力","子どもに恵まれやすく、縁談の持参金も増える"],["health","健康","長生きしやすく、病気に強い"],
   ["biz","商才","家賃・事業の収入が上がる"],["dex","器用さ","建設費が下がり、火事の被害を自分で直せることがある"],["eye","目利き","土地を安く買え、カード駅で良いカードが出やすい"],
   ["know","知識","リースが安くなり、新聞カードで聞ける話が増える"],["cred","信用","家の評判。借りられる額が増え、金利が下がる"]];
 const PK=PARAMS.map(p=>p[0]),PN=Object.fromEntries(PARAMS.map(p=>[p[0],p[1]])),PD=Object.fromEntries(PARAMS.map(p=>[p[0],p[2]]));
@@ -1426,7 +1450,7 @@ const FIRST=["ジョージ","ウィリアム","ジョン","トマス","ヘンリ
 // 時代ごとの「大人になった人」の平均的な寿命（18〜19世紀は60歳前後、20世紀に70代、21世紀は80代）
 function lifeMean(y){return y<1800?57:y<1850?59:y<1900?62:y<1950?70:y<2000?78:83;}
 function gauss(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());}
-function lifespan(birth){return Math.max(20,Math.min(100,Math.round(lifeMean(birth+45)+gauss()*14)));}
+function lifespan(birth){return Math.max(20,Math.min(100,Math.round(lifeMean(birth+45)+gauss()*8)));}
 function ageOf(p){return G.year-p.birth;}
 const clampP=v=>Math.max(0,Math.min(100,Math.round(v)));
 function makePerson(birth,opt={}){
@@ -1435,18 +1459,18 @@ function makePerson(birth,opt={}){
   const params={};
   for(const k of PK){
     if(opt.params)params[k]=opt.params[k];
+    else if(opt.parent&&k==="health")params[k]=clampP(rnd(36,74));
     else if(opt.parent)params[k]=k==="charm"?clampP(opt.parent.params.charm*.7+rnd(0,30)):clampP(rnd(5,30)); // 魅力は親の約7割を自然に受け継ぐ
     else params[k]=clampP(rnd(20,60));
   }
-  return {given:female?pick(FEMALE):pick(FIRST),get name(){return localName(this.given)},set name(v){this.given=v},female,birth,deathBase:lifespan(birth),params,edu,skills:opt.skills?[...opt.skills]:[]};
+  return {kids:[],spouse:null,marriedAt:null,lastBirth:null,given:female?pick(FEMALE):pick(FIRST),get name(){return localName(this.given)},set name(v){this.given=v},female,birth,deathBase:lifespan(birth),params,edu,skills:opt.skills?[...opt.skills]:[]};
 }
-function deathAgeOf(p){return Math.max(20,Math.min(100,p.deathBase+Math.round((p.params.health-50)/5)+(p.skills?.includes("longevity")?5:0)));}
 // 特別なスキル（ロマサガの「閃き」のように、旅の途中で身につく）
 const SKILLS={
   realty:{name:"不動産の勘",desc:"土地を1割安く買い、1割高く売れる"},
   nego:{name:"交渉術",desc:"リースが2割安く、受け取る地代が2割増える"},
   thrift:{name:"倹約術",desc:"生活費が半分"},
-  society:{name:"社交界の華",desc:"縁談が2倍来やすく、醜聞の損が半分"},
+  society:{name:"社交界の華",desc:"縁談の候補が2人になり、醜聞の損が半分"},
   longevity:{name:"長寿の家系",desc:"寿命が5歳のびる"},
   seer:{name:"千里眼",desc:"カード駅でカードを2枚もらえる"},
   stride:{name:"健脚",desc:"いつもサイコロが1個多い"},
@@ -1458,23 +1482,149 @@ const SKILLS={
 const MAX_SKILLS=4;
 function S(h,id){return h.head.skills?.includes(id);}
 function learnSkill(person){const nt=Object.keys(SKILLS).filter(s=>!person.skills.includes(s));if(!nt.length||person.skills.length>=MAX_SKILLS)return null;const s=pick(nt);person.skills.push(s);return s;}
-function planKids(h){ // 生まれてくる子どもの数と年を決める（0人もありうる）
-  const c=h.head.params.charm/10;
-  const r=Math.random();let n=r<.05?0:r<.22?1:r<.47?2:r<.69?3:r<.85?4:r<.95?5:6;
-  if(c>=7&&n<6)n++;if(c<=3&&n>0)n--; // 魅力が高いと子どもに恵まれやすい
-  const first=30-c; // 魅力が高いほど早く結婚する（魅力10なら20歳ごろから）
-  h.planned=[];
-  for(let k=0;k<n;k++){
-    let y=h.head.birth+ri(first,42);
-    if(y<=G.year){ if(ageOf(h.head)<45)y=G.year+ri(1,4); else if(y<=G.year-1){h.planned.push(y);continue;} }
-    if(y-h.head.birth<=46)h.planned.push(y);
+// Family life advances once per quarter. People keep their own branches at succession.
+const MARRY_AGE=18, CARE_COST=100, CARE_GAIN=10;
+const quarter=()=>G.year*4+G.month/3;
+function marriageable(p){return !p.spouse&&ageOf(p)>=MARRY_AGE}
+function matchFor(p){
+  const names=p.female?FIRST:FEMALE;
+  return pick(names);
+}
+function marry(p,name){
+  if(!marriageable(p))return false;
+  p.spouse=name;
+  p.marriedAt=quarter();
+  p.offers=null;
+  return true;
+}
+function partnerStatus(p){
+  return p.spouse?(EN?`Married to ${localName(p.spouse)}`:`配偶者　${localName(p.spouse)}`):(EN?"Single":"未婚");
+}
+function heirStatus(p){
+  return partnerStatus(p)+(EN?` · Children ${p.kids.length}`:` ・ 子ども${p.kids.length}人`);
+}
+function canRest(h){
+  return h.alive&&!G.over&&h.cash>=CARE_COST&&h.restYear!==G.year&&P(h,"health")<100;
+}
+function recoverHealth(h){
+  if(!canRest(h))return;
+  const before=P(h,"health");
+  h.cash-=CARE_COST;h.restYear=G.year;
+  h.head.params.health=clampP(before+CARE_GAIN);
+  if(!h.cpu)addLog(()=>EN?`${h.head.name} spent ${fmt(CARE_COST)} on rest. Health rose from ${before} to ${P(h,"health")}.`:`${h.head.name}は${fmt(CARE_COST)}で静養。健康が${before}から${P(h,"health")}に回復した。`);
+}
+function healthEffect(p){
+  const v=p.params.health-50;
+  return Math.round(v*(v < 0 ? .6 : .24));
+}
+function deathAgeOf(p){
+  return Math.max(20,Math.min(100,p.deathBase+healthEffect(p)+(p.skills.includes("longevity")?5:0)));
+}
+function lifespanHint(p){
+  const v=healthEffect(p);
+  if(EN)return `Health 50 is the baseline. Your current health ${v<0?"shortens your lifespan by "+(-v)+" years":v>0?"adds "+v+" years to your lifespan":"has no effect on your lifespan"}. Actual lifespan varies with the era and luck (20–100). Rest once a year for up to +10 Health.`;
+  return `健康50が基準。今の健康なら寿命の補正は${v>0?"＋":""}${v}年です。寿命は時代と運でも変わります（20〜100歳）。年に一度、静養で健康を最大10回復できます。`;
+}
+function canStartFamily(p){
+  return p.spouse&&ageOf(p)<=46&&p.kids.length<6&&quarter()-p.marriedAt>=4
+    && (p.lastBirth==null||quarter()-p.lastBirth>=6);
+}
+function newChild(p){
+  const c=makePerson(G.year,{parent:p});
+  const names=(c.female?FEMALE:FIRST).filter(n=>n!==p.given&&n!==p.spouse&&!p.kids.some(k=>k.given===n));
+  if(names.length)c.given=pick(names);
+  p.kids.push(c);
+  p.lastBirth=quarter();
+  return c;
+}
+function growBranch(h,p){
+  // Adult children can have families before they inherit. Never invent past births.
+  for(const c of p.kids)growBranch(h,c);
+  const head=p===h.head;
+  if(marriageable(p)&&(!head||h.cpu)){
+    const chance=(.046+p.params.charm*.0013)*(p.skills.includes("society")?2:1);
+    if(Math.random()<chance&&(head?acceptMatch(h,matchOptions(h).find(o=>h.cash+o.amount>=0)):marry(p,matchFor(p)))){
+      if(head)addLog(()=>EN?`${h.name} · ${p.name} married ${localName(p.spouse)}.`:`${h.name}の${p.name}が${localName(p.spouse)}と結婚した。`);
+      else if(!h.cpu&&h.kids.includes(p))addLog(()=>EN?`Your child ${p.name} married ${localName(p.spouse)}.`:`子どもの${p.name}が${localName(p.spouse)}と結婚した。`);
+    }
+  }
+  if(!canStartFamily(p))return;
+  const chance=(.14+.001*p.params.charm)*[1,.42,.23,.09,.035,.018][p.kids.length];
+  if(Math.random()>=chance)return;
+  const child=newChild(p);
+  if(head){
+    const msg=()=>EN?`${p.name} and ${localName(p.spouse)} welcome a ${child.female?"daughter":"son"}, ${child.name}.`:`${p.name}と${localName(p.spouse)}の間に、${child.female?"娘":"息子"}の${child.name}が生まれました。`;
+    addLog(()=>h.name+" · "+msg());
+    if(!h.cpu){
+      se("stop");
+      pendingEvents.push({y:G.year,t:EN?"A new heir!":"赤ちゃん誕生！",d:msg()+(EN?` You now have ${p.kids.length} living ${p.kids.length===1?"child":"children"}.`:` 跡継ぎの候補は${p.kids.length}人です。`)});
+    }
+  }else if(!h.cpu&&h.kids.includes(p)){
+    addLog(()=>EN?`Your child ${p.name} welcomed ${child.name}, your grandchild.`:`子どもの${p.name}に、孫の${child.name}が生まれた。`);
   }
 }
-function birthKids(h,quiet){
-  const due=h.planned.filter(y=>y<=G.year);h.planned=h.planned.filter(y=>y>G.year);
-  for(const y of due){const c=makePerson(y,{parent:h.head});
-    const used=[h.head.name,...h.kids.map(k=>k.name)];for(let t=0;t<20&&used.includes(c.name);t++)c.name=c.female?pick(FEMALE):pick(FIRST);h.kids.push(c);if(!quiet&&!h.cpu)addLog(()=>(EN?`${h.name} welcomes a ${c.female?"daughter":"son"}, ${c.name} (Charm ${c.params.charm}).`:`${h.name}に${c.female?"娘":"息子"}の${c.name}が生まれた（魅力${c.params.charm}）。`));}
+function pruneBranch(h,p){
+  p.kids=p.kids.filter(c=>{
+    if(ageOf(c)<deathAgeOf(c)){pruneBranch(h,c);return true}
+    if(!h.cpu&&p===h.head)addLog(()=>EN?`Your ${c.female?"daughter":"son"} ${c.name} died aged ${ageOf(c)}.`:`${c.female?"娘":"息子"}の${c.name}が${ageOf(c)}歳で亡くなった。`);
+    return false;
+  });
 }
+async function mortality(hi){
+  const h=G.houses[hi];
+  if(!h.alive)return;
+  pruneBranch(h,h.head);
+  if(ageOf(h.head)>=deathAgeOf(h.head))await succession(hi);
+}
+function eliminate(hi,reason){
+  const h=G.houses[hi];
+  h.alive=false;h.end=reason;h.endedAt=G.year;h.lastWorth=worth(hi);
+  for(const p of G.plots){
+    if(p.lessee===hi){if(p.free==null||typeof p.free!=="number")p.trust=false;p.lessee=null;p.leaseEnd=null;p.groundRent=0;if(NPC_OWNERS.includes(p.free))p.offer=99}
+    if(p.free===hi){p.free=p.lessee!=null?"estate":null;p.trust=false}
+  }
+}
+function matchOptions(h){
+  const p=h.head;
+  if(p.offers?.year===G.year)return p.offers.list;
+  const list=[];
+  const count=S(h,"society")?2:1;
+  for(let i=0;i<count;i++){
+    const name=pick((p.female?FIRST:FEMALE).filter(n=>!list.some(x=>x.name===n)));
+    const noble=i===0&&h.bg!=="aristo"&&h.cash>=500&&Math.random()<.38;
+    const amount=noble?-350:Math.round(rnd(200,550)*(.6+P(h,"charm")/100));
+    list.push({name,noble,amount});
+  }
+  p.offers={year:G.year,list};
+  return list;
+}
+function acceptMatch(h,result){
+  const p=h.head;
+  if(!result||!h.alive||h.cash+result.amount<0||!marry(p,result.name))return false;
+  h.cash+=result.amount;
+  if(result.noble){p.params.cred=clampP(p.params.cred+15);h.ltv=Math.min(.9,h.ltv+.1)}
+  return true;
+}
+async function marriageOffer(){
+  const h=me(),p=h.head;
+  if(!h.alive||G.over||!marriageable(p))return;
+  p.sawOffer=true;
+  const options=matchOptions(h);
+  const describe=o=>o.noble?
+   (EN?"Gentry · Wedding £350, Credit +15":"貴族の家　結婚費用 £350・信用＋15"):
+   (EN?`Merchants · Dowry ${fmt(o.amount)}`:`商人の家　持参金 ${fmt(o.amount)}`);
+  const html=`<h3>💍 ${EN?"A marriage proposal":"当主に縁談が届きました"}</h3>
+    <div class="suitor">${personFace(p,68)}<div><b>${p.name} ${EN?`(${ageOf(p)})`:`（${ageOf(p)}歳）`}</b><br>${h.name} · ${fmt(h.cash)}</div></div>
+    ${options.map(o=>`<div class="ev"><b>${localName(o.name)}</b>　${describe(o)}${h.cash+o.amount<0?(EN?" (not enough cash)":"（所持金不足）"):""}</div>`).join("")}
+    <p>${EN?"Children may arrive from one year after marriage, up to age 46. If you die unmarried or without a living child, your line ends.":"結婚から1年後以降、46歳までは子どもが生まれる可能性があります。当主が未婚のまま、または跡継ぎの子がいないまま亡くなると一家断絶です。"}</p>
+    <p class="hint">${EN?"View proposals again on the board. New matches each January.":"「縁談を見る」からいつでも再検討できます。お相手は毎年1月に変わります。"}</p>`;
+  const result=await modal(html,[...options.filter(o=>h.cash+o.amount>=0).map(o=>({label:EN?`Marry ${localName(o.name)}`:`${o.name}と結婚する`,v:o})),{label:EN?"Decide later":"今は見送る",ghost:true,v:null}]);
+  if(p!==h.head||!acceptMatch(h,result))return;
+  const msg=()=>EN?`${p.name} and ${localName(p.spouse)} are married! ${describe(result)}.`:`${p.name}と${p.spouse}が結婚しました！　${describe(result)}`;
+  addLog(msg);se("arrival");
+  await modal(`<h3>💐 ${EN?"Just married!":"ご結婚おめでとう！"}</h3><p>${msg()}</p>`);
+}
+
 // イギリスの相続にかかる税（時代ごと）
 function deathTax(y){
   if(y<1796)return{law:(EN?"Probate duty on wills. Land is exempt.":"検認税（遺言の検認にかかる印紙税）。土地には税がかからない"),money:.01,land:0,gift:0};
@@ -1605,8 +1755,8 @@ function newGame(bgIdx){
     const B=BACKGROUNDS[b];
     G.houses.push({bg:B.id,get bgName(){return B.name},get name(){return B.family},color:COLORS[i],cpu:i>0,cash:B.cash,debt:0,ltv:B.ltv,
       buildMult:B.buildMult,estate:B.estate,trade:B.trade||0,civil:B.civil||0,pos:CITY_NODE[B.city],gen:1,
-      head:makePerson(START-ri(30,40),{female:false,skills:B.skills,params:i===0?{...B.params}:Object.fromEntries(PK.map(k=>[k,clampP(B.params[k]+rnd(-15,15))]))}),
-      kids:[],planned:[],alive:true,startWorth:0,end:"",scandals:0,fallen:false,cards:i===0?["express","news"]:[],extraDice:0});
+      head:makePerson(START-17,{female:false,skills:B.skills,params:i===0?{...B.params}:Object.fromEntries(PK.map(k=>[k,clampP(B.params[k]+rnd(-15,15))]))}),
+      get kids(){return this.head.kids},alive:true,startWorth:0,end:"",scandals:0,fallen:false,cards:i===0?["express","news"]:[],extraDice:0});
   });
   me().head.faceId=[2,3,4,5,6][bgIdx];
   let id=0;
@@ -1624,10 +1774,9 @@ function newGame(bgIdx){
     if(h.bg==="aristo")G.plots.filter(p=>p.city==="london"&&p.free==null).slice(0,2).forEach(p=>{p.free=hi;p.b="house";});
     if(h.bg==="royal")G.plots.filter(p=>p.free==="crown").forEach(p=>{p.free=hi;p.offer=0;p.b="house";});
   });
-  G.houses.forEach((h,hi)=>{h.startWorth=worth(hi);planKids(h);birthKids(h,true);
-    if(!h.kids.length)h.kids.push(makePerson(START-ri(1,10),{parent:h.head}));}); // 物語の始まりには少なくとも子どもが一人いる
+  G.houses.forEach((h,hi)=>{h.startWorth=worth(hi)});
   G.sel=cityAt(me().pos);
-  addLog(()=>(EN?`${me().name} (${me().bgName}) begins with ${me().head.name}, aged ${ageOf(me().head)}. Children: ${me().kids.length}.`:`${me().name}（${me().bgName}）の物語が始まる。当主は${me().head.name}（${ageOf(me().head)}歳）。子どもは${me().kids.length}人。`));
+  addLog(()=>(EN?`${me().name} (${me().bgName}) begins with ${me().head.name}, aged ${ageOf(me().head)}. Single, with no children.`:`${me().name}（${me().bgName}）の物語が始まる。当主は${me().head.name}（${ageOf(me().head)}歳）。未婚、子どもなし。`));
   runEvents(START,START);
   follow(me().pos,true);
   render();
@@ -2124,7 +2273,7 @@ async function landOn(hi,n){
     }else{
       if(r<.5){const a=Math.round(squareAmount("red")*(1-P(h,"will")/400));h.cash-=a;const reason=ri(0,3);txt=()=>[(EN?"Your coach needed repairs":"馬車が壊れて修理代がかかった"),(EN?"Highwaymen robbed you":"追いはぎに遭った"),(EN?"Inn bills and tolls added up":"宿代と通行料がかさんだ"),(EN?"You needed a doctor":"病気になって医者にかかった")][reason]+(EN?`. You paid <b>${fmt(a)}</b>.`:`。<b>${fmt(a)}</b>の出費……。`);}
       else if(r<.85){const k=pick(Object.keys(DOWN()));const d=Math.max(1,Math.round(ri(4,10)*(k==="health"?1-P(h,"health")/200:1)));hd.params[k]=clampP(hd.params[k]-d);txt=()=>(EN?`${DOWN()[k]}. <b>${PN[k]} −${d}</b> (now ${hd.params[k]}).`:`${DOWN()[k]}。<b>${PN[k]}が${d}下がった</b>（${PN[k]} ${hd.params[k]}）。`);}
-      else if(hd.params.charm>hd.params.will){await scandal(hi);return;}
+      else if(hd.spouse&&hd.params.charm>hd.params.will){await scandal(hi);return;}
       else{const a=squareAmount("red");h.cash-=a;txt=()=>(EN?`Someone stole your luggage. You lost <b>${fmt(a)}</b>.`:`荷物を盗まれた。<b>${fmt(a)}</b>の損……。`);}
     }
     if(hi===0){addLog(()=>(N.type==="blue"?(EN?"Blue space: ":"青マス："):(EN?"Red space: ":"赤マス："))+txt().replace(/<[^>]+>/g,""));await modal((EN?`<h3>${N.type==="blue"?"🔵 Blue space":"🔴 Red space"} · ${seasonName()}</h3><p>${txt()}</p><p class="hint">Rewards rise in summer and costs rise in winter.</p>`:`<h3>${N.type==="blue"?"🔵 青マス":"🔴 赤マス"}（${seasonName()}）</h3><p>${txt()}</p><p class="hint">季節によって金額が変わります（夏は青マスの収入が増え、冬は赤マスの支出が増えます）。</p>`));}
@@ -2246,11 +2395,11 @@ function cpuAct(hi,city){
 
 // ================= 年の処理 =================
 async function endYear(){
-  if(G.anim)return;
+  if(G.anim||G.over||G.phase==="anim")return;
   if(G.phase==="roll"){const ok=await modal((EN?"<h3>End turn</h3><p>You haven’t rolled yet. End this turn without moving?</p>":"<h3>ターンを終える</h3><p>まだサイコロを振っていません。移動せずにターンを終えますか？</p>"),[{label:(EN?"End turn":"終える"),v:true},{label:(EN?"Back":"戻る"),v:false,ghost:true}]);if(!ok)return;}
   if(G.phase==="move"){if(mvLeft()>0){await modal((EN?"<h3>Keep moving</h3><p>Use all your remaining spaces before ending your turn.</p>":"<h3>まだ移動中です</h3><p>サイコロの目の数だけ進み切ってから、ターンを終えてください。</p>"));return;}const ok=await modal((EN?"<h3>End turn</h3><p>No destination selected. End your turn without moving?</p>":"<h3>ターンを終える</h3><p>まだ移動先を選んでいません。移動せずにターンを終えますか？</p>"),[{label:(EN?"End turn":"終える"),v:true},{label:(EN?"Back":"戻る"),v:false,ghost:true}]);if(!ok)return;}
   G.anim=true;G.phase="anim";
-  const blocked=document.querySelectorAll("main section:nth-of-type(2),#cards,.zoom,#goalBtn,#svg,#houses,.turnbar");
+  const blocked=document.querySelectorAll("main section:nth-of-type(2),#cards,.zoom,#goalBtn,#svg,#houses,.turnbar,#familyStrip");
   blocked.forEach(el=>el.inert=true);
   $("btnRoll").disabled=$("btnEnd").disabled=true;
   $("svg").scrollIntoView({block:"center"});
@@ -2261,9 +2410,15 @@ async function endYear(){
     follow(me().pos,true);renderMap();
   }
   await yearlyProcess(1/4);
+  if(!me().alive)return finish();
   if(G.month===9){
     if(G.year>=END)return finish();
     G.month=0;G.year++;
+    // Check birthdays before anyone can act in the new year.
+    for(let i=0;i<G.houses.length;i++){
+      await mortality(i);
+      if(!me().alive)return finish();
+    }
     for(const t of G.timed.filter(t=>t.y<=G.year))t.f();
     G.timed=G.timed.filter(t=>t.y>G.year);
     runEvents(G.year,G.year);
@@ -2274,6 +2429,10 @@ async function endYear(){
   if(pendingEvents.length){
     const html=(EN?`<h3>Events of ${G.year}</h3>`:`<h3>${G.year}年の出来事</h3>`)+pendingEvents.map(e=>(EN?`<div class="ev"><b>${e.y} · ${e.t}</b>${e.d}</div>`:`<div class="ev"><b>${e.y}年　${e.t}</b>${e.d}</div>`)).join("");
     pendingEvents=[];await modal(html);
+  }
+  if(marriageable(me().head)&&!me().head.sawOffer){
+    await marriageOffer();
+    render();
   }
 }
 async function yearlyProcess(fr=1){
@@ -2303,25 +2462,27 @@ async function yearlyProcess(fr=1){
     const living=(h.bg==="royal"?150:h.bg==="aristo"?80:h.bg==="middle"?50:25)*(S(h,"thrift")?.5:1);
     h.cash+=(i-living-h.debt*rateFor(h))*fr; // 1ターン分（月数に比例）
     if(P(h,"will")<25&&h.cash>0){h.cash*=1-.05*fr;} // 意志力が低いと浪費する
-    if(Math.random()<(Math.max(0,P(h,"charm")-P(h,"will"))/1200+.003)*fr)await scandal(hi);
+    if(h.head.spouse&&Math.random()<(Math.max(0,P(h,"charm")-P(h,"will"))/1200+.003)*fr)await scandal(hi);
     while(h.cash<0){
       const own=G.plots.filter(p=>((p.free===hi&&p.lessee==null)||p.lessee===hi)&&!p.trust);
       if(!own.length){
         const lim=creditLimit(hi);
         if(lim>-h.cash){borrow(hi,-h.cash+20);addLog(()=>(EN?`${h.name} borrowed to cover a shortfall.`:`${h.name}は借金で穴埋めした。`));break;}
-        h.alive=false;h.end="破産";addLog(()=>(EN?`${h.name} went bankrupt.`:`${h.name}は破産した……。`));break;
+        eliminate(hi,"破産");addLog(()=>(EN?`${h.name} went bankrupt.`:`${h.name}は破産した……。`));break;
       }
       own.sort((a,b)=>valueFor(a,hi)-valueFor(b,hi));
       const p=own[0];const v=valueFor(p,hi)*.75;h.cash+=v;
       if(p.lessee===hi)p.lessee="tenant";else p.free=null;
       addLog(()=>(EN?`${h.name} sold a plot in ${CITIES[p.city].name} for just ${fmt(v)} to cover debts.`:`${h.name}は借金返済のため${CITIES[p.city].name}の区画を安値（${fmt(v)}）で手放した。`));
     }
+    if(!h.alive){if(!hi)return;continue}
+    await mortality(hi);
+    if(!me().alive)return;
     if(!h.alive)continue;
-    birthKids(h);
-    for(const c of [...h.kids])if(ageOf(c)>=deathAgeOf(c)){h.kids=h.kids.filter(k=>k!==c);if(!h.cpu)addLog(()=>(EN?`${h.name} lost a ${c.female?"daughter":"son"}, ${c.name}, aged ${ageOf(c)}.`:`${h.name}の${c.female?"娘":"息子"}${c.name}が${ageOf(c)}歳で亡くなった。`));}
-    if(h.alive&&ageOf(h.head)>=deathAgeOf(h.head))await succession(hi);
+    if(h.cpu&&P(h,"health")<40&&h.cash>250)recoverHealth(h);
+    growBranch(h,h.head);
   }
-  if(Math.random()<(.03+P(me(),"charm")/2000)*fr*(S(me(),"society")?2:1))await marriageOffer();
+  if(!me().alive)return;
   if(Math.random()<.03*fr)fireEvent();
 }
 function fireEvent(){
@@ -2335,13 +2496,13 @@ function fireEvent(){
 }
 async function scandal(hi){
   const h=G.houses[hi],hd=h.head;
+  if(!h.alive||!hd.spouse)return;
   if(h.cards.includes("hush")){h.cards.splice(h.cards.indexOf("hush"),1);addLog(()=>(EN?`${h.name} used a Cover-up to suppress a scandal involving ${hd.name}.`:`${h.name}の当主${hd.name}に醜聞が持ち上がったが、もみ消しカードで握りつぶした。`));
     if(hi===0)await modal((EN?`<h3>🤫 Cover-up · ${G.year}</h3><p>You stopped the papers from exposing ${hd.name}’s affair.</p>`:`<h3>🤫 もみ消し（${G.year}年）</h3><p>当主${hd.name}の不倫が新聞に載りかけましたが、もみ消しカードを使って握りつぶしました。</p>`));return;}
   const royal=h.bg==="royal";
   const loss=(Math.max(0,h.cash)*(royal?.25:.15)+100)*(S(h,"society")?.5:1);
   h.cash-=loss;hd.params.charm=clampP(hd.params.charm-10);hd.params.cred=clampP(hd.params.cred-10);
   const sections=[()=>(EN?`The papers exposed ${hd.name}’s affair! Settlements and hush money cost ${fmt(loss)}. Charm and credit fell.`:`当主${hd.name}の不倫が新聞にすっぱ抜かれた！ 口止め料や慰謝料で${fmt(loss)}を失い、魅力と信用が下がった。`)];const txt=()=>sections.map(f=>f()).join("");
-  if(Math.random()<.25){const c=makePerson(G.year-ri(0,8),{parent:hd});h.kids.push(c);sections.push(()=>(EN?`<br>A secret child, ${c.name}, has come forward as a potential heir.`:`しかも隠し子（${c.name}）がいることがわかった。跡継ぎの候補が一人増えた。`));}
   if(royal){
     h.scandals++;h.civil=Math.max(0,h.civil-100);
     sections.push(()=>(EN?`<br>Public outrage led Parliament to cut the Civil List. Scandals: ${h.scandals}/3.`:`王家の醜聞に国民は怒り、議会は王室費を減らした（醜聞${h.scandals}回目）。`));
@@ -2351,29 +2512,12 @@ async function scandal(hi){
   addLog(()=>(EN?`Scandal · ${h.name}: ${txt().replace(/<[^>]+>/g,"")}`:`【醜聞】${h.name}：${txt().replace(/<[^>]+>/g,"")}`));
   if(hi===0)await modal((EN?`<h3>💔 Scandal · ${G.year}</h3><p>${txt()}</p><p class="hint">High charm with low willpower increases the risk of scandal.</p>`:`<h3>💔 醜聞（${G.year}年）</h3><p>${txt()}</p><p class="hint">魅力が高く意志力が低いほど、醜聞は起きやすくなります。</p>`));
 }
-function moreKid(h){if(ageOf(h.head)<46)h.planned.push(G.year+ri(1,3));}
-async function marriageOffer(){
-  const h=me();if(!h.alive)return;
-  if(h.bg!=="aristo"&&Math.random()<.5){
-    const cost=Math.round(300+h.gen*50);
-    const v=await modal((EN?`<h3>Marriage offer · ${G.year}</h3><p>A noble family proposes a match. Better credit will make borrowing easier, but wedding expenses come to ${fmt(cost)}.</p>`:`<h3>縁談（${G.year}年）</h3><p>家格の高い貴族の家から、跡継ぎとの縁談が来ました。家の信用が上がり、お金を借りやすくなりますが、結婚の支度金${fmt(cost)}がかかります。</p>`),
-      [{label:(EN?"Accept":"受ける"),v:true},{label:(EN?"Decline":"断る"),v:false,ghost:true}]);
-    if(v){h.cash-=cost;h.ltv=Math.min(.7,h.ltv+.1);moreKid(h);addLog(()=>(EN?`${h.name} married into the nobility. Credit improved.`:`${h.name}は貴族の家と縁組みした。信用が上がった。`));}
-  }else{
-    const dowry=Math.round(rnd(400,1200)*(.6+P(h,"charm")/100));
-    const v=await modal((EN?`<h3>Marriage offer · ${G.year}</h3><p>A wealthy merchant family offers a dowry of ${fmt(dowry)}. ${h.bg==="aristo"?"The gentry may look down on this match.":""}</p>`:`<h3>縁談（${G.year}年）</h3><p>裕福な商人の家から、持参金${fmt(dowry)}つきの縁談が来ました。${h.bg==="aristo"?"貴族の家としては家格が少し下がる、と陰口を言われるかもしれません。":""}</p>`),
-      [{label:(EN?"Accept":"受ける"),v:true},{label:(EN?"Decline":"断る"),v:false,ghost:true}]);
-    if(v){h.cash+=dowry;moreKid(h);addLog(()=>(EN?`${h.name} married into a merchant family and received ${fmt(dowry)}.`:`${h.name}は商人の家と縁組みし、持参金${fmt(dowry)}を得た。`));}
-  }
-}
 async function succession(hi){
   const h=G.houses[hi];const old=h.head;const kids=h.kids;const age=ageOf(old);
   addLog(()=>(EN?`${old.name}, head of the ${h.name} family, died aged ${age}.`:`${h.name}の当主${old.name}が${age}歳で亡くなった。`));
-  if(!kids.length){
-    h.alive=false;h.end="断絶";
-    addLog(()=>(EN?`${h.name} had no heir. The family line has ended.`:`${h.name}には跡を継ぐ子どもがいなかった。家系は断絶した……。`));
-    for(const p of G.plots){if(p.free===hi){p.free=p.lessee!=null?"estate":null;}if(p.lessee===hi){p.lessee=null;p.leaseEnd=null;}}
-    if(hi===0)await modal((EN?`<h3>End of the line · ${G.year}</h3><p>${old.name} died aged ${age}. With no heir, the ${h.name} family line has ended.</p>`:`<h3>家系断絶（${G.year}年）</h3><p>当主${old.name}が${age}歳で亡くなりました。跡を継ぐ子どもがいなかったため、${h.name}は断絶しました。</p>`));
+  if(!old.spouse||!kids.length){
+    eliminate(hi,"断絶");
+    addLog(()=>EN?`${h.name} ended ${old.spouse?"without a surviving heir":"because its head never married"}.`:`${h.name}は${old.spouse?"子どもがいなかった":"当主が未婚だった"}ため、一家断絶となった。`);
     return;
   }
   const n=kids.length,keepLandRule=h.bg==="aristo",royalPriv=h.bg==="royal"&&!h.fallen;
@@ -2389,7 +2533,7 @@ async function succession(hi){
   if(hi===0){
     heirIdx=await modal((EN?`<h3>Succession · ${G.year}</h3><p><b>${old.name}</b> died aged ${age}.</p><p class="hint">Previous traits: ${short(old)}${old.skills.length?`<br>Skills: ${old.skills.map(s=>SKILLS[s].name).join(" · ")}`:""}</p><p>Children: ${n}. Who will inherit?</p>`:`<h3>当主の死去（${G.year}年）</h3><p>当主<b>${old.name}</b>が${age}歳で亡くなりました。</p>
       <p class="hint">先代：${short(old)}${old.skills.length?`<br>スキル：${old.skills.map(s=>SKILLS[s].name).join("・")}`:""}</p>
-      <p>子どもは${n}人。誰に家を継がせますか？</p>`),kids.map((c,i)=>({label:kidDesc(c),face:ageOf(c)>=18?personFace(c,48):"",v:i})));
+      <p>子どもは${n}人。誰に家を継がせますか？</p>`),kids.map((c,i)=>({label:kidDesc(c)+" · "+heirStatus(c),face:ageOf(c)>=18?personFace(c,48):"",v:i})));
 
 
     const opts=buildOpts(kids[heirIdx]);
@@ -2397,7 +2541,9 @@ async function succession(hi){
       <p class="hint">お金と土地も半分になります（兄弟への分け前や代替わりの出費）。${royalPriv?"ただし王家の特権で、お金は100%受け継ぎます。":""}${keepLandRule?"ただし地主貴族の家訓（限嗣相続）で、土地は減りません。":""}トラストに入れた区画は減りません。</p>`),opts.length?opts:[{label:(EN?"Nothing to pass on":"（受け継げるものがない）"),v:null}]);
 
   }else{
-    heirIdx=kids.findIndex(c=>!c.female);if(heirIdx<0)heirIdx=0;
+    // Prefer a secure line, then a healthy heir with time to start a family.
+    const fit=c=>(c.kids.length?300:0)+(c.spouse?30:0)+c.params.health-Math.max(0,ageOf(c)-35)*10;
+    heirIdx=kids.reduce((best,c,i)=>fit(c)>fit(kids[best])?i:best,0);
     const land=G.plots.filter(p=>(p.free===hi||p.lessee===hi)&&!p.trust).reduce((s,p)=>s+valueFor(p,hi),0);
     const o=buildOpts(kids[heirIdx]);
     const sk=o.filter(x=>x.v.type==="skill");
@@ -2426,32 +2572,81 @@ async function succession(hi){
   h.cash-=tax;h.cash+=giftFree;
   const taxNote=()=>(EN?`Duties paid: ${fmt(tax)} (${deathTax(G.year).law}). ${giftFree?`Gift of ${fmt(giftFree)} was tax-free. `:""}${giftTaxed?`Gift of ${fmt(giftTaxed)} was taxed because it was too recent. `:""}${trustN?`Plots protected from tax and division by a trust: ${trustN}. `:""}`:`相続税など${fmt(tax)}を納めた（${deathTax(G.year).law}）。${giftFree?`生前贈与の${fmt(giftFree)}は非課税で受け取った。`:""}${giftTaxed?`生前贈与${fmt(giftTaxed)}は期間が足りず課税された。`:""}${trustN?`トラストに入れた区画${trustN}つは、税も分割も免れた。`:""}`);
   if(hi===0)await modal((EN?`<h3>Inheritance · ${G.year}</h3><p>${taxNote()}</p>`:`<h3>相続税（${G.year}年）</h3><p>${taxNote()}</p>`));
-  h.head=heir;h.kids=[];h.gen++;
+  h.head=heir;h.gen++;
   if(h.bg==="immig")h.ltv=Math.min(.6,h.ltv+.12);
-  planKids(h);birthKids(h,true);
-  addLog(()=>(EN?`${heir.name}, aged ${ageOf(heir)}, takes over (generation ${h.gen}). ${note()}. ${keepMoney?"":"Cash was halved. "}${keepLand?"":`Plots lost: ${lost}. `}${ageOf(heir)<18?"A guardian will assist the young heir. ":""}${taxNote()}`:`${heir.name}（${ageOf(heir)}歳）が${h.gen}代目の当主になった。${note()}。${keepMoney?"":"お金は半分になった。"}${keepLand?"":`区画${lost}つを手放した。`}${ageOf(heir)<18?"まだ若いので後見人がつく。":""}${taxNote()}`));
+
+  addLog(()=>(EN?`${heir.name}, aged ${ageOf(heir)}, takes over (generation ${h.gen}). ${heirStatus(heir)}. ${note()}. ${keepMoney?"":"Cash was halved. "}${keepLand?"":`Plots lost: ${lost}. `}${ageOf(heir)<18?"A guardian will assist the young heir. ":""}${taxNote()}`:`${heir.name}（${ageOf(heir)}歳）が${h.gen}代目の当主になった。${heirStatus(heir)}。${note()}。${keepMoney?"":"お金は半分になった。"}${keepLand?"":`区画${lost}つを手放した。`}${ageOf(heir)<18?"まだ若いので後見人がつく。":""}${taxNote()}`));
 }
 
 // ================= 終了 =================
+// The final standings count living houses only, in the same whole pounds the player sees.
+function standings(){
+  const rows=G.houses.map((h,hi)=>({h,hi,w:Math.round(h.alive?worth(hi):h.lastWorth)}));
+  const live=rows.filter(r=>r.h.alive).sort((a,b)=>b.w-a.w);
+  for(const r of live)r.rank=live.findIndex(t=>t.w===r.w)+1;
+  const complete=G.year===END&&G.month===9;
+  const winners=complete?live.filter(r=>r.rank===1&&r.w>0):[];
+  return {rows:[...live,...rows.filter(r=>!r.h.alive)],live,winners,mine:rows[0],won:winners.includes(rows[0])};
+}
+function exitLabel(h){
+  return h.end==="断絶"?(EN?"Line ended":"一家断絶"):(EN?"Bankrupt":"破産");
+}
 function finish(){
-  G.over=true;render();
-  const rows=G.houses.map((h,hi)=>({h,w:worth(hi),r:worth(hi)/Math.max(1,h.startWorth)}));
-  const byR=[...rows].sort((a,b)=>b.r-a.r);
-  const aristoW=rows.find(x=>x.h.bg==="aristo").w;const my=rows[0];
-  let title="";
-  if(my.h.bg==="royal")title=my.h.fallen?(EN?"💔 Fallen Crown — scandal cost you your privileges.":"💔 称号「没落した王家」— 醜聞で威信を失いました。"):(EN?"👑 Enduring Crown — you kept your royal standing.":"👑 称号「不滅の王家」— 王家の威信を守りきりました。");
-  else if(my.h.bg!=="aristo"&&my.w>aristoW)title=(EN?"🏆 Social climber — you overtook the landed gentry!":"🏆 称号「成り上がり」— 地主貴族の家を追い抜きました！");
-  else if(my.h.bg==="aristo"&&byR[0]===my)title=(EN?"🏆 Lord of the land — you kept the estate on top.":"🏆 称号「不動の大地主」— 家を守りきりました。");
-  const html=(EN?`<h3>${G.year} · Your legacy</h3><p>${me().alive?(END-START)+" years have passed.":me().end==="断絶"?"Your family line ended without an heir.":"Your family went bankrupt."} Families rank by the growth of their starting wealth.</p><table class="res"><tr><th>Rank</th><th>Family</th><th>Origins</th><th>Wealth</th><th>Growth</th><th>Gen.</th></tr>${byR.map((x,i)=>`<tr><td>${i+1}</td><td style="color:${x.h.color};font-weight:700">${x.h.name}${x.h.cpu?"":" (you)"}</td><td>${x.h.bgName}</td><td>${fmt(x.w)}</td><td>${x.r.toFixed(1)}×</td><td>${x.h.gen}</td></tr>`).join("")}</table><p style="font-weight:700;margin-top:10px">${title}</p>`:`<h3>${G.year}年　物語の結末</h3>
-   <p>${me().alive?(END-START)+"年が過ぎました。":me().end==="断絶"?"跡継ぎがいなくなり、あなたの家系は断絶しました……。":"あなたの家は破産してしまいました……。"}順位は「出発時からの資産の伸び」で決まります。</p>
-   <table class="res"><tr><th>順位</th><th>家</th><th>出自</th><th>総資産</th><th>伸び</th><th>世代</th></tr>
-   ${byR.map((x,i)=>`<tr><td>${i+1}</td><td style="color:${x.h.color};font-weight:700">${x.h.name}${x.h.cpu?"":"（あなた）"}</td><td>${x.h.bgName}</td><td>${fmt(x.w)}</td><td>${x.r.toFixed(1)}倍</td><td>${x.h.gen}代</td></tr>`).join("")}
-   </table><p style="font-weight:700;margin-top:10px">${title}</p>`);
-
-
-
-
-  modal(html,[{label:(EN?"Play again":"もう一度遊ぶ"),v:1}]).then(()=>start());
+  if(G.over)return;
+  G.over=true;G.phase="over";G.mv=null;G.anim=false;
+  pendingEvents=[];
+  const {rows,winners,mine,won}=standings();
+  const h=me();
+  const share=winners.length>1;
+  const title=!h.alive?(EN?"Game over · "+exitLabel(h):exitLabel(h)+"　ゲームオーバー"):
+    won?(share?(EN?"🏆 Joint victory!":"🏆 同率優勝！"):(EN?"🏆 You win!":"🏆 優勝！")):(EN?"Final standings":"最終結果");
+  let recap;
+  if(!h.alive){
+    recap=h.end==="断絶"?
+      (EN?`${h.head.name} died aged ${ageOf(h.head)} ${h.head.spouse?"without a surviving child":"without marrying"}. The ${h.name} family line ends here.`:`当主${h.head.name}が${ageOf(h.head)}歳で亡くなりました。${h.head.spouse?"跡を継ぐ子どもがいなかった":"結婚していなかった"}ため、${h.name}の歴史は${h.gen}代で幕を閉じました。`):
+      (EN?`The ${h.name} family could no longer pay its debts.`:`${h.name}は借金を返せず、破産しました。`);
+  }else{
+    const names=winners.map(r=>r.h.name).join(EN?" & ":"・");
+    recap=(EN?`Your line survived to ${END}. Generation ${h.gen} finished with ${fmt(mine.w)} in net worth. `:`${END}年まで家系をつなぎました。${h.gen}代目の純資産は${fmt(mine.w)}。`)+
+      (winners.length?(EN?`${names} ${share?"share first place":"takes first place"}!`:`${names}が${share?"同率":""}1位です！`):(EN?"No family finished with positive net worth. No winner.":"純資産がプラスの家がなく、今回は優勝者なしです。"));
+  }
+  render();
+  if(won)se("arrival");
+  const html=`<div class="finale"><div class="eraLabel">${G.year} · ${h.name}</div>
+   <h3>${title}</h3>${personFace(h.head,80)}<p>${recap}</p></div>
+   <table class="res legacyRanks"><thead><tr><th>${EN?"Rank":"順位"}</th><th>${EN?"Family":"家系"}</th><th>${EN?"Gen.":"世代"}</th><th>${EN?"Net worth":"純資産"}</th></tr></thead>
+   <tbody>${rows.map(r=>`<tr class="${r.h.alive?r.h.cpu?"":"myRank":"outRank"}"><td>${r.h.alive?r.rank:"−"}</td><td>${r.h.name}${r.h.cpu?"":EN?" (you)":"（自分）"}</td><td>${r.h.gen}</td><td>${r.h.alive?fmt(r.w):exitLabel(r.h)}</td></tr>`).join("")}</tbody></table>
+   <p class="hint">${EN?"Only surviving families can win. Highest positive net worth wins.":"最終年まで残った家のうち、純資産がプラスで最も多い家が優勝です。"}</p>`;
+  return modal(html,[{label:EN?"Play again":"もう一度遊ぶ",v:1}]).then(()=>start());
+}
+function familyTip(h){
+  const p=h.head;
+  if(!h.alive)return exitLabel(h);
+  if(ageOf(p)<MARRY_AGE)return EN?"Proposals from age 18":"18歳から縁談が届きます";
+  if(!p.spouse)return EN?"Single · No heir":"未婚・跡継ぎなし";
+  if(!p.kids.length&&quarter()-p.marriedAt<4&&ageOf(p)<46)return EN?"Children possible after a year of marriage":"結婚から1年後より子ども誕生のチャンス";
+  return p.kids.length?(EN?`${p.kids.length} ${p.kids.length===1?"heir":"heirs"}`:`跡継ぎ候補 ${p.kids.length}人`):(EN?"No heir":"跡継ぎなし");
+}
+function renderFamily(){
+  const h=me(),p=h.head,v=P(h,"health");
+  const {mine,live}=standings();
+  const open=marriageable(p)&&h.alive&&!G.over;
+  const canAct=()=>!G.anim&&!G.over&&G.phase!=="anim"&&!$("modalRoot").childElementCount&&!$("toss").open;
+  const level=v<30?"risk":v<50?"caution":"well";
+  const rest=h.restYear===G.year?(EN?"Rested":"静養済み"):EN?"Rest £100":"静養 £100";
+  const status=EN?`Gen. ${h.gen} · ${p.name}, ${ageOf(p)}`:`${h.gen}代目　${p.name}　${ageOf(p)}歳`;
+  $("familyStrip").innerHTML=`<div class="familyLine"><b>${status}</b>
+    <span class="pulse ${level}">♥ ${EN?"Health":"健康"} ${v}${v<30?EN?" · At risk":"・危険":""}</span>
+    <span class="wealthPos">${h.alive?(EN?`Rank ${mine.rank}/${live.length}`:`純資産 ${mine.rank}位／${live.length}家`):exitLabel(h)}</span></div>
+    <div class="familyLine"><span class="familyHint">${p.spouse?"💍 "+localName(p.spouse)+" · ":ageOf(p)<18?(EN?"Single · ":"未婚・"):""}${familyTip(h)}</span>
+    ${open?`<button id="seeOffer">${EN?"View proposals":"縁談を見る"}</button>`:""}
+    <button id="careBtn" title="${lifespanHint(p)}" ${canRest(h)?"":"disabled"}>${rest}</button></div>`;
+  if(open)$("seeOffer").onclick=async()=>{if(canAct()){await marriageOffer();render()}};
+  $("careBtn").onclick=async()=>{
+    if(!canAct()||!canRest(h))return;
+    const yes=await modal(`<h3>${EN?"A little rest":"静養する"}</h3><p>${EN?`Spend £100 to improve Health from ${v} to ${clampP(v+CARE_GAIN)}?`:`£100で健康を${v}から${clampP(v+CARE_GAIN)}に回復しますか？`}</p><p class="hint">${lifespanHint(p)}</p>`,[{label:EN?"Rest":"静養する",v:true},{label:EN?"Back":"戻る",ghost:true,v:false}]);
+    if(yes){recoverHealth(h);se("card");render()}
+  };
 }
 
 // ================= 地図の表示（桃鉄風） =================
@@ -3119,12 +3314,12 @@ function render(){
   $("hSeason").textContent=seasonName()+(redSeason(G.month)?(EN?" 🔴 More red":" 🔴 赤多め"):(EN?" 🔵 More blue":" 🔵 青多め"));
   renderCards();
   $("hRate").textContent=(G.mods.rate*100).toFixed(0)+"%";$("hCash").textContent=fmt(h.cash);$("hWorth").textContent=fmt(worth(0));
-  renderMap();renderCity();renderHouses();renderMine();renderLog();
+  renderFamily();renderMap();renderCity();renderHouses();renderMine();renderLog();
   $("btnRoll").disabled=G.phase!=="roll"||G.over;
   $("btnEnd").disabled=G.over||G.anim;
   const faces=["","⚀","⚁","⚂","⚃","⚄","⚅"];
   $("dice").textContent=G.dice.length?G.dice.map(d=>faces[d]).join("")+" = "+G.dice.reduce((a,b)=>a+b,0):"";
-  $("turnHint").textContent=G.phase==="roll"?(EN?`Roll ${diceCount()+me().extraDice} dice and move the full total. Season: ${seasonName()}.`:`サイコロを${diceCount()+me().extraDice}個振って、出た目の数だけマスを進みます（季節：${seasonName()}）。`):
+  $("turnHint").textContent=G.over?(EN?"Game over":"ゲーム終了"):G.phase==="roll"?(EN?`Roll ${diceCount()+me().extraDice} dice and move the full total. Season: ${seasonName()}.`:`サイコロを${diceCount()+me().extraDice}個振って、出た目の数だけマスを進みます（季節：${seasonName()}）。`):
     G.phase==="move"?(EN?`${mvLeft()} left. Tap the next glowing space or use the arrow keys. Select “In reach” to see all possible stops.`:`あと${mvLeft()}マス。黄色く光る隣のマスをクリック（または矢印キー）して進みます。「いけるかな」で止まれるマスが見えます。`):
     G.phase==="anim"?(EN?"Moving…":"移動中……"):G.phase==="pickcity"?(EN?"City pass: tap your chosen town on the map.":"都市飛びカード：地図で飛びたい都市をクリックしてください。"):
     cityAt(h.pos)?(EN?`You’re in ${CITIES[cityAt(h.pos)].name}. Buy, sell or build, then select “End turn”.`:`${CITIES[cityAt(h.pos)].name}にいます。この都市の区画を売買・建設できます。終わったら「ターンを終える」。`):(EN?`You’re on the ${placeName(h.pos)}. You can only trade in towns. Select “End turn”.`:`${placeName(h.pos)}にいます。都市ではないので売買はできません。「ターンを終える」で次へ。`);
@@ -3243,18 +3438,18 @@ async function act(a,pid,t){
 function renderHouses(){
   $("houses").innerHTML=(EN?`<div class="house" style="border-color:var(--gold);grid-column:1/-1"><div class="hn" style="color:var(--gold)">👑 Royal history${me().bg==="royal"?"  · You play a fictional royal family":""}</div>
     <div>${portrait(royals[monarch().split(" (")[0]],64,monarch())}Monarch: ${monarch()}  · From Hanover to Windsor  <button class="ghost" id="bLin" style="padding:2px 8px;font-size:12px">Family tree</button></div></div>`:`<div class="house" style="border-color:var(--gold);grid-column:1/-1"><div class="hn" style="color:var(--gold)">👑 英国王室の歴史${me().bg==="royal"?"　※あなたの家はゲーム上の王家":""}</div>
-    <div>${portrait(royals[monarch().split(EN?" (":"（")[0]],64,monarch())}君主：${monarch()}　・のちのウィンザー家、エリザベス2世へつながる家系　<button class="ghost" id="bLin" style="padding:2px 8px;font-size:12px">家系図を見る</button></div></div>`)+G.houses.map((h,hi)=>(EN?`<div class="house" style="border-color:${h.color}">
+    <div>${portrait(royals[monarch().split(EN?" (":"（")[0]],64,monarch())}君主：${monarch()}　・のちのウィンザー家、エリザベス2世へつながる家系　<button class="ghost" id="bLin" style="padding:2px 8px;font-size:12px">家系図を見る</button></div></div>`)+G.houses.map((h,hi)=>!h.alive?`<div class="house" style="border-color:#99a6ae;background:#edf1f1"><div class="hn">${h.name} · ${exitLabel(h)}</div>${h.endedAt}${EN?` · Gen. ${h.gen} · ${h.head.name}, ${h.endedAt-h.head.birth}`:`年・${h.gen}代目　${h.head.name}（${h.endedAt-h.head.birth}歳）`}</div>`:(EN?`<div class="house" style="border-color:${h.color}">
     ${personFace(h.head,68)}<div class="hn" style="color:${h.color}">${{aristo:"🎩",middle:"💼",builder:"🔨",immig:"🧵",royal:"👑"}[h.bg]} ${h.name}${h.cpu?"":" (you)"}${h.alive?"":" · "+(h.end==="断絶"?"No heir":"Bankrupt")}</div>
     <div>${h.bgName} · Gen. ${h.gen}</div>
-    <div>Head: ${h.head.name} (${ageOf(h.head)}) · Children: ${h.kids.length}</div>
+    <div>Head: ${h.head.name} (${ageOf(h.head)}) · ${heirStatus(h.head)}</div>
     <div class="hint">${PK.map(k=>PN[k]+" "+h.head.params[k]).join(" ")}${h.head.skills.length?"<br>✨"+h.head.skills.map(s=>SKILLS[s].name).join(" · "):""}${h.bg==="royal"?`<br>Scandals: ${h.scandals} ${ h.fallen?" · Fallen":""}`:""}</div>
     <div>Net worth ${fmt(worth(hi))} (${(worth(hi)/Math.max(1,h.startWorth)).toFixed(1)}× starting wealth)</div>
     <div>Location: ${placeName(h.pos)}</div></div>`:`<div class="house" style="border-color:${h.color}">
     ${personFace(h.head,68)}<div class="hn" style="color:${h.color}">${{aristo:"🎩",middle:"💼",builder:"🔨",immig:"🧵",royal:"👑"}[h.bg]} ${h.name}${h.cpu?"":"（あなた）"}${h.alive?"":"・"+h.end}</div>
     <div>${h.bgName}・${h.gen}代目</div>
-    <div>当主 ${h.head.name}（${ageOf(h.head)}歳）・子ども${h.kids.length}人</div>
+    <div>当主 ${h.head.name}（${ageOf(h.head)}歳）・${heirStatus(h.head)}</div>
     <div class="hint">${PK.map(k=>PN[k]+h.head.params[k]).join(" ")}${h.head.skills.length?"<br>✨"+h.head.skills.map(s=>SKILLS[s].name).join("・"):""}${h.bg==="royal"?`<br>醜聞${h.scandals}回${h.fallen?"・没落":""}`:""}</div>
-    <div>総資産 ${fmt(worth(hi))}（出発時の${(worth(hi)/Math.max(1,h.startWorth)).toFixed(1)}倍）</div>
+    <div>純資産 ${fmt(worth(hi))}（出発時の${(worth(hi)/Math.max(1,h.startWorth)).toFixed(1)}倍）</div>
     <div>いる所 ${placeName(h.pos)}</div></div>`)).join("");
 
 
@@ -3270,11 +3465,11 @@ function renderMine(){
   const own=G.plots.filter(p=>p.free===0||p.lessee===0).length;
   const unedu=h.kids.filter(c=>!c.edu).length;
   const short=p=>PK.map(k=>`${(EN?PN[k].slice(0,3)+" ":PN[k].slice(0,1))}${p.params[k]}`).join(" ");
-  const kidsHtml=h.kids.length?h.kids.sort((a,b)=>a.birth-b.birth).map(c=>(EN?`<div>${ageOf(c)>=18?personFace(c,44):"🧒 "}${c.name} (${ageOf(c)}, ${c.female?"daughter":"son"})<span class="hint">${short(c)}</span>${c.edu?" 🎓":""}${c.gift?` 🎁 Gift ${fmt(c.gift)}`:""} <button class="ghost" data-gift="${h.kids.indexOf(c)}" style="padding:1px 6px;font-size:11px" ${h.cash<500||G.over?"disabled":""}>Give £500</button></div>`:`<div>${ageOf(c)>=18?personFace(c,44):"🧒 "}${c.name}（${ageOf(c)}歳・${c.female?"娘":"息子"}）<span class="hint">${short(c)}</span>${c.edu?" 🎓":""}${c.gift?` 🎁贈与${fmt(c.gift)}`:""} <button class="ghost" data-gift="${h.kids.indexOf(c)}" style="padding:1px 6px;font-size:11px" ${h.cash<500||G.over?"disabled":""}>£500を生前贈与</button></div>`)).join(""):(EN?"<div style=\"color:var(--accent)\">No children yet. Without an heir the family line ends when the head dies.</div>":`<div style="color:var(--accent)">・まだ子どもがいません。当主が亡くなるまでに跡継ぎがいないと、家系は断絶します。</div>`);
-  $("myPanel").innerHTML=(EN?`<div>${personFace(h.head,92)}Head: <b>${h.head.name}</b> (${ageOf(h.head)}, gen. ${h.gen}) · Charm ${hearts(P(h,"charm"))}</div>
+  const kidsHtml=h.kids.length?h.kids.sort((a,b)=>a.birth-b.birth).map(c=>(EN?`<div>${ageOf(c)>=18?personFace(c,44):"🧒 "}${c.name} (${ageOf(c)}, ${c.female?"daughter":"son"})<span class="hint">${short(c)}</span>${ageOf(c)>=18?"<br>"+heirStatus(c):""}${c.edu?" 🎓":""}${c.gift?` 🎁 Gift ${fmt(c.gift)}`:""} <button class="ghost" data-gift="${h.kids.indexOf(c)}" style="padding:1px 6px;font-size:11px" ${h.cash<500||G.over?"disabled":""}>Give £500</button></div>`:`<div>${ageOf(c)>=18?personFace(c,44):"🧒 "}${c.name}（${ageOf(c)}歳・${c.female?"娘":"息子"}）<span class="hint">${short(c)}</span>${ageOf(c)>=18?"<br>"+heirStatus(c):""}${c.edu?" 🎓":""}${c.gift?` 🎁贈与${fmt(c.gift)}`:""} <button class="ghost" data-gift="${h.kids.indexOf(c)}" style="padding:1px 6px;font-size:11px" ${h.cash<500||G.over?"disabled":""}>£500を生前贈与</button></div>`)).join(""):(EN?"<div style=\"color:var(--accent)\">No children yet. Without an heir the family line ends when the head dies.</div>":`<div style="color:var(--accent)">・まだ子どもがいません。当主が亡くなるまでに跡継ぎがいないと、家系は断絶します。</div>`);
+  $("myPanel").innerHTML=(EN?`<div>${personFace(h.head,92)}Head: <b>${h.head.name}</b> (${ageOf(h.head)}, gen. ${h.gen}) · ${partnerStatus(h.head)} · Charm ${hearts(P(h,"charm"))}</div>
    <div>✨Skills (max ${MAX_SKILLS}): ${h.head.skills.map(s=>`<span class="badge">${SKILLS[s].name}</span>${SKILLS[s].desc}`).join("  ")||"None"}</div>
    <table style="font-size:12px;margin:4px 0">${PK.map(k=>`<tr><td style="padding-right:6px">${PN[k]}</td><td>${bar(P(h,k))}</td><td style="padding:0 6px;text-align:right">${P(h,k)}</td><td class="hint">${PD[k]}</td></tr>`).join("")}</table>
-   <div class="hint">Typical lifespan: ${lifeMean(G.year)} years. Health improves longevity. Lifespans range from 20 to 100.</div>
+   <div class="hint">${lifespanHint(h.head)}</div>
    ${h.bg==="royal"?`<div><span class="badge">👑 Royal family</span>${h.fallen?"Fallen · privileges lost":"All cash passes to the heir"}  Civil List ${fmt(h.civil)}/year  Scandals:  ${h.scandals}/3</div>`:""}
    <div style="margin-top:6px"><b>Children (${h.kids.length})</b>${kidsHtml}</div>
    <div class="hint">Succession: ${deathTax(G.year).law}${deathTax(G.year).gift?` Gifts ${deathTax(G.year).gift>100?"are taxable.":"made at least "+deathTax(G.year).gift+" years ago are exempt."}`:" Lifetime gifts are exempt."}</div>
@@ -3285,10 +3480,10 @@ function renderMine(){
     <button class="ghost" id="bRepay" ${h.debt<=0||h.cash<=0||G.over?"disabled":""}>Repay £500</button>
     <button class="ghost" id="bEdu" ${!unedu||h.cash<300||G.over?"disabled":""}>Educate children · £300</button>
    </div>
-   <div class="hint">Schooling gives +15 Knowledge and +10 Willpower. At succession, traits, cash and land normally halve. Keep one full trait or one skill.</div>`:`<div>${personFace(h.head,92)}当主：<b>${h.head.name}</b>（${ageOf(h.head)}歳・${h.gen}代目）　魅力 ${hearts(P(h,"charm"))}</div>
+   <div class="hint">Schooling gives +15 Knowledge and +10 Willpower. At succession, traits, cash and land normally halve. Keep one full trait or one skill.</div>`:`<div>${personFace(h.head,92)}当主：<b>${h.head.name}</b>（${ageOf(h.head)}歳・${h.gen}代目）${partnerStatus(h.head)}　魅力 ${hearts(P(h,"charm"))}</div>
    <div>✨特別なスキル（最大${MAX_SKILLS}）：${h.head.skills.map(s=>`<span class="badge">${SKILLS[s].name}</span>${SKILLS[s].desc}`).join("　")||"なし"}</div>
    <table style="font-size:12px;margin:4px 0">${PK.map(k=>`<tr><td style="padding-right:6px">${PN[k]}</td><td>${bar(P(h,k))}</td><td style="padding:0 6px;text-align:right">${P(h,k)}</td><td class="hint">${PD[k]}</td></tr>`).join("")}</table>
-   <div class="hint">この時代の大人の平均的な寿命はおよそ${lifeMean(G.year)}歳（健康が高いほど長生き。20〜100歳のあいだで、いつ亡くなるかはわかりません）。</div>
+   <div class="hint">${lifespanHint(h.head)}</div>
    ${h.bg==="royal"?`<div><span class="badge">👑 王家</span>${h.fallen?"没落：特権を失った":"特権：お金は代替わりでも100%"}　王室費 ${fmt(h.civil)}/年　醜聞 ${h.scandals}/3回</div>`:""}
    <div style="margin-top:6px"><b>子ども（${h.kids.length}人）</b>${kidsHtml}</div>
    <div class="hint">相続の税：${deathTax(G.year).law}${deathTax(G.year).gift?`。生前贈与は${deathTax(G.year).gift>100?"課税される":deathTax(G.year).gift+"年以上前なら非課税"}`:"。生前贈与には税がかからない"}</div>
@@ -3341,7 +3536,7 @@ async function start(retain=null,finishYear=END){
   root.innerHTML=`<div class="modal-bg"><div class="modal lobby" role="dialog" aria-label="${gameTitle()}">
    <h3 class="titleArt"><img width="1536" height="512" alt="${gameTitle()}" src="${EN?covers.en:covers.ja}"></h3>
    <div class="gameSetup">${languageBar()}<label>${EN?"Game length":"プレイ期間"} <select id="until"><option value="2025">1770 – 2025${EN?" · Full":"年（長期）"}</option><option value="1870">1770 – 1870${EN?" · Short":"年（短期）"}</option></select></label></div>
-   <div class="invitation">${EN?"Roll the dice. Buy land. Pass the keys to the next generation.":"英国をめぐり、土地を買い、次の世代に鍵を渡そう。"}</div>
+   <div class="invitation">${EN?"Start at 17. Keep your family line alive and finish the richest!":"17歳から始まる英国すごろく。家系をつなぎ、英国一の大家を目指そう！"}</div>
    <div class="bg-choice">${BACKGROUNDS.map((b,i)=>`<button disabled data-i="${i}"><span class="pip">${"⚀⚁⚂⚃⚄"[i]}</span>${faceCard(i)}<b>${b.family}</b>${roles[i]}<span class="stars">${b.stars?"★".repeat(b.stars):EN?"Royal perks":"王室特典"}</span></button>`).join("")}</div>
    <div id="bio" role="status">${EN?"Roll 1–5 to find your family. A six means another roll!":"どの家に生まれるかはサイコロ次第。6が出たらもう一度！"}</div>
    <button id="familyRoll">🎲 ${EN?"Roll for your family":"サイコロで家系を決める"}</button><button hidden id="goTrip">${EN?"Set off":"旅に出る"}</button>
@@ -3420,7 +3615,7 @@ async function start(retain=null,finishYear=END){
     if(choice===null||$("goTrip").disabled)return;
     $("goTrip").disabled=true;
     END=+$("until").value;root.innerHTML="";newGame(choice);
-    await modal((EN?"<h3>How to play</h3><p>Each year has four turns: January, April, July and October. Of the red and blue spaces, about 60% are red in January and October and blue in April and July.</p><p>🎡 Be first to land exactly on the chosen town and win a prize!</p><p>🎲 Roll and follow the yellow arrows for the shortest route.</p><p>🏘️ Buy land and build in town to earn rent. The family with the most growth wins.</p><details><summary>Travel, property and succession</summary><p>Tap the destination banner to find the town. Multiple yellow arrows indicate equally short routes.</p><p>① Move the full total of the dice. Choose glowing spaces on the map. You get more dice as transport improves.</p><p>② Blue spaces bring money or better traits. Red ones cost money or traits and may lead to scandal. Yellow card stops stay fixed. Look for express, whirlwind, newspaper and cover-up cards.</p><p>③ In town, buy land, build or sell 99-year leases. Universities 🎓 support land values. Pay to study there and improve Knowledge.</p><p>④ End your turn to collect rent and watch rival families move.</p><p>⑤ Your head has eight traits: willpower, charm, health, business, craft, judgement, knowledge and credit. Lifespans range from 20 to 100. Good health helps. Choose an heir from your children. Traits, cash and land normally halve, and skills disappear. Keep one full trait or one skill. Blue spaces may teach a new skill. Without an heir your game ends. High charm and low willpower increase the risk of an affair.</p><p>Zoom with the wheel or +/− and drag to pan. London is enlarged on this map.</p></details>":`<h3>旅のしおり</h3><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏘️ 町に止まったら土地を買い、建物を建てて家賃を増やしましょう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
+    await modal((EN?"<h3>How to play</h3><p>All founders start at 17, single and childless. From 18, choose a spouse under <b>View proposals</b>. Poor health shortens your life. Rest to recover.</p><p>💍 If the head dies unmarried or without a living child, it’s game over. Adult children can marry and have children before they inherit.</p><p>🏆 Keep the family line alive to the final turn. The surviving family with the highest positive net worth wins.</p><p>Each year has four turns: January, April, July and October. Of the red and blue spaces, about 60% are red in January and October and blue in April and July.</p><p>🎡 Be first to land exactly on the chosen town and win a prize!</p><p>🎲 Roll and follow the yellow arrows for the shortest route.</p><p>🏘️ Buy land and build in town to earn rent. </p><details><summary>Travel, property and succession</summary><p>Tap the destination banner to find the town. Multiple yellow arrows indicate equally short routes.</p><p>① Move the full total of the dice. Choose glowing spaces on the map. You get more dice as transport improves.</p><p>② Blue spaces bring money or better traits. Red ones cost money or traits and may lead to scandal. Yellow card stops stay fixed. Look for express, whirlwind, newspaper and cover-up cards.</p><p>③ In town, buy land, build or sell 99-year leases. Universities 🎓 support land values. Pay to study there and improve Knowledge.</p><p>④ End your turn to collect rent and watch rival families move.</p><p>⑤ Your head has eight traits: willpower, charm, health, business, craft, judgement, knowledge and credit. Lifespans range from 20 to 100. Good health helps. Choose an heir from your children. Traits, cash and land normally halve, and skills disappear. Keep one full trait or one skill. Blue spaces may teach a new skill. Without an heir your game ends. High charm and low willpower increase the risk of an affair.</p><p>Zoom with the wheel or +/− and drag to pan. London is enlarged on this map.</p></details>":`<h3>旅のしおり</h3><p>全家が17歳、未婚・子どもなしで出発。18歳から<b>「縁談を見る」</b>で結婚できます。健康が低いと早く亡くなるので、静養も忘れずに。</p><p>💍 当主が亡くなったとき、未婚か、存命の子どもがいなければ<b>一家断絶でゲームオーバー</b>。成人した子どもは家を継ぐ前にも結婚し、子どもを持つことがあります。</p><p>🏆 最終ターンまで家系を残し、<b>純資産（現金＋不動産−借金）</b>がプラスで最も多い家が優勝！</p><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏘️ 町に止まったら土地を買い、建物を建てて家賃を増やしましょう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
      <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。1月・10月は赤が多く、4月・7月は青が多くなります。黄色の位置は変わりません。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
      <p>③ 都市に止まると、土地を買う・建物を建てる・99年リースで売る、などができます。🎓の付いた都市には大学があり、地価が支えられています。</p>
      <p>④「ターンを終える」で家賃や地代が入り、ほかの家も動きます。</p>
@@ -3455,7 +3650,7 @@ function gameTitle(){return EN?"Landlords & Legacies":"英国すごろく 代々
 const seasonName=()=>EN?["Winter","Spring","Summer","Autumn"][G.month/3]:seasonOf();
 function paintLanguage(){
   document.documentElement.lang=EN?"en-GB":"ja";
-  document.title=gameTitle()+" — v2.3";
+  document.title=gameTitle()+" — v2.4";
   document.querySelector("header h1").textContent=gameTitle();
   $("inGameLang").innerHTML=languageBar();
   document.querySelectorAll("[data-ui]").forEach(el=>{el.textContent=EN?el.dataset.en:el.dataset.ui});
