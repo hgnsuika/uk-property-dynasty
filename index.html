@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国不動産王朝 1770 — v1.7</title>
+<title>英国不動産王朝 1770 — v1.8</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -131,7 +131,11 @@ button:active{transform:translateY(1px)}
 .bg-choice .pip{position:absolute;left:4px;top:2px;font:24px/1.1 sans-serif;color:#ad3627;background:white;border-radius:5px}
 #familyDie{display:inline-block;font:42px/1 sans-serif;color:#b8271a;vertical-align:middle;margin-right:8px}
 #familyRoll[hidden],#goTrip[hidden]{display:none}
-.postcard{display:flex;align-items:center;gap:12px;border-radius:13px;background:linear-gradient(#9ddff9,#fff5d0 75%,#aed975 75%);padding:6px 12px;margin-bottom:9px;color:#163650}.postcard h2{margin:0;font-size:19px}.postcard b{font-size:13px}.postcard svg{flex:none}</style>
+.postcard{display:flex;align-items:center;gap:12px;border-radius:13px;background:linear-gradient(#9ddff9,#fff5d0 75%,#aed975 75%);padding:6px 12px;margin-bottom:9px;color:#163650}.postcard h2{margin:0;font-size:19px}.postcard b{font-size:13px}.postcard svg{flex:none}.souvenir{display:flex;align-items:center;gap:8px;background:#fff3c7;border:1px solid #ffcf72;border-radius:14px;margin:7px 0;padding:3px 10px;color:#69351e}.souvenir small{color:#905621}
+.local-friend{cursor:pointer}
+@keyframes friendlyHop{0%,65%,100%{transform:translateY(0)}78%{transform:translateY(-4px) rotate(-4deg)}89%{transform:translateY(-1px) rotate(3deg)}}
+@media(prefers-reduced-motion:no-preference){.friend-bob{animation:friendlyHop 2.9s ease-in-out infinite}.local-friend:hover .friend-bob{animation-duration:.8s}}
+</style>
 </head>
 <body>
 <header>
@@ -176,7 +180,7 @@ button:active{transform:translateY(1px)}
     </div>
   </section>
 </main>
-<footer>英国周遊版 v1.7 ・ jtecpc.co.uk November 2026</footer>
+<footer>英国周遊版 v1.8 ・ jtecpc.co.uk November 2026</footer>
 <div id="modalRoot"></div>
 
 <script>
@@ -1599,6 +1603,139 @@ function landmark(key){
  }
  return a+'</g>';
 }
+// Original souvenir characters. Some represent a whole region or local wildlife.
+const souvenirs={};
+for(const [kind,name,keys] of [
+ ['pie','ロンドンのミートパイ','london heathrow'],
+ ['berry','英国のいちご','egham guildford windsor southampton winchester'],
+ ['biscuit','レディングのビスケット','reading'],
+ ['cow','牧場の乳牛','oxford gloucester shrewsbury derby northampton'],
+ ['carrot','東部のにんじん','cambridge norwich peterborough thetford kingslynn ipswich lincoln grantham bedford'],
+ ['bun','バース・バン','bath'],
+ ['apple','西部のりんご','bristol taunton dorchester hereford worcester'],
+ ['leek','ウェールズのリーキ','cardiff swansea chepstow wrexham llandudno bangor holyhead carmarthen pembroke merthyr'],
+ ['sheep','ウェールズの羊','snowdonia aberystwyth brecon llandrindod'],
+ ['scone','デヴォンのスコーン','exeter torquay barnstaple plymouth'],
+ ['fish','海辺のフィッシュ＆チップス','brighton bournemouth portsmouth cowes yarmouth dover margate hastings hull scarborough whitby sunderland'],
+ ['apple','ケントのりんご','canterbury rochester'],
+ ['oyster','海のカキ','whitstable colchester'],
+ ['cheese','レスターシャーのチーズ','leicester loughborough'],
+ ['pie','ミッドランズのパイ','nottingham coventry birmingham stoke'],
+ ['bee','マンチェスターの働きバチ','manchester'],
+ ['potato','じゃがいものシチュー・スカウス','liverpool'],
+ ['sheep','北部の羊','lancaster carlisle windermere kendal preston durham'],
+ ['pudding','ヨークシャープディング','sheffield leeds york doncaster bradford harrogate'],
+ ['bun','北東部のパン','newcastle middlesbrough'],
+ ['biscuit','スコットランドのショートブレッド','edinburgh glasgow stirling gretna kirkcaldy dumfries ayr'],
+ ['berry','スコットランドのベリー','standrews dundee perth montrose'],
+ ['cow','アンガス牛','aberdeen'],
+ ['highland','ハイランド牛','inverness elgin pitlochry aviemore fortwilliam kyle portree talisker tain balmoral'],
+ ['salmon','サーモン','islay tarbert stranraer berwick oban tobermory stornoway ullapool wick thurso kirkwall campbeltown'],
+ ['potato','北アイルランドのじゃがいも','belfast derry bushmills newry'],
+ ['apple','アーマーのりんご','armagh'],
+ ['sheep','丘の羊','moffat swindon salisbury'],
+ ['cat','マン島のマンクス猫','douglas'],
+ ['cheese','チェシャーチーズ','chester'],
+ ['pasty','コーニッシュ・パスティ','truro redruth penzance stives falmouth newquay']
+])for(const key of keys.split(" "))souvenirs[key]={kind,name};
+function friendArt(c){
+ const {kind:k}=souvenirs[c],ink="#482d32",cream="#fff6d9";
+ let b="";
+ const path=(d,f,w=1.45)=>b+='<path d="'+d+'" fill="'+f+'" stroke-width="'+w+'"/>';
+ const oval=(x,y,rx,ry,f,w=1.45)=>b+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke-width="'+w+'"/>';
+ const dot=(x,y,r,f,w)=>oval(x,y,r,r,f,w);
+ const mirror=fn=>{for(const sign of [-1,1]){b+='<g transform="scale('+sign+' 1)">';fn();b+='</g>'}};
+ const leaf=()=>{path('M0 -11Q-2 -21 13 -19Q11 -10 0 -11','#64bf42');path('M0 -12L7 -17','none',1)};
+ const pastry='#f4a338',butter='#ffdc72';
+ const furry=['highland','cow','sheep','cat'].includes(k);
+ mirror(()=>oval(7,13,4.6,3.1,furry?'#71463c':'#ef8037'));
+ if(k==='leek'||k==='carrot'){
+   path('M-4 -6L-16 -19L-9 -21L-3 -14L-4 -24H4L3 -14L10 -22L16 -18L6 -5Z','#50ad46');
+   path(k==='leek'?'M-10 -10Q0 -6 10 -10L12 8Q0 19 -12 8Z':'M-13 -3C-13 -16 14 -15 14 -4Q13 11 1 16Q-10 11 -13 -3Z',k==='leek'?'#e3ffb2':'#ff8832');
+   path('M-11 -4h5M8 5h3M-5 10h3','none',1);
+ }else if(furry){
+   if(k==='cat')mirror(()=>path('M4 -10L15 -19L16 1Z','#f59f42'));
+   else mirror(()=>oval(15,-4,6,4,k==='highland'?'#ac4b24':'#ffbfd2'));
+   if(k==='cow'||k==='highland')mirror(()=>path('M8 -8Q18 -10 20 -18Q23 -7 11 -3Z',cream));
+   if(k==='sheep')for(let i=0;i<10;i++)dot(13*Math.cos(i*.628),12*Math.sin(i*.628),5.8,'#fffffa',1);
+   oval(0,0,15,14,k==='highland'?'#ce6928':k==='cat'?'#ffb950':k==='sheep'?'#996d53':cream);
+   if(k==='highland')path('M-16 -5Q-12 -20 1 -17Q16 -18 17 -4L9 -9L7 -4L2 -9L-2 -3L-6 -8L-11 -3L-11 -8Z','#f19234');
+   if(k==='cow')path('M-14 -6Q-9 -16 2 -13Q0 -4 -14 -6','#593b34');
+   if(k==='cat')mirror(()=>path('M11 4l8 -2M11 6l8 2','none',1));
+   else oval(0,7,9,5.6,'#ffbeb0',1);
+ }else if(k==='bee'){
+   mirror(()=>{oval(12,-9,8,7,'#ccf7ff');path('M4 -10L9 -18','none');dot(9,-18,2,ink)});
+   oval(0,1,15,13,'#ffce34');mirror(()=>path('M11 -7Q15 0 11 8','none',3));
+ }else if(k==='apple'||k==='berry'){
+   path(k==='apple'?'M0 -11C-23 -21 -19 16 -5 14Q0 12 5 14C19 16 23 -21 0 -11Z':'M0 15C-5 15 -23 -6 -10 -12Q0 -17 10 -12C23 -6 5 15 0 15Z','#f34246');
+   if(k==='apple'){path('M0 -10L-4 -19','none',2.8);leaf()}
+   else {path('M0 -11L-13 -16L-4 -16L0 -21L4 -16H13L4 -11L0 -7Z','#78bb35');mirror(()=>{dot(10,-6,1,butter,0);dot(5,9,1,butter,0)})}
+ }else if(k==='fish'||k==='salmon'){
+   path('M1 -8L9 -16L11 -6M12 0L23 -9L21 0L23 9Z',k==='fish'?'#2395be':'#f38967');
+   oval(-1,1,16,12,k==='fish'?'#62d9ef':'#ffa184');
+   path('M10 0l6 -3 -2 6Z','#fff3b9',1);
+ }else if(k==='oyster'){
+   path('M-14 12Q-28 -10 -15 -11Q-12 -21 -5 -17Q0 -23 6 -17Q16 -20 16 -10Q25 -8 14 12Z','#bba4dd');
+   oval(0,3,13,11,'#fff1ca');dot(11,9,4,'white');
+ }else if(k==='cheese'){
+   path('M-16 -6L5 -16L17 -9V10L-16 13Z','#ffca31');path('M-16 -6L5 -16L17 -9L-16 -4Z','#fff297');
+   dot(11,7,2.4,'#dc8225',0);dot(-11,8,2,'#dc8225',0);
+ }else if(k==='pie'||k==='pudding'||k==='pasty'){
+   path('M-17 -4Q-16 -15 0 -14Q16 -15 17 -4L13 11Q0 16 -13 11Z',pastry);
+   if(k==='pudding')oval(0,-9,11,4,'#ae5325');
+   else path('M-17 -4Q-16 -17 -8 -14Q0 -20 8 -14Q16 -16 17 -4Q0 -10 -17 -4Z',butter);
+ }else{
+   oval(0,0,16,14,k==='potato'?'#d39853':k==='biscuit'?butter:pastry);
+   if(k==='scone')path('M-15 -5Q0 -8 15 -5L12 -10Q0 -14 -12 -10Z','#e73750');
+   if(k==='bun')path('M-11 -8Q-6 -13 -3 -8T6 -8T12 -8','none',1);
+   if(k==='biscuit'||k==='potato')for(const [x,y] of [[-10,-7],[3,-9],[11,6],[-8,9]])dot(x,y,1.4,'#ae662b',0);
+ }
+ mirror(()=>{oval(5.4,0,2.1,2.8,'#342133',0);dot(4.95,-1,0.76,'white',0);oval(9,4,2.65,1.55,'#ff8d88',0)});
+ path('M-2.8 4Q0 8 2.8 4','none',1.45);
+ return '<g stroke="'+ink+'" stroke-linejoin="round" stroke-linecap="round">'+b+'</g>';
+}
+function placeFriends(occupied,sx,sy,u,pitch){
+ const W=view.w/u,H=view.h/u;
+ const points=Object.keys(CITIES).map(c=>({c,n:NODES[CITY_NODE[c]]}))
+  .filter(({n})=>inView(n.x,n.y,0))
+  .sort((a,b)=>Math.hypot(sx(a.n)-W/2,sy(a.n)-H/2)-Math.hypot(sx(b.n)-W/2,sy(b.n)-H/2));
+ let art="";
+ for(const {c,n} of points){
+   const seed=CITY_NODE[c],x=sx(n),y=sy(n),sea=["salmon","fish","oyster"].includes(souvenirs[c].kind);
+   let size=view.w<155?1.12:.85;
+   let best=Infinity,pos;
+   for(const r of [56,78,103,132])for(let i=0;i<16;i++){
+     const angle=i*Math.PI/8+seed*.62,dx=r*Math.cos(angle),dy=r*Math.sin(angle);
+     const ax=x+dx,ay=y+dy;
+     if(ax<27||ax>W-27||ay<34||ay>H-50)continue;
+     if(!sea&&!onLand(n.x+dx*u,n.y+dy*u/pitch))continue;
+     let cost=r;
+     for(const [px,py,w,h] of occupied){
+       if(Math.abs(px-ax)<w+24*size&&Math.abs(py-ay)<h+24*size){cost=Infinity;break}
+     }
+     if(cost<best){best=cost;pos=[ax,ay,dx,dy]}
+   }
+   // Find a smaller gap in busy junctions, keeping route tiles clear.
+   if(!pos){
+     size=.77;
+     for(let dx=-145;dx<=145;dx+=10)for(let dy=-145;dy<=145;dy+=10){
+       const ax=x+dx,ay=y+dy,r=Math.hypot(dx,dy);
+       if(r>155||r>=best||ax<21||ax>W-21||ay<27||ay>H-48)continue;
+       if(occupied.some(([px,py,w,h])=>Math.abs(px-ax)<w+15&&Math.abs(py-ay)<h+16))continue;
+       if(!sea&&!onLand(n.x+dx*u,n.y+dy*u/pitch))continue;
+       best=r;pos=[ax,ay,dx,dy];
+     }
+   }
+   if(!pos)continue;
+   const [ax,ay,dx,dy]=pos;
+   occupied.push([ax,ay,26,26]);
+   art+=`<g class="local-friend" data-n="${seed}" transform="translate(${n.x} ${n.y}) scale(${u} ${u/pitch}) translate(${dx} ${dy}) scale(${size})" pointer-events="${G.phase==="move"?"none":"visiblePainted"}">
+     <title>${CITIES[c].name}・${souvenirs[c].name}</title>
+     <ellipse cx="2" cy="15" rx="17" ry="4" fill="#143f36" opacity=".27"/>
+     <g class="friend-bob" style="animation-delay:-${seed%13/5}s">${friendArt(c)}</g></g>`;
+ }
+ return art;
+}
 function renderMap(){
   const banner=$("goalBtn");
   banner.style.display=G.goal?"block":"none";
@@ -1682,7 +1819,7 @@ function renderMap(){
       }
       if(cost<best){best=cost;spot=[dx,dy]}
     }
-    occupied.push([x+spot[0],y+spot[1],32,32]);
+    occupied.push([x+spot[0],y+spot[1],Math.max(33,Math.min(69,CITIES[n.city].name.length*6+14)),35]);
     return spot;
   }
   // 駅（都市）マスと駅名
@@ -1712,6 +1849,7 @@ function renderMap(){
 
   });
   s+=scenery.join("");
+  if(close)s+=placeFriends(occupied,sx,sy,u,pitch);
   if(G.goal){
     const dest=CITY_NODE[G.goal],p=NODES[dest];
     s+='<g transform="translate('+p.x+' '+p.y+') scale('+u+' '+u/pitch+')" pointer-events="none"><circle r="14" fill="none" stroke="#ffcb2f" stroke-width="4"/><path d="M0 0V-36" stroke="#472332" stroke-width="3"/><path d="M0 -37H32L25 -28L32 -19H0Z" fill="#cb243c" stroke="white" stroke-width="2"/><text x="13" y="-23" fill="white" text-anchor="middle" font-size="14">★</text></g>';
@@ -1843,7 +1981,7 @@ function ownerLabel(p){
 function renderCity(){
   const c=G.sel||cityAt(me().pos)||"london";const C=CITIES[c];
   const here=cityAt(me().pos)===c&&G.phase==="act"&&!G.over;
-  let html=`<div class="postcard"><svg viewBox="-36 -61 72 70" width="86" height="82" aria-hidden="true">${landmark(c)}</svg><div><h2>${C.name}</h2><b>${townArt[c].title}</b>　${factoryIcon(c)} ${uniOpen(c)?"🎓":""}</div></div><div class="city-head"><span class="ind">地場産業：<b>${IND[c].name}</b>（景気 ${indF(c).toFixed(2)}）・波及効果 +${Math.round(anchorSum(c)*100)}%・鉄道 ${C.rail>3000?"なし":G.year>=C.rail?"開通":C.rail+"年〜"}</span></div>`;
+  let html=`<div class="postcard"><svg viewBox="-36 -61 72 70" width="86" height="82" aria-hidden="true">${landmark(c)}</svg><div><h2>${C.name}</h2><b>${townArt[c].title}</b>　${factoryIcon(c)} ${uniOpen(c)?"🎓":""}</div></div><div class="souvenir"><svg width="56" height="52" viewBox="-26 -26 52 46">${friendArt(c)}</svg><div><small>ご当地キャラクター</small><br><b>${souvenirs[c].name}</b></div></div><div class="city-head"><span class="ind">地場産業：<b>${IND[c].name}</b>（景気 ${indF(c).toFixed(2)}）・波及効果 +${Math.round(anchorSum(c)*100)}%・鉄道 ${C.rail>3000?"なし":G.year>=C.rail?"開通":C.rail+"年〜"}</span></div>`;
   if(C.uni)html+=`<div class="hint">🎓 ${C.uni}：${uniOpen(c)?"大学が周りの地価を支えている（買えない核施設）。":`${C.uniY}年に誕生予定（この試作版の時代より後のものもあります）。`}${(c==="oxford"||c==="cambridge")?"カレッジは土地を売らず、99年リースで貸すだけ。":""}</div>`;
   if(c==="bath")html+=`<div class="hint">♨️ ローマ時代からの温泉（核施設）。${G.year<1820?"上流階級の社交場として大にぎわい。":"保養地の人気はブライトンなど海辺へ移りつつある。"}</div>`;
   if(c==="heathrow")html+=`<div class="hint">🌾 今はロンドン西の小さな村。この先どうなるかは、まだ誰も知らない。</div>`;
