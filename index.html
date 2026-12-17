@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国不動産王朝 1770 — v1.4</title>
+<title>英国不動産王朝 1770 — v1.5</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -176,7 +176,7 @@ button:active{transform:translateY(1px)}
     </div>
   </section>
 </main>
-<footer>英国周遊版 v1.4 ・ jtecpc.co.uk November 2026</footer>
+<footer>英国周遊版 v1.5 ・ jtecpc.co.uk November 2026</footer>
 <div id="modalRoot"></div>
 
 <script>
@@ -947,6 +947,30 @@ function nextOptions(){
   const p=G.mv.path,cur=p[p.length-1],prev=p.length>1?p[p.length-2]:-1;
   let o=ADJ[cur].filter(m=>m!==prev);if(!o.length)o=ADJ[cur];return o;
 }
+// Only mark edges on a shortest path. Never recommend a prohibited U-turn.
+function goalDirections(){
+  if(!G.goal||!G.distance||G.over||G.phase==="pickcity")return [];
+  const here=me().pos,adj=G.phase==="move"?nextOptions():ADJ[here];
+  return adj.filter(n=>G.distance[n]===G.distance[here]-1);
+}
+function guideArrows(u,pitch,close){
+  const from=NODES[me().pos];
+  if(!inView(from.x,from.y,0))return "";
+  return goalDirections().map(n=>{
+    const to=NODES[n],dx=(to.x-from.x)/u,dy=(to.y-from.y)*pitch/u;
+    const angle=Math.atan2(dy,dx)*180/Math.PI,len=Math.hypot(dx,dy);
+    const tip=close?Math.min(len+7,74):38;
+    const size=close?Math.min(1,Math.max(.56,tip/34)):.8;
+    const tail=Math.max(16,Math.min(34,tip-19*size));
+    return `<g class="route-arrow" pointer-events="none" transform="translate(${from.x} ${from.y}) scale(${u} ${u/pitch}) rotate(${angle})">
+      <title>目的地への最短方向</title>
+      ${tip>tail+18?'<path d="M'+tail+' 0H'+(tip-9)+'" stroke="#143956" stroke-width="8"/><path d="M'+tail+' 0H'+(tip-9)+'" stroke="#ffed36" stroke-width="4"/>':''}
+      <g transform="translate(${tip} 0) scale(${size})">
+        <path d="M0 0L-16 -10L-13 -4H-22V4H-13L-16 10Z" fill="#ffdf18" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M0 0L-16 -10L-13 -4H-22V4H-13L-16 10Z" fill="#ffdf18" stroke="#143956" stroke-width="2.5" stroke-linejoin="round"/>
+      </g></g>`;
+  }).join("");
+}
 function reachEnds(){const p=G.mv.path;return endsFrom(p[p.length-1],mvLeft(),p.length>1?p[p.length-2]:-1);}
 async function stepTo(n){
   if(G.phase!=="move"||G.anim||!nextOptions().includes(n))return;
@@ -1621,7 +1645,7 @@ function renderMap(){
 
 
     s+=`</g>`;});
-  svg.innerHTML=s+"</g>";
+  svg.innerHTML=s+guideArrows(u,pitch,close)+"</g>";
   renderHud();
 }
 // 「あと○マス」などの表示
@@ -1630,6 +1654,12 @@ function renderHud(){
   const strip=$("branches");
   strip.innerHTML="";
   if(G.phase==="move"&&G.mv){
+    const best=goalDirections();
+    if(G.goal&&!best.length&&G.mv.path.length>1){
+      const back=document.createElement("button");
+      back.textContent=G.distance[me().pos]===0?"目的地を通過中・1マスもどる":"最短ルートへ戻るには1マスもどる";
+      back.onclick=stepBack;strip.appendChild(back);
+    }
     for(const n of nextOptions()){
       let prev=me().pos,dest=n;
       while(!NODES[dest].city){
@@ -1641,7 +1671,10 @@ function renderHud(){
       btn.style.cssText="padding:5px 9px;font-size:13px;color:white;background:"+(sea?"#176697":"#276448");
       if(G.goal){
         btn.textContent+="（残り最短"+G.distance[n]+"）";
-        if(G.distance[n]<G.distance[me().pos])btn.textContent="★ "+btn.textContent;
+        if(best.includes(n)){
+          btn.textContent="➜ 最短 "+btn.textContent;
+          btn.style.cssText="padding:5px 9px;font-size:13px;color:#143956;background:#ffdf18;border:2px solid #143956";
+        }
       }
       btn.onclick=()=>stepTo(n);strip.appendChild(btn);
     }
@@ -1939,7 +1972,7 @@ async function start(){
     if(choice===null||$("goTrip").disabled)return;
     $("goTrip").disabled=true;
     END=+$("until").value;const step=+$("stepSel").value;root.innerHTML="";newGame(choice,step);
-    await modal(`<h3>旅のしおり</h3><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、★の方向を選ぶと目的地に近づきます。</p><p>🏘️ 町に止まったら土地を買い、建物を建てて家賃を増やしましょう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。★は最短距離が縮まる方向です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
+    await modal(`<h3>旅のしおり</h3><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏘️ 町に止まったら土地を買い、建物を建てて家賃を増やしましょう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
      <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。お金の額は季節で変わり、夏は青マスが多く、冬は赤マスが重くなります。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
      <p>③ 都市に止まると、土地を買う・建物を建てる・99年リースで売る、などができます。🎓の付いた都市には大学があり、地価が支えられています。</p>
      <p>④「ターンを終える」で家賃や地代が入り、ほかの家も動きます。</p>
