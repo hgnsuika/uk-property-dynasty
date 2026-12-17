@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国不動産王朝 1770 — v2.1</title>
+<title>英国不動産王朝 1770 — v2.2</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -207,7 +207,7 @@ button:active{transform:translateY(1px)}
     </div>
   </section>
 </main>
-<footer>英国周遊版 v2.1 ・ jtecpc.co.uk November 2026</footer>
+<footer>英国周遊版 v2.2 ・ jtecpc.co.uk November 2026</footer>
 <dialog id="toss" aria-label="サイコロ"></dialog>
 <div id="modalRoot"></div>
 
@@ -814,21 +814,53 @@ async function spinGoal(){
     '<g transform="rotate('+i*45+')"><path d="M0 0L-55.1 -133.04A144 144 0 0 1 55.1 -133.04Z" fill="'+["#13577b","#bf4246","#127568","#704481"][i%4]+'" stroke="#ffe7a4" stroke-width="2"/>'+
     '<text transform="rotate(-90)" x="85" y="5" text-anchor="middle" font-weight="bold" fill="white" font-size="'+Math.min(15,105/name.length)+'">'+name+'</text></g>').join("");
   const done=modal(`<div style="text-align:center"><h3>次の目的地はどこ？</h3>
-    <svg viewBox="-156 -165 312 318" style="display:block;width:min(100%,38vh,320px);margin:auto">
-    <circle r="149" fill="#f4ba48" stroke="#75461a" stroke-width="4"/>
-    <g id="rotor">${slices}</g><circle r="26" fill="#ffe4a0" stroke="#8e5622" stroke-width="4"/>
+    <svg viewBox="-174 -174 348 350" style="display:block;width:min(100%,48vh,410px);margin:auto">
+    <defs>
+      <linearGradient id="rim" x2=".85" y2="1"><stop stop-color="#fffddd"/><stop offset=".24" stop-color="#eaa032"/><stop offset=".48" stop-color="#fff7a8"/><stop offset=".84" stop-color="#b76516"/><stop offset="1" stop-color="#ffe897"/></linearGradient>
+      <radialGradient id="cap" cx=".32" cy=".23" r=".78"><stop stop-color="white"/><stop offset=".45" stop-color="#ffdd66"/><stop offset="1" stop-color="#a24b10"/></radialGradient>
+      <linearGradient id="glint" x2=".4" y2="1"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#130920" stop-opacity=".33"/></linearGradient>
+    </defs>
+    <ellipse cy="24" rx="166" ry="145" fill="#391b3440"/>
+    <g transform="scale(1 .88)">
+    <circle cy="15" r="164" fill="#6b3016" stroke="#411f22" stroke-width="3"/>
+    <circle cy="10" r="164" fill="#aa581c"/>
+    <circle r="165" fill="url(#rim)" stroke="#63331d" stroke-width="3"/>
+    <circle r="148" fill="#49231a"/>
+    <g id="rotor">${slices}
+    ${Array.from({length:32},(_,i)=>`<g transform="rotate(${11.25*i})"><circle cy="-155" r="4.1" fill="#8b451a"/><circle cy="-156" r="3.6" fill="url(#cap)"/></g>`).join("")}</g>
+    <circle r="145" fill="url(#glint)"/>
+    <circle cy="5" r="26" fill="#602919"/>
+    <circle r="26" fill="url(#cap)" stroke="#fff0aa" stroke-width="2"/>
     <text y="8" text-anchor="middle" font-size="24">⚓</text>
-    <path d="M-14 -162H14L0 -128Z" fill="#ffdb42" stroke="#522b16" stroke-width="3"/></svg>
+    </g>
+    <g id="flipper"><path d="M-14 -158Q0 -173 14 -158L0 -111Z" fill="#35172888" transform="translate(2 4)"/><path d="M-14 -158Q0 -173 14 -158L0 -111Z" fill="#eb3c34" stroke="#762923" stroke-width="3"/><circle cy="-153" r="7" fill="url(#cap)"/></g></svg>
     <strong id="wheelName" style="font-size:1.3em;color:#9a3927" aria-live="polite">英国を巡る旅</strong>
     <p id="wheelInfo">ぴったり止まった最初の家に賞金！</p></div>`,[{label:"出発！",v:true}]);
   const go=$("mbtns").firstElementChild,rotor=$("rotor");
   go.disabled=true;
   const steps=24+winner,reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  for(let i=reduced?steps:0;i<=steps;i++){
-    rotor.setAttribute("transform","rotate("+(-45*i)+")");
-    $("wheelName").textContent=labels[i%8];
-    if(i<steps){se("tick");await new Promise(resolve=>setTimeout(resolve,50+190*(i/steps)**5))}
-  }
+  const needle=$("flipper"),caption=$("wheelName");
+  let last=0,hit=-500;
+  caption.textContent=labels[0];
+  await new Promise(resolve=>{
+    let start;
+    function frame(now){
+      start??=now;
+      const t=reduced?1:Math.min(1,(now-start)/4300);
+      // Cubic deceleration followed by a short spring settling inside the winning sector.
+      const u=Math.min(1,t/.91),v=Math.max(0,(t-.91)/.09);
+      const angle=t===1?steps*45:(steps*45+5)*(1-(1-u)**3)-5*(1-Math.cos(v*Math.PI*3)*Math.exp(-4*v));
+      rotor.setAttribute("transform","rotate("+(-angle)+")");
+      const slot=Math.round(angle/45);
+      if(slot!==last){last=slot;caption.textContent=labels[slot%8];hit=now;if(!reduced)se("tick")}
+      const dt=now-hit;
+      needle.setAttribute("transform","rotate("+(t===1?0:17*Math.exp(-dt/62)*Math.cos(dt/32))+" 0 -153)");
+      if(t<1)requestAnimationFrame(frame);else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+  rotor.children[winner].firstElementChild.setAttribute("stroke","#fff994");
+  rotor.children[winner].firstElementChild.setAttribute("stroke-width","5");
   G.goal=cities[winner];G.distance=distances(CITY_NODE[G.goal]);
   G.prize=200+Math.min(600,G.distance[me().pos]*5);
   $("wheelInfo").textContent="現在地から最短 "+G.distance[me().pos]+" マス　賞金 "+fmt(G.prize);
@@ -1094,20 +1126,21 @@ function guideArrows(u,pitch,close){
 function reachEnds(){const p=G.mv.path;return endsFrom(p[p.length-1],mvLeft(),p.length>1?p[p.length-2]:-1);}
 async function stepTo(n){
   if(G.phase!=="move"||G.anim||!nextOptions().includes(n))return;
-  se(NODES[n].sea?"sea":"step");G.mv.path.push(n);me().pos=n;follow(n);
+  se(NODES[n].sea?"sea":"step");G.mv.path.push(n);travel(me(),n,155);follow(n);
   if(mvLeft()===0){await arrive();return;}
   render();
 }
-function stepBack(){if(G.phase!=="move"||!G.mv||G.mv.path.length<2)return;G.mv.path.pop();me().pos=G.mv.path[G.mv.path.length-1];follow(me().pos);render();}
+function stepBack(){if(G.phase!=="move"||!G.mv||G.mv.path.length<2)return;G.mv.path.pop();travel(me(),G.mv.path[G.mv.path.length-1],155);follow(me().pos);render();}
 async function moveTo(n){ // 「いけるかな」で光ったマスをクリックすると、そこまで自動で進む
   if(G.phase!=="move"||G.anim)return;
   const ends=reachEnds();if(!ends[n])return;
   G.anim=true;
-  for(const step of ends[n].slice(1)){se(NODES[step].sea?"sea":"step");G.mv.path.push(step);me().pos=step;follow(step);renderMap();renderHud();await new Promise(r=>setTimeout(r,90));}
+  for(const step of ends[n].slice(1)){se(NODES[step].sea?"sea":"step");G.mv.path.push(step);travel(me(),step,125);follow(step);renderMap();renderHud();await new Promise(r=>setTimeout(r,155));}
   G.anim=false;await arrive();
 }
 async function arrive(){
   const n=me().pos;G.mv=null;G.showReach=false;G.phase="anim";render();
+  if(vehicle(me())===0)await new Promise(resolve=>setTimeout(resolve,175));
   await landOn(0,n);await goalCheck(0);
   G.phase="act";const c=cityAt(n);if(c)G.sel=c;render();
 }
@@ -1241,7 +1274,7 @@ async function cpuTurn(hi){
   $("dice").textContent=rolls.join(" + ")+" = "+N;
   await replayWait(650);
   for(let j=1;j<path.length;j++){
-    spectator.step=j;h.pos=path[j];follow(h.pos);renderMap();
+    spectator.step=j;travel(h,path[j],fastReplay?58:175);follow(h.pos);renderMap();
     se(NODES[h.pos].sea?"sea":"step");
     await replayWait(235);
   }
@@ -1584,6 +1617,33 @@ let tilted=true;
 const fleet=['駅馬車','蒸気機関車','二階建てバス','高速列車','帆船','蒸気船','客船','高速フェリー'];
 function vehicle(h){return (NODES[h.pos].sea?4:0)+(G.year<1800?0:G.year<1900?1:G.year<2000?2:3)}
 // Orthographic camera. Extrude a side profile along the depth axis.
+function travel(h,n,ms){
+  h.fromNode=h.pos;h.pos=n;
+  h.glide=ms;h.moving=true;
+}
+function coach(h,pitch){
+  const a=NODES[h.fromNode],b=NODES[h.pos];
+  if(!a)return miniature(0,h.color);
+  const dx=b.x-a.x,dy=(b.y-a.y)*pitch;
+  if(Math.abs(dy)>Math.abs(dx)*1.8){
+    const front=dy>0;
+    const body=`<g stroke="#203452" stroke-width="1.2" stroke-linejoin="round">
+      <rect x="-13" y="-11" width="4" height="14" rx="2" fill="#23354b"/>
+      <rect x="9" y="-11" width="4" height="14" rx="2" fill="#23354b"/>
+      <rect x="-10" y="-21" width="20" height="21" rx="3" fill="${h.color}"/>
+      <path d="M-12 -20L-9 -26H9L12 -20Z" fill="#253957"/>
+      <rect x="-7" y="-17" width="14" height="8" rx="1" fill="#bff5ff"/>
+      <path d="M0 -17V-9M-10 -5H10" stroke="#ffe49c"/></g>`;
+    const horse=`<g stroke="#482916" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M-4 -1L-5 -11H5L4 -1M-1 -8V-1H1V-8" fill="#94512e"/>
+      <ellipse cy="-13" rx="7" ry="8" fill="#a25d36"/>
+      <path d="M-5 -15L-6 -25L-2 -22H2L6 -25L5 -15Z" fill="#ad6335"/>
+      ${front?'<path d="M-5 -19Q0 -23 5 -19L4 -11Q0 -7 -4 -11Z" fill="#c68149"/><path d="M0 -20V-13" stroke="#ffedc5" stroke-width="2"/><circle cx="-3" cy="-17" r=".7"/><circle cx="3" cy="-17" r=".7"/><path d="M-4 -13H4" stroke="#351e16"/>':'<path d="M0 -22V-9" stroke-width="4" stroke="#42291b"/>'}</g>`;
+    return '<ellipse cy="0" rx="15" ry="7" fill="#14294244"/><g transform="translate(0 -12)">'+(front?body:horse)+'</g><g transform="translate(0 8)">'+(front?horse:body)+'</g>';
+  }
+  const angle=Math.atan2(dy,Math.abs(dx))*180/Math.PI;
+  return `<g transform="translate(0 -10) scale(${dx<0?-1:1} 1) rotate(${angle}) translate(0 10)">${miniature(0,h.color)}</g>`;
+}
 function miniature(kind,color){
   const ink='#203452',glass='#a5edff',cream='#fff6d8';
   let out='<ellipse cy="2" rx="23" ry="6" fill="#142942" opacity=".28"/>';
@@ -2017,7 +2077,11 @@ function renderMap(){
     if(!inView(N.x,N.y,T*4))return;
     const big=i===focus,z=u*(big?1.05:.76),same=G.houses.filter(p=>p.alive&&p.pos===h.pos),slot=same.indexOf(h);
     const x=N.x+(slot?[0,-1,1,-2,2][slot]*u*43:0),y=N.y,kind=vehicle(h);
-    s+='<g pointer-events="none" transform="translate('+x+' '+y+') scale('+z+' '+z/pitch+')"><title>'+fleet[kind]+'</title>'+miniature(kind,h.color);
+    const prev=NODES[h.fromNode];
+    const glide=kind===0&&h.moving&&prev&&!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?
+      `<animateTransform attributeName="transform" type="translate" from="${prev.x-x} ${prev.y-y}" to="0 0" dur="${h.glide}ms" begin="indefinite" fill="freeze"/>`:"";
+    h.moving=false;
+    s+=`<g pointer-events="none">${glide}<g transform="translate(${x} ${y}) scale(${z} ${z/pitch})"><title>${fleet[kind]}</title>${kind===0?coach(h,pitch):miniature(kind,h.color)}`;
     if(big)s+='<path d="M-7 9L0 3L7 9" fill="'+h.color+'" stroke="white" stroke-width="2"/><text y="22" font-size="12" font-weight="900" text-anchor="middle" fill="'+h.color+'" stroke="white" stroke-width="3" paint-order="stroke">'+(spectator?h.name:"あなた")+'</text>';
 
 
@@ -2027,8 +2091,9 @@ function renderMap(){
 
 
 
-    s+=`</g>`;});
+    s+=`</g></g>`;});
   svg.innerHTML=s+(spectator?"":guideArrows(u,pitch,close))+"</g>";
+  svg.querySelectorAll('animateTransform[begin="indefinite"]').forEach(el=>el.beginElement?.());
   renderHud();
 }
 // 「あと○マス」などの表示
