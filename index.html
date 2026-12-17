@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国不動産王朝 1770 — v1.1</title>
+<title>英国不動産王朝 1770 — v1.3</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -80,7 +80,54 @@ main{display:grid;grid-template-columns:minmax(320px,1.1fr) 1fr;gap:12px;padding
 footer{text-align:center;font-size:12px;color:var(--muted);padding:14px}
 table.res{width:100%;border-collapse:collapse;font-size:13px}
 table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-align:left}
-</style>
+body{--ink:#163750;--paper:#fffdf5;--muted:#45617a;--accent:#ad3627;--line:#c6d5d8;background:#e4f3ef;color:#163750}
+header{background:#123954;border-bottom:4px solid #f3ba40;justify-content:center}
+header h1,.modal h3,h2{font-family:inherit;font-weight:900}
+.card,.modal{border-radius:18px;box-shadow:0 4px 0 #153d5420}
+button,select{font:inherit;border-radius:10px;font-weight:bold}
+button{transition:transform .15s;background:#116e78}
+button:enabled:hover{transform:translateY(-2px);filter:brightness(1.06)}
+button:active{transform:translateY(1px)}
+.modal-bg{background:#102f4bc9;backdrop-filter:blur(5px)}
+.modal{border:3px solid #ffce69;max-height:94dvh}
+.modal h3{color:#153754;font-size:22px}
+.lobby{max-width:980px;padding:0 0 16px;text-align:center}
+.modal-bg:has(.lobby){background:radial-gradient(ellipse at 50% 20%,#36869a,#102c4b)}
+.poster{width:100%;display:block}
+.cover{position:relative;isolation:isolate}
+.cover h3{position:absolute;top:12%;width:100%;font-size:clamp(22px,5vw,55px);letter-spacing:.05em;color:#132f50;line-height:1.15;paint-order:stroke;-webkit-text-stroke:6px #fff7d7;text-shadow:0 6px #cc792a}
+.cover small{display:block;font:bold clamp(9px,1.5vw,16px) Georgia;letter-spacing:.22em;margin-bottom:6px;-webkit-text-stroke:0;color:#173651;text-shadow:0 1px white}
+@keyframes rail{from{transform:translateX(-720px)}to{transform:translateX(415px)}}
+.railTrip{animation:rail 14s -10s linear infinite}
+.lobby select{background:#eef6f5;border:1px solid #a7c7cc;color:#163750;padding:4px;font-size:13px;max-width:100%}
+.lobby label{display:inline-block;font-size:13px;margin:4px 6px}
+.bg-choice{display:grid;grid-template-columns:repeat(5,1fr);padding:0 16px}
+.bg-choice button{padding:10px 3px;text-align:center;border-radius:14px;box-shadow:0 4px #c7d4d5;font-size:13px}
+.bg-choice svg{width:76px;margin:0 auto 5px;display:block}
+.bg-choice button[aria-pressed=true]{border-color:#e88928;background:#fff1bf;box-shadow:0 4px #db771c}
+.bg-choice b{display:block;font-size:15px}
+.bg-choice .stars{display:block;color:#af4c0a}
+#bio{min-height:3em;padding:0 20px;font-size:14px;max-width:760px;margin:16px auto 8px}
+#goTrip,#btnRoll:enabled,#mbtns button:first-child{background:linear-gradient(#ff7047,#dd3727);border:2px solid #af2e20;color:white;box-shadow:0 4px #952b20;font-size:18px;padding:9px 24px}
+#mbtns{justify-content:center}
+#map{border:2px solid #19516b;padding:9px}
+#map>h2{display:none}
+.zoom{justify-content:center}
+#goalBtn{background:linear-gradient(105deg,#193f63,#106f78)!important;font-size:16px;margin-bottom:8px!important}
+#btnEnd:enabled{background:#146e76;box-shadow:0 4px #074951}
+.turnbar{justify-content:center;margin:7px auto 9px}
+#turnHint{text-align:center}
+#dice{color:#c92e27;font-weight:bold;line-height:1.2}
+@keyframes toss{from{transform:translateY(-22px) rotate(-12deg) scale(1.3)}65%{transform:translateY(4px)}}
+#dice.bounce{animation:toss .36s ease-out}
+.plot{background:#fff;border:1px solid #b9ced0;border-radius:12px;min-width:0}
+.plot .iso{background:linear-gradient(#97d9f3,#e4f8f8 68%,#aed667 68%);border-radius:8px;height:52px;padding-bottom:4px;font-size:34px}
+.plot .val{font-weight:bold;color:#126252}
+.house{background:white}
+#svg .sq:hover{filter:brightness(1.2)}
+@media(min-width:821px){main{grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);max-width:1450px}.plots{grid-template-columns:repeat(2,1fr)}#map svg{max-height:none;width:min(100%,91vh);margin:auto}}
+@media(max-width:670px){.bg-choice{grid-template-columns:repeat(3,1fr);padding:0 8px}.bg-choice b,.bg-choice button{font-size:11px}.bg-choice svg{width:46px}.lobby label{font-size:12px}.cover h3{-webkit-text-stroke:3px #fff7d7;text-shadow:0 3px #cc792a}.lobby p{font-size:12px}#bio{font-size:12px;padding:0 9px}header{gap:4px 10px}header h1{width:100%;text-align:center}main{padding:5px}#goalBtn{font-size:13px}#btnRoll:enabled{font-size:15px;padding:7px 12px}.turnbar{gap:5px}#hud .hud-tip{display:none}}
+@media(prefers-reduced-motion:reduce){.railTrip,#dice.bounce{animation:none}}</style>
 </head>
 <body>
 <header>
@@ -99,14 +146,14 @@ table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-a
       <h2>イギリス全図</h2>
       <div class="zoom"><button class="ghost" id="soundBtn">SE</button><button class="ghost" id="zIn">＋</button><button class="ghost" id="zOut">−</button><button class="ghost" id="angle">真上から</button><button class="ghost" id="zAll">全体</button><button class="ghost" id="zMe">自分の駒へ</button></div>
       <button id="goalBtn" style="display:none;width:100%;background:#163d59;color:#fff2ba;border:2px solid #e9bf68;padding:7px;margin:4px 0;font-weight:700"></button><div style="position:relative"><svg id="svg" viewBox="0 0 762 503"></svg><div id="hud"></div></div><div id="branches" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:5px 0"></div>
-      <div class="legend">🟦青マス：お金・パラメータが上がる　🟥赤マス：下がる　🟨黄マス：カード駅　🏠駅：都市　🎓大学のある都市　線路：鉄道　茶色の道：鉄道が来る前の街道　白い点線：航路</div>
+
       <div class="turnbar">
-        <button id="btnRoll">サイコロを振る</button>
+        <button id="btnRoll">🎲 サイコロを振る</button>
         <span class="dice" id="dice"></span>
         <button id="btnEnd">ターンを終える</button>
       </div>
       <div class="hint" id="turnHint"></div>
-      <div id="cards" style="margin-top:8px"></div>
+      <div id="cards" style="margin-top:8px"></div><details class="legend"><summary>マスと路線の見方</summary>🔵 収入・能力アップ　🔴 支出・能力ダウン　🟡 カード　🏠 都市　🎓 大学　茶色は街道、白い点線は航路</details>
     </div>
     <div class="card" style="margin-top:12px">
       <h2>各家の状況</h2>
@@ -125,7 +172,7 @@ table.res td,table.res th{border-bottom:1px solid var(--line);padding:5px;text-a
     </div>
   </section>
 </main>
-<footer>立体マップ版 v1.2 ・ jtecpc.co.uk November 2026</footer>
+<footer>英国周遊版 v1.3 ・ jtecpc.co.uk November 2026</footer>
 <div id="modalRoot"></div>
 
 <script>
@@ -884,7 +931,7 @@ function endsFrom(start,N,prev=-1){
   return ends;
 }
 // 桃鉄のように、サイコロの目の数だけ1マスずつ進む（分かれ道では方向を選ぶ）
-function rollDice(){se("dice");
+function rollDice(){se("dice");const diceBox=$("dice");diceBox.classList.remove("bounce");void diceBox.offsetWidth;diceBox.classList.add("bounce");
   G.dice=Array.from({length:diceCount()+me().extraDice+(S(me(),"stride")?1:0)},()=>ri(1,6));me().extraDice=0;
   const N=G.dice.reduce((a,b)=>a+b,0);
   G.mv={total:N,path:[me().pos]};G.showReach=false;G.phase="move";
@@ -1357,12 +1404,12 @@ function renderMap(){
   s+='<rect x="'+view.x+'" y="'+view.y+'" width="'+view.w+'" height="'+view.h+'" fill="'+(close?'url(#waves)':'#4aa8e0')+'"/>';
   s+='<g transform="translate(0 '+(cy*(1-pitch))+') scale(1 '+pitch+')">';
   if(tilted)s+='<path d="'+OUTLINE_D+'" transform="translate(0 '+u*9+')" fill="#97734f" stroke="#286a86" stroke-width="'+u*3+'"/>';
-  s+=`<path d="${OUTLINE_D}" fill="#7fcf5b" stroke="#e9e3c8" stroke-width="${u*(close?5:2)}" stroke-linejoin="round"/><path d="${OUTLINE_D}" fill="none" stroke="#4f9a36" stroke-width="${u*1.2}"/>`;
+  s+=`<path d="${OUTLINE_D}" fill="${({春:'#ace07c',夏:'#8dd563',秋:'#e3cc78',冬:'#dbefec'})[seasonOf()]}" stroke="#e9e3c8" stroke-width="${u*(close?5:2)}" stroke-linejoin="round"/><path d="${OUTLINE_D}" fill="none" stroke="#4f9a36" stroke-width="${u*1.2}"/>`;
   // 木
-  if(mid){const ts=u*(close?9:5);
+  if(mid){const ts=u*(close?11:5);
     for(const t of TREES){if(!inView(t.x,t.y,ts))continue;const z=ts*t.s;
-      if(t.k==="pine")s+=`<path d="M${t.x},${t.y-z} l${z*.45},${z*.9} h${-z*.9}z" fill="#2f7d4a"/>`;
-      else s+=`<circle cx="${t.x}" cy="${t.y-z*.3}" r="${z*.45}" fill="${t.k==="blossom"?"#f4b6cf":"#3e9b3a"}"/><circle cx="${t.x-z*.12}" cy="${t.y-z*.42}" r="${z*.18}" fill="${t.k==="blossom"?"#fbd6e5":"#5cb84d"}"/>`;}}
+      const leaf=({春:t.k==="blossom"?"#fd99b2":"#64b85d",夏:"#38a869",秋:t.s>1?"#e57933":"#db9c28",冬:"#83b6b0"})[seasonOf()];
+      s+='<g transform="translate('+t.x+' '+t.y+') scale('+z+')" pointer-events="none"><ellipse rx=".72" ry=".29" fill="#1a604a" opacity=".19"/><path d="M0 0V-.8" stroke="#815036" stroke-width=".22"/><path d="'+(t.k==="pine"?"M-.7 -.32L-.39 -.91H-.56L0 -2L.56 -.91H.39L.7 -.32Z":"M0 -.31C-1 -.31 -.78 -1.8 0 -1.8S1 -.31 0 -.31")+'" fill="'+leaf+'" stroke="#246749" stroke-width=".07"/><circle cx="-.14" cy="-1.26" r=".2" fill="white" opacity=".4"/></g>';}}
   // 線路（鉄道が来る前は街道、海は航路）
   for(const e of EDGE_NODES){
     if(!e.chain.some(n=>inView(NODES[n].x,NODES[n].y,T*3)))continue;
@@ -1401,8 +1448,8 @@ function renderMap(){
     if(close||(MAJOR(c)&&(view.w<500||C.base>=250))){
       const fs=u*(close?12:10),name=(ADJ[i].some(n=>NODES[n].sea)?"⚓":"")+C.name.replace(/（.*）/,"");const bw=name.length*fs+u*8;
       const ly=N.y-t*.6-fs*(close?3.6:1.1); // 駒と重ならないよう少し上に
-      s+=`<rect x="${N.x-bw/2}" y="${ly-fs*.95}" width="${bw}" height="${fs*1.35}" rx="${u*2}" fill="#ffffff" stroke="#333" stroke-width="${u*1.2}"/>
-        <text x="${N.x}" y="${ly}" font-size="${fs}" text-anchor="middle" font-weight="700" fill="#222">${uniOpen(c)?"🎓":""}${name}</text>`;
+      s+=`<rect x="${N.x-bw/2}" y="${ly-fs*.95}" width="${bw}" height="${fs*1.35}" rx="${u*2}" fill="#173d59" stroke="#ffdf92" stroke-width="${u*1.2}"/>
+        <text x="${N.x}" y="${ly}" font-size="${fs}" text-anchor="middle" font-weight="800" fill="#fff">${uniOpen(c)?"🎓":""}${name}</text>`;
       if(close)s+=`<text x="${N.x+t*.85}" y="${N.y+t*.95}" font-size="${u*16}" text-anchor="middle" pointer-events="none">${factoryIcon(c)}</text>`;
     }
     s+=`</g>`;
@@ -1671,29 +1718,67 @@ function renderCards(){
 function renderLog(){$("log").innerHTML=G.log.map(l=>`<div><span class="y">${l.y}</span>${l.t}</div>`).join("");}
 
 // ================= 開始画面 =================
+// Illustrated railway poster and family portraits
+function poster(){
+ const houses=Array.from({length:24},(_,i)=>{
+   const y=104+(i*13)%21;
+   return `<g transform="translate(${i*40} ${y})"><rect width="39" height="44" fill="${['#ffce8e','#eb8560','#f9ebc8','#eaaa82'][i%4]}"/><path d="M-2 0L4 -12H33L41 0Z" fill="#385674"/><path d="M7 -8v-10h5v10" fill="#945145"/><path d="M8 7v8m11 -8v8m11 -8v8M8 21v8m11 -8v8m11 -8v8" stroke="#477189" stroke-width="5"/></g>`
+ }).join("");
+ return `<svg class="poster" viewBox="0 0 960 206" aria-hidden="true"><defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#55c6eb"/><stop offset="1" stop-color="#fff5cb"/></linearGradient>
+ <g id="cloud" fill="#fffdf1"><ellipse rx="68" ry="11"/><circle cx="-28" cy="-10" r="18"/><circle cy="-14" r="25"/><circle cx="27" cy="-8" r="16"/></g>
+ <g id="tree"><path d="M0 0V-34" stroke="#704838" stroke-width="6"/><circle cy="-38" r="22" fill="#237665"/><circle cx="-5" cy="-44" r="16" fill="#67aa54"/></g></defs>
+ <rect width="960" height="206" fill="url(#sky)"/><circle cx="823" cy="58" r="41" fill="#ffeb98"/>
+ <use href="#cloud" x="206" y="55"/><use href="#cloud" x="731" y="68"/><use href="#cloud" x="948" y="42"/>
+ <path fill="#71b89b" d="M0 90Q130 48 305 123Q520 51 665 106Q850 62 960 90V206H0Z"/>${houses}
+ <g transform="translate(112 0)" stroke="#654538" stroke-width="2"><path fill="#f8c16d" d="M-22 160V61H22V160"/><path d="M-27 62L-12 36H12L27 62ZM-10 36L0 3L10 36Z" fill="#21516a"/><circle cy="83" r="17" fill="#fffbde"/><path d="M0 71V83L9 88M-12 108V150M0 108V150M12 108V150" fill="none" stroke-width="4"/></g>
+ <path d="M0 147Q230 126 490 159T960 135V206H0Z" fill="#90c655"/>
+ <path d="M0 164H960V206H0Z" fill="#b96144"/><path d="M0 174H960" stroke="#ffca81" stroke-width="7"/>
+ ${Array.from({length:16},(_,i)=>'<path transform="translate('+i*60+' 0)" d="M7 206a23 23 0 0 1 46 0" fill="#693f41"/>').join("")}
+ <g class="railTrip"><g transform="translate(630 154) scale(2.9)">${miniature(1,"#ef443b")}</g></g>
+ <use href="#tree" x="28" y="177"/><use href="#tree" x="930" y="171"/><use href="#tree" x="887" y="190"/>
+ </svg>`
+}
+function faceCard(i){
+ const hair=['#eee4d9','#653e2c','#a64724','#392833','#f8e8bb'][i],coat=['#365583','#117773','#b9432a','#844c87','#b5274b'][i];
+ const hat=['<path d="M6 25L14 9L40 18L66 9L74 25Z" fill="#253756"/>','<path d="M20 25L17 3H61L58 25M10 25H69" fill="#25465a" stroke="#25465a" stroke-width="6"/>','<path d="M10 25Q20 -4 58 12L72 25Z" fill="#d9953a"/>','<path d="M8 26Q7 -3 38 9Q63 -1 71 25Q39 13 8 26" fill="#ffeed4"/>','<path d="M19 24L12 5L30 15L40 2L50 15L67 5L61 24Z" fill="#ffcf40" stroke="#bc6e1c" stroke-width="2"/>'][i];
+ return `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="${coat}"/><circle cx="40" cy="40" r="36" fill="#ffdf9e"/><path d="M9 80Q11 57 40 57T71 80" fill="${coat}"/><path d="M27 60L40 78L53 60" fill="white"/><rect x="11" y="12" width="58" height="48" rx="20" fill="${hair}"/><rect x="18" y="19" width="44" height="45" rx="20" fill="#ffcc98"/><path d="M16 38Q30 34 35 23Q47 35 64 33V20H17Z" fill="${hair}"/>${hat}
+ <path d="M30 40v3m20 -3v3" stroke="#302339" stroke-linecap="round" stroke-width="5"/><path d="M24 48h4m24 0h4" stroke="#f29675" stroke-linecap="round" stroke-width="4"/><path d="M34 52q6 7 12 0" fill="none" stroke="#912e30" stroke-width="2.5"/>${i===1||i===2?'<path d="M40 47Q32 52 26 50Q34 59 40 52Q48 59 54 50Q48 52 40 47" fill="'+hair+'"/>':''}</svg>`
+}
 async function start(){
   pendingEvents=[];
   const root=$("modalRoot");
-  root.innerHTML=`<div class="modal-bg"><div class="modal">
-   <h3>英国不動産王朝 1770</h3>
-   <p>1770年、ジョージ王朝時代のイギリス。あなたの家は、何世代にもわたって土地と建物で財をなせるでしょうか。順位は「出発時からの資産の伸び」で決まります。</p>
+  root.innerHTML=`<div class="modal-bg"><div class="modal lobby">
+   <div class="cover">${poster()}<h3><small>UK PROPERTY DYNASTY　·　1770</small>英国不動産王朝</h3></div>
+   <p><b>どの家で英国を巡る？</b>　資産の伸び率で一番を目指そう！</p>
    <label>終了年 <select id="until"><option value="2025">2025年（長期）</option><option value="1870">1870年（従来版）</option></select></label>
-   <p class="hint">駅馬車 → 蒸気機関車 → 二階建てバス → 高速列車。港からは同じ家の色の船で出航します。1871年以降は従来の経済モデルを延長した架空の展開です。</p>
    <label>1ターンの長さ：<select id="stepSel"><option value="12" selected>1年（おすすめ：1世代 約30ターン）</option><option value="2">2ヶ月（1世代 約150ターン）</option><option value="24">2年（早送り）</option></select></label>
-   <p style="margin-bottom:0">家の出自を選んでください（★が多いほどむずかしい）</p>
-   <div class="bg-choice">${BACKGROUNDS.map((b,i)=>`<button data-i="${i}"><b>${b.family}</b>・${b.name} <span class="stars">${b.stars?"★".repeat(b.stars):"チート"}</span><br><span class="hint">${b.desc}</span></button>`).join("")}</div>
+   <div class="bg-choice">${BACKGROUNDS.map((b,i)=>`<button data-i="${i}">${faceCard(i)}<b>${b.family}</b>${['地主貴族','商人','建築職人','絹織物職人','王族'][i]}<span class="stars">${b.stars?"★".repeat(b.stars):"王室特典"}</span></button>`).join("")}</div>
+   <div id="bio"></div><button id="goTrip">旅に出る</button>
+   <div class="hint" style="margin-top:12px">★ が多いほど高難度。1871年以降は架空の経済で遊べます。</div>
   </div></div>`;
-  root.querySelectorAll(".bg-choice button").forEach(b=>b.onclick=async()=>{
-    END=+$("until").value;    const step=+$("stepSel").value;root.innerHTML="";newGame(+b.dataset.i,step);
-    await modal(`<h3>遊び方</h3><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。★は最短距離が縮まる方向です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
+  let choice=1;
+  const choices=root.querySelectorAll(".bg-choice button");
+  function selectFamily(i){
+    choice=i;
+    choices.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
+    const f=BACKGROUNDS[i];
+    $("bio").innerHTML='<b>'+CITIES[f.city].name+'発　所持金 '+fmt(f.cash)+'</b><br>'+f.desc;
+    $("goTrip").textContent=f.family+"で出発　▶";
+  }
+  choices.forEach((b,i)=>b.onclick=()=>{selectFamily(i);se("step")});
+  selectFamily(choice);
+  $("goTrip").onclick=async()=>{
+    END=+$("until").value;const step=+$("stepSel").value;root.innerHTML="";newGame(choice,step);
+    await modal(`<h3>旅のしおり</h3><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、★の方向を選ぶと目的地に近づきます。</p><p>🏘️ 町に止まったら土地を買い、建物を建てて家賃を増やしましょう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。★は最短距離が縮まる方向です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
      <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。お金の額は季節で変わり、夏は青マスが多く、冬は赤マスが重くなります。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
      <p>③ 都市に止まると、土地を買う・建物を建てる・99年リースで売る、などができます。🎓の付いた都市には大学があり、地価が支えられています。</p>
      <p>④「ターンを終える」で家賃や地代が入り、ほかの家も動きます。</p>
      <p>⑤ 当主には8つのパラメータ（意志力・魅力・健康・商才・器用さ・目利き・知識・信用）があり、すごろくで上がり下がりします。当主は20〜100歳のどこかで亡くなります（時代の平均寿命が目安、健康が高いほど長生き）。子どもの中から跡継ぎを選ぶと、パラメータ・お金・土地は<b>すべて半分</b>になり、特別なスキルは消えます。<b>パラメータ一つ、または特別なスキル一つだけ</b>をそのまま受け継げます。青マスでは、まれに特別なスキルを「閃く」ことがあります。子どもがいなければ家系断絶でゲームオーバーです。魅力が高く意志力が低いと、不倫などの醜聞が起きやすくなります。</p>
-     <p class="hint">地図はマウスホイールや＋−で拡大、ドラッグで移動できます。ロンドン周辺は拡大して描いてあります。</p>`);
+     <p class="hint">地図はマウスホイールや＋−で拡大、ドラッグで移動できます。ロンドン周辺は拡大して描いてあります。</p></details>`,[{label:"旅を始める",v:true}]);
     if(pendingEvents.length){const h=`<h3>${G.year}年</h3>`+pendingEvents.map(e=>`<div class="ev"><b>${e.t}</b>${e.d}</div>`).join("");pendingEvents=[];await modal(h);}
     await spinGoal();
-  });
+  };
 }
 $("btnRoll").onclick=rollDice;
 $("btnEnd").onclick=endYear;
