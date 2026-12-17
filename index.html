@@ -104,11 +104,11 @@ button:active{transform:translateY(1px)}
 .bg-choice{display:grid;grid-template-columns:repeat(5,1fr);padding:0 16px}
 .bg-choice button{padding:10px 3px;text-align:center;border-radius:14px;box-shadow:0 4px #c7d4d5;font-size:13px}
 .bg-choice svg{width:76px;margin:0 auto 5px;display:block}
-.bg-choice button[aria-pressed=true]{border-color:#e88928;background:#fff1bf;box-shadow:0 4px #db771c}
+.bg-choice button[data-drawn=true]{border-color:#e88928;background:#fff1bf;box-shadow:0 4px #db771c}
 .bg-choice b{display:block;font-size:15px}
 .bg-choice .stars{display:block;color:#af4c0a}
 #bio{min-height:3em;padding:0 20px;font-size:14px;max-width:760px;margin:16px auto 8px}
-#goTrip,#btnRoll:enabled,#mbtns button:first-child{background:linear-gradient(#ff7047,#dd3727);border:2px solid #af2e20;color:white;box-shadow:0 4px #952b20;font-size:18px;padding:9px 24px}
+#familyRoll,#goTrip,#btnRoll:enabled,#mbtns button:first-child{background:linear-gradient(#ff7047,#dd3727);border:2px solid #af2e20;color:white;box-shadow:0 4px #952b20;font-size:18px;padding:9px 24px}
 #mbtns{justify-content:center}
 #map{border:2px solid #19516b;padding:9px}
 #map>h2{display:none}
@@ -127,7 +127,11 @@ button:active{transform:translateY(1px)}
 #svg .sq:hover{filter:brightness(1.2)}
 @media(min-width:821px){main{grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);max-width:1450px}.plots{grid-template-columns:repeat(2,1fr)}#map svg{max-height:none;width:min(100%,91vh);margin:auto}}
 @media(max-width:670px){.bg-choice{grid-template-columns:repeat(3,1fr);padding:0 8px}.bg-choice b,.bg-choice button{font-size:11px}.bg-choice svg{width:46px}.lobby label{font-size:12px}.cover h3{-webkit-text-stroke:3px #fff7d7;text-shadow:0 3px #cc792a}.lobby p{font-size:12px}#bio{font-size:12px;padding:0 9px}header{gap:4px 10px}header h1{width:100%;text-align:center}main{padding:5px}#goalBtn{font-size:13px}#btnRoll:enabled{font-size:15px;padding:7px 12px}.turnbar{gap:5px}#hud .hud-tip{display:none}}
-@media(prefers-reduced-motion:reduce){.railTrip,#dice.bounce{animation:none}}</style>
+@media(prefers-reduced-motion:reduce){.railTrip,#dice.bounce{animation:none}}.bg-choice button:disabled{position:relative;cursor:default;opacity:1;filter:none}
+.bg-choice .pip{position:absolute;left:4px;top:2px;font:24px/1.1 sans-serif;color:#ad3627;background:white;border-radius:5px}
+#familyDie{display:inline-block;font:42px/1 sans-serif;color:#b8271a;vertical-align:middle;margin-right:8px}
+#familyRoll[hidden],#goTrip[hidden]{display:none}
+</style>
 </head>
 <body>
 <header>
@@ -1750,25 +1754,48 @@ async function start(){
   const root=$("modalRoot");
   root.innerHTML=`<div class="modal-bg"><div class="modal lobby">
    <div class="cover">${poster()}<h3><small>UK PROPERTY DYNASTY　·　1770</small>英国不動産王朝</h3></div>
-   <p><b>どの家で英国を巡る？</b>　資産の伸び率で一番を目指そう！</p>
+   <p><b>運命のサイコロで家系が決まる！</b>　資産の伸び率で一番を目指そう！</p>
    <label>終了年 <select id="until"><option value="2025">2025年（長期）</option><option value="1870">1870年（従来版）</option></select></label>
    <label>1ターンの長さ：<select id="stepSel"><option value="12" selected>1年（おすすめ：1世代 約30ターン）</option><option value="2">2ヶ月（1世代 約150ターン）</option><option value="24">2年（早送り）</option></select></label>
-   <div class="bg-choice">${BACKGROUNDS.map((b,i)=>`<button data-i="${i}">${faceCard(i)}<b>${b.family}</b>${['地主貴族','商人','建築職人','絹織物職人','王族'][i]}<span class="stars">${b.stars?"★".repeat(b.stars):"王室特典"}</span></button>`).join("")}</div>
-   <div id="bio"></div><button id="goTrip">旅に出る</button>
+   <div class="bg-choice">${BACKGROUNDS.map((b,i)=>`<button disabled data-i="${i}"><span class="pip">${"⚀⚁⚂⚃⚄"[i]}</span>${faceCard(i)}<b>${b.family}</b>${['地主貴族','商人','建築職人','絹織物職人','王族'][i]}<span class="stars">${b.stars?"★".repeat(b.stars):"王室特典"}</span></button>`).join("")}</div>
+   <div id="bio" role="status">1〜5の目で家系が決まります。6が出たら自動でもう一度！</div><button id="familyRoll">🎲 家系を決める</button><button hidden id="goTrip">旅に出る</button>
    <div class="hint" style="margin-top:12px">★ が多いほど高難度。1871年以降は架空の経済で遊べます。</div>
   </div></div>`;
-  let choice=1;
+  let choice=null,rolling=false;
   const choices=root.querySelectorAll(".bg-choice button");
   function selectFamily(i){
     choice=i;
-    choices.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
+    choices.forEach((b,j)=>b.setAttribute("data-drawn",String(j===i)));
     const f=BACKGROUNDS[i];
-    $("bio").innerHTML='<b>'+CITIES[f.city].name+'発　所持金 '+fmt(f.cash)+'</b><br>'+f.desc;
+    $("bio").innerHTML='<span id="familyDie">'+faces[i]+'</span><b>'+f.family+'　'+CITIES[f.city].name+'発　所持金 '+fmt(f.cash)+'</b><br>'+f.desc;
     $("goTrip").textContent=f.family+"で出発　▶";
   }
-  choices.forEach((b,i)=>b.onclick=()=>{selectFamily(i);se("step")});
-  selectFamily(choice);
+  const faces="⚀⚁⚂⚃⚄⚅",draw=$("familyRoll");
+  draw.onclick=async()=>{
+    if(rolling||choice!==null)return;
+    rolling=true;draw.disabled=true;
+    const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    for(;;){
+      se("dice");
+      draw.textContent="抽選中…";
+      if(!reduced)for(let j=0;j<12;j++){
+        $("bio").innerHTML='<span id="familyDie">'+faces[(j*5)%6]+'</span>';
+        await wait(36+j*6);
+      }
+      const n=ri(1,6);
+      if(n===6){
+        $("bio").innerHTML='<span id="familyDie">⚅</span>6が出た！ もう一度振ります';
+        se("tick");await wait(850);continue;
+      }
+      selectFamily(n-1);se("stop");
+      draw.hidden=true;$("goTrip").hidden=false;
+      $("goTrip").focus();break;
+    }
+  };
   $("goTrip").onclick=async()=>{
+    if(choice===null||$("goTrip").disabled)return;
+    $("goTrip").disabled=true;
     END=+$("until").value;const step=+$("stepSel").value;root.innerHTML="";newGame(choice,step);
     await modal(`<h3>旅のしおり</h3><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、★の方向を選ぶと目的地に近づきます。</p><p>🏘️ 町に止まったら土地を買い、建物を建てて家賃を増やしましょう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。★は最短距離が縮まる方向です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
      <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。お金の額は季節で変わり、夏は青マスが多く、冬は赤マスが重くなります。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
