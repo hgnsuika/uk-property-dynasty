@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国不動産王朝 1770 — v1.5</title>
+<title>英国不動産王朝 1770 — v1.6</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -176,7 +176,7 @@ button:active{transform:translateY(1px)}
     </div>
   </section>
 </main>
-<footer>英国周遊版 v1.5 ・ jtecpc.co.uk November 2026</footer>
+<footer>英国周遊版 v1.6 ・ jtecpc.co.uk November 2026</footer>
 <div id="modalRoot"></div>
 
 <script>
@@ -671,8 +671,9 @@ async function showLineage(){
 }
 
 // ================= 初期化 =================
-function newGame(bgIdx,step){
-  G={year:START,month:0,seasonM:ri(0,11),step,phase:"roll",dice:[],mv:null,showReach:false,sel:null,log:[],anim:false,
+function newGame(bgIdx){
+  setSeasonTiles(START,0);
+  G={year:START,month:0,phase:"roll",dice:[],mv:null,showReach:false,sel:null,log:[],anim:false,
      mods:{market:1,city:{},rent:{},bath:1,rate:.05,bathSubsidy:false,incomeTax:0,estate:1},
      firedEvents:{},timed:[],houses:[],plots:[],over:false};
   const order=[bgIdx,...[0,1,2,3].filter(i=>i!==bgIdx)];
@@ -991,8 +992,19 @@ async function arrive(){
   await landOn(0,n);await goalCheck(0);
   G.phase="act";const c=cityAt(n);if(c)G.sel=c;render();
 }
-// 季節：桃鉄のように、夏は青マスがおいしく、冬は赤マスが重い
-function seasonOf(){const m=G.step<12?G.month:G.seasonM;return [2,3,4].includes(m)?"春":[5,6,7].includes(m)?"夏":[8,9,10].includes(m)?"秋":"冬";}
+// G.month is zero-based. Keep stations and card squares fixed for the entire game.
+const seasonalTiles=NODES.filter(n=>n.type==="blue"||n.type==="red");
+function redSeason(month){return month===0||month===9}
+function setSeasonTiles(year,month){
+  const tiles=seasonalTiles.slice(),rng=mulberry(year*12+month);
+  for(let i=tiles.length-1;i>0;i--){
+    const j=Math.floor(rng()*(i+1));
+    [tiles[i],tiles[j]]=[tiles[j],tiles[i]];
+  }
+  const redCount=Math.round(tiles.length*(redSeason(month)?.6:.4));
+  tiles.forEach((tile,i)=>tile.type=i<redCount?"red":"blue");
+}
+function seasonOf(){return ["冬","春","夏","秋"][G.month/3];}
 const SEASON_MULT={春:[1.1,.9],夏:[1.5,.6],秋:[1,1.1],冬:[.6,1.5]};
 function squareAmount(kind){const s=SEASON_MULT[seasonOf()][kind==="red"?1:0];return Math.round(rnd(30,110)*(1+(G.year-START)/80)*s);}
 // カード（黄色マス＝カード駅でもらえる）
@@ -1039,7 +1051,7 @@ async function landOn(hi,n){
       else if(hd.params.charm>hd.params.will){await scandal(hi);return;}
       else{const a=squareAmount("red");h.cash-=a;txt=`荷物を盗まれた。<b>${fmt(a)}</b>の損……。`;}
     }
-    if(hi===0){addLog((N.type==="blue"?"青マス：":"赤マス：")+txt.replace(/<[^>]+>/g,""));await modal(`<h3>${N.type==="blue"?"🔵 青マス":"🔴 赤マス"}（${seasonOf()}）</h3><p>${txt}</p><p class="hint">季節によって金額が変わります（夏は青マスが多く、冬は赤マスが重い）。</p>`);}
+    if(hi===0){addLog((N.type==="blue"?"青マス：":"赤マス：")+txt.replace(/<[^>]+>/g,""));await modal(`<h3>${N.type==="blue"?"🔵 青マス":"🔴 赤マス"}（${seasonOf()}）</h3><p>${txt}</p><p class="hint">季節によって金額が変わります（夏は青マスの収入が増え、冬は赤マスの支出が増えます）。</p>`);}
   }
   if(N.type==="yellow"){
     for(let draw=0;draw<(S(h,"seer")?2:1);draw++){
@@ -1136,23 +1148,16 @@ async function endYear(){
   if(G.phase==="roll"){const ok=await modal("<h3>ターンを終える</h3><p>まだサイコロを振っていません。移動せずにターンを終えますか？</p>",[{label:"終える",v:true},{label:"戻る",v:false,ghost:true}]);if(!ok)return;}
   if(G.phase==="move"){if(mvLeft()>0){await modal("<h3>まだ移動中です</h3><p>サイコロの目の数だけ進み切ってから、ターンを終えてください。</p>");return;}const ok=await modal("<h3>ターンを終える</h3><p>まだ移動先を選んでいません。移動せずにターンを終えますか？</p>",[{label:"終える",v:true},{label:"戻る",v:false,ghost:true}]);if(!ok)return;}
   for(let i=1;i<G.houses.length;i++)await cpuTurn(i);
-  // G.step は1ターンの月数（2・12・24）
-  for(let left=G.step;left>0;left-=12){
-    const m=Math.min(12,left);
-    await yearlyProcess(m/12);
-    G.month+=m;
-    while(G.month>=12){
-      G.month-=12;G.year++;
-      if(G.year>END)break;
-      for(const t of G.timed.filter(t=>t.y<=G.year))t.f();
-      G.timed=G.timed.filter(t=>t.y>G.year);
-      runEvents(G.year,G.year);
-    }
-    if(G.year>END)break;
-  }
-  if(G.year>END){G.year=END;return finish();}
+  await yearlyProcess(1/4);
+  if(G.month===9){
+    if(G.year>=END)return finish();
+    G.month=0;G.year++;
+    for(const t of G.timed.filter(t=>t.y<=G.year))t.f();
+    G.timed=G.timed.filter(t=>t.y>G.year);
+    runEvents(G.year,G.year);
+  }else G.month+=3;
   if(!me().alive)return finish();
-  G.phase="roll";G.dice=[];G.mv=null;G.seasonM=ri(0,11);follow(me().pos,true);
+  G.phase="roll";G.dice=[];G.mv=null;setSeasonTiles(G.year,G.month);follow(me().pos,true);
   render();
   if(pendingEvents.length){
     const html=`<h3>${G.year}年の出来事</h3>`+pendingEvents.map(e=>`<div class="ev"><b>${e.y}年　${e.t}</b>${e.d}</div>`).join("");
@@ -1730,8 +1735,8 @@ function initMapEvents(){
 // ================= 画面 =================
 function render(){
   const h=me();
-  $("hYear").textContent=G.step<12?`${G.year}年${G.month+1}月`:G.year;$("hEra").textContent=era();$("hMove").textContent=`サイコロ${diceCount()}個`;
-  $("hSeason").textContent=seasonOf();
+  $("hYear").textContent=`${G.year}年${G.month+1}月`;$("hEra").textContent=era();$("hMove").textContent=`サイコロ${diceCount()}個`;
+  $("hSeason").textContent=seasonOf()+(redSeason(G.month)?" 🔴 赤多め":" 🔵 青多め");
   renderCards();
   $("hRate").textContent=(G.mods.rate*100).toFixed(0)+"%";$("hCash").textContent=fmt(h.cash);$("hWorth").textContent=fmt(worth(0));
   renderMap();renderCity();renderHouses();renderMine();renderLog();
@@ -1931,7 +1936,7 @@ async function start(){
    <div class="cover">${poster()}<h3><small>UK PROPERTY DYNASTY　·　1770</small>英国不動産王朝</h3></div>
    <p><b>運命のサイコロで家系が決まる！</b>　資産の伸び率で一番を目指そう！</p>
    <label>終了年 <select id="until"><option value="2025">2025年（長期）</option><option value="1870">1870年（従来版）</option></select></label>
-   <label>1ターンの長さ：<select id="stepSel"><option value="12" selected>1年（おすすめ：1世代 約30ターン）</option><option value="2">2ヶ月（1世代 約150ターン）</option><option value="24">2年（早送り）</option></select></label>
+   <p class="hint">1年4ターン　🔴 1月・10月は赤が多め　🔵 4月・7月は青が多め　🟡 カード駅は固定</p>
    <div class="bg-choice">${BACKGROUNDS.map((b,i)=>`<button disabled data-i="${i}"><span class="pip">${"⚀⚁⚂⚃⚄"[i]}</span>${faceCard(i)}<b>${b.family}</b>${['地主貴族','商人','建築職人','絹織物職人','王族'][i]}<span class="stars">${b.stars?"★".repeat(b.stars):"王室特典"}</span></button>`).join("")}</div>
    <div id="bio" role="status">1〜5の目で家系が決まります。6が出たら自動でもう一度！</div><button id="familyRoll">🎲 家系を決める</button><button hidden id="goTrip">旅に出る</button>
    <div class="hint" style="margin-top:12px">★ が多いほど高難度。1871年以降は架空の経済で遊べます。</div>
@@ -1971,9 +1976,9 @@ async function start(){
   $("goTrip").onclick=async()=>{
     if(choice===null||$("goTrip").disabled)return;
     $("goTrip").disabled=true;
-    END=+$("until").value;const step=+$("stepSel").value;root.innerHTML="";newGame(choice,step);
-    await modal(`<h3>旅のしおり</h3><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏘️ 町に止まったら土地を買い、建物を建てて家賃を増やしましょう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
-     <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。お金の額は季節で変わり、夏は青マスが多く、冬は赤マスが重くなります。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
+    END=+$("until").value;root.innerHTML="";newGame(choice);
+    await modal(`<h3>旅のしおり</h3><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏘️ 町に止まったら土地を買い、建物を建てて家賃を増やしましょう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
+     <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。1月・10月は赤が多く、4月・7月は青が多くなります。黄色の位置は変わりません。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
      <p>③ 都市に止まると、土地を買う・建物を建てる・99年リースで売る、などができます。🎓の付いた都市には大学があり、地価が支えられています。</p>
      <p>④「ターンを終える」で家賃や地代が入り、ほかの家も動きます。</p>
      <p>⑤ 当主には8つのパラメータ（意志力・魅力・健康・商才・器用さ・目利き・知識・信用）があり、すごろくで上がり下がりします。当主は20〜100歳のどこかで亡くなります（時代の平均寿命が目安、健康が高いほど長生き）。子どもの中から跡継ぎを選ぶと、パラメータ・お金・土地は<b>すべて半分</b>になり、特別なスキルは消えます。<b>パラメータ一つ、または特別なスキル一つだけ</b>をそのまま受け継げます。青マスでは、まれに特別なスキルを「閃く」ことがあります。子どもがいなければ家系断絶でゲームオーバーです。魅力が高く意志力が低いと、不倫などの醜聞が起きやすくなります。</p>
