@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国不動産王朝 1770 — v2.0</title>
+<title>英国不動産王朝 1770 — v2.1</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -150,6 +150,18 @@ button:active{transform:translateY(1px)}
 .portrait{display:inline-block;vertical-align:middle;object-fit:contain;border-radius:50%;background:linear-gradient(#fff6ce,#e5b259);box-shadow:0 0 0 2px #bf913a;margin:4px 8px 4px 2px;flex-shrink:0}
 .bg-choice .portrait{height:auto;max-width:85%;margin:2px auto 7px;display:block}
 .ev:has(.portrait){display:flow-root}.ev .portrait,.house .portrait{float:left}
+#toss .facet{border-radius:8%;padding:8%;box-shadow:inset 0 0 0 2px #c9ac7b,inset 0 -5px 9px #70503033}
+#toss .tray{gap:calc(var(--side)*.59);padding-top:calc(var(--side)*1.12);padding-bottom:calc(var(--side)*.56)}
+#toss .slot{perspective:820px}
+#toss .slot:before{inset:92% -14% -28%;filter:blur(4px)}
+#toss .chosen{background:linear-gradient(135deg,#fff,#fffbee 75%,#ebd5ae)}
+#toss .flank{background:linear-gradient(130deg,#ead6af,#b59467)}
+#toss .slot b{position:absolute;top:128%;left:0;width:100%;font-size:calc(var(--side)*.27);color:#ffdf82;line-height:1}
+#hud .watch{position:absolute;top:5px;left:5px;right:5px;display:flex;align-items:center;justify-content:space-between;background:#102e49f5;color:white;font-size:clamp(11px,1.6vw,16px);border-radius:13px;padding:4px 9px;border-bottom:4px solid var(--team);box-shadow:0 3px 7px #1235;line-height:1.3}
+.watch strong{color:#ffe480;white-space:nowrap}
+.watch span{flex:1}
+#hud .watch button{pointer-events:auto;padding:5px 9px;margin-left:6px;background:#fff4ca;color:#18364c;font-size:12px}
+#hud .route{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:max-content;max-width:97%;background:#fff9e8ed;color:#163650;font-size:clamp(11px,1.6vw,16px);font-weight:bold;border-radius:12px;padding:5px 10px;text-align:center}
 </style>
 </head>
 <body>
@@ -195,7 +207,7 @@ button:active{transform:translateY(1px)}
     </div>
   </section>
 </main>
-<footer>英国周遊版 v2.0 ・ jtecpc.co.uk November 2026</footer>
+<footer>英国周遊版 v2.1 ・ jtecpc.co.uk November 2026</footer>
 <dialog id="toss" aria-label="サイコロ"></dialog>
 <div id="modalRoot"></div>
 
@@ -985,9 +997,9 @@ function dieHTML(value){
  const faces=dieSides.map(([x,y,pips])=>'<span class="facet" style="--face:rotateX('+x+'deg) rotateY('+y+'deg)">'+pips.map(p=>'<i style="grid-area:'+(1+Math.floor((p-1)/3))+' / '+(1+(p-1)%3)+'"></i>').join("")+'</span>').join("");
  return '<div class="slot" aria-label="'+value+'の目"><div class="cube">'+faces+'</div></div>';
 }
-async function showThrow(values,family=false){
+async function showThrow(values,family=false,actor=0){
  const panel=$("toss"),reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
- const cols=Math.min(5,values.length<=5?values.length:Math.ceil(values.length/2));
+ const cols=Math.min(5,values.length<=4?values.length:Math.ceil(values.length/2));
  const total=values.reduce((a,b)=>a+b,0),timers=[];
  const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
  const result=family?(total===6?"6！ もう一度":"出目 "+total):"合計 "+total+" マス！";
@@ -995,19 +1007,23 @@ async function showThrow(values,family=false){
    se("dice");
    if(!panel.showModal)return;
    panel.style.setProperty("--cols",cols);
-   panel.style.setProperty("--side","min(86px, 17dvh, "+(54/cols)+"vw)");
-   panel.innerHTML='<strong>'+(family?"運命のサイコロ":G.year+"年 "+(G.month+1)+"月　サイコロ "+values.length+"個")+'</strong><div class="tray">'+values.map(dieHTML).join("")+'</div><output aria-live="polite">…</output><button type="button">演出をスキップ</button>';
+   panel.style.setProperty("--side","min(94px, "+(values.length>cols?10:16)+"dvh, "+(51/cols)+"vw)");
+   panel.innerHTML='<strong>'+(family?"運命のサイコロ":G.houses[actor].name+(actor?" の番":"（あなた）")+"　"+values.length+"個"+(actor?"<br><small>"+placeName(G.houses[actor].pos)+" から出発</small>":""))+'</strong><div class="tray">'+values.map(dieHTML).join("")+'</div><output aria-live="polite">…</output><button type="button">演出をスキップ</button>';
    panel.showModal();
    const cubes=panel.querySelectorAll(".cube"),out=panel.querySelector("output");
-   const duration=reduced?0:960;
+   const duration=reduced?0:actor?920:1340;
    const delay=reduced?0:Math.min(110,440/Math.max(1,values.length-1));
    cubes.forEach((cube,i)=>{
      const [x,y]=dieSides[values[i]-1],sign=i%2?1:-1;
      const pose=(lift,spin,tilt)=>'translateY('+lift+'%) rotateX('+(tilt+spin*360)+'deg) rotateY('+(sign*spin*360-tilt)+'deg) rotateY('+(-y)+'deg) rotateX('+(-x)+'deg)';
-     cube.style.transform=pose(0,0,7);
+     cube.style.transform=pose(0,0,22);
+     const front=cube.children[values[i]-1];
+     front.classList.add("chosen");
+     const top=values[i]===3?6:values[i]===4?1:3;
+     Array.from(cube.children).forEach((f,j)=>{if(f!==front&&j+1!==top)f.classList.add("flank")});
      if(!reduced&&cube.animate)cube.animate([
-       {transform:pose(-82,2,28),opacity:0,offset:0},
-       {transform:pose(0,1.1,12),opacity:1,offset:.4,easing:"ease-out"},
+       {transform:pose(-82,2,28),offset:0},
+       {transform:pose(0,1.1,12),offset:.4,easing:"ease-out"},
        {transform:pose(-42,.63,22),offset:.58,easing:"ease-in"},
        {transform:pose(0,.21,9),offset:.78,easing:"ease-out"},
        {transform:pose(-11,.08,14),offset:.88,easing:"ease-in"},
@@ -1022,10 +1038,11 @@ async function showThrow(values,family=false){
      if(!reduced)later(()=>se("dice"),380);
      later(()=>{
        out.textContent=result;
+       cubes.forEach((cube,i)=>{const n=document.createElement("b");n.textContent=values[i];cube.parentNode.appendChild(n)});
        if(!family)se("stop");
        if(!reduced&&out.animate)out.animate([{transform:"scale(.65)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:320});
      },end+45);
-     later(resolve,end+(reduced?550:900));
+     later(resolve,end+(reduced?650:actor?750:1050));
    });
  }finally{
    timers.forEach(t=>clearTimeout(t));panel.oncancel=null;
@@ -1187,10 +1204,20 @@ async function useCard(i){
 }
 
 // ================= CPU =================
+let spectator=null,fastReplay=false;
+const replayWait=ms=>new Promise(resolve=>setTimeout(resolve,fastReplay?ms/3:ms));
+function showRoute(h){
+  const t=spectator,left=t.path.length-1-t.step;
+  $("hud").innerHTML=`<div class="watch" style="--team:${h.color}">${personFace(h.head,34)}<span><b>${h.name}の番</b>　🎲 ${t.path.length-1}<br>${placeName(h.pos)}</span><strong>${left?"あと "+left+" マス":G.goal&&h.pos===CITY_NODE[G.goal]?"🏆 一番乗り！":"到着！"}</strong><button id="speed">${fastReplay?"▶▶ 3倍":"▶ 等速"}</button></div><div class="route">出発　${placeName(t.path[0])}　→　${left?"移動中":placeName(h.pos)}</div>`;
+  const toggle=()=>{fastReplay=!fastReplay;showRoute(h)};
+  $("speed").onpointerdown=e=>{e.preventDefault();toggle()};
+  $("speed").onclick=e=>{if(!e.detail)toggle()};
+}
 async function cpuTurn(hi){
   const h=G.houses[hi];if(!h.alive)return;
   let extra=0;const ci=h.cards.findIndex(k=>k==="express"||k==="limited");if(ci>=0){extra=h.cards[ci]==="limited"?4:2;h.cards.splice(ci,1);}
-  const N=Array.from({length:diceCount()+extra+(S(h,"stride")?1:0)},()=>ri(1,6)).reduce((a,b)=>a+b,0);
+  const rolls=Array.from({length:diceCount()+extra+(S(h,"stride")?1:0)},()=>ri(1,6));
+  const N=rolls.reduce((a,b)=>a+b,0);
   const ends=endsFrom(h.pos,N);
   let best=h.pos,bs=-99;
   for(const k in ends){
@@ -1205,7 +1232,23 @@ async function cpuTurn(hi){
     s+=Math.random()*.6;
     if(s>bs){bs=s;best=n;}
   }
-  h.pos=best;await landOn(hi,best);await goalCheck(hi);
+  const path=ends[best]||[h.pos];
+  spectator={hi,path,step:0};
+  follow(h.pos,true);renderMap();
+  $("dice").textContent=h.name+"の番";
+  $("turnHint").textContent=placeName(h.pos)+"から出発";
+  try{await showThrow(rolls,false,hi)}catch(err){console.warn(err)}
+  $("dice").textContent=rolls.join(" + ")+" = "+N;
+  await replayWait(650);
+  for(let j=1;j<path.length;j++){
+    spectator.step=j;h.pos=path[j];follow(h.pos);renderMap();
+    se(NODES[h.pos].sea?"sea":"step");
+    await replayWait(235);
+  }
+  const route=h.name+"　"+placeName(path[0])+" → "+placeName(best)+"（"+N+"マス）";
+  addLog(route);$("turnHint").textContent=route;renderHouses();renderLog();
+  await replayWait(G.goal&&best===CITY_NODE[G.goal]?1450:1050);
+  await landOn(hi,best);await goalCheck(hi);
   const city=cityAt(best);
   if(city)cpuAct(hi,city);
   if(h.debt>0&&h.cash>h.debt*.5+300)repay(hi,h.cash-300);
@@ -1249,7 +1292,17 @@ async function endYear(){
   if(G.anim)return;
   if(G.phase==="roll"){const ok=await modal("<h3>ターンを終える</h3><p>まだサイコロを振っていません。移動せずにターンを終えますか？</p>",[{label:"終える",v:true},{label:"戻る",v:false,ghost:true}]);if(!ok)return;}
   if(G.phase==="move"){if(mvLeft()>0){await modal("<h3>まだ移動中です</h3><p>サイコロの目の数だけ進み切ってから、ターンを終えてください。</p>");return;}const ok=await modal("<h3>ターンを終える</h3><p>まだ移動先を選んでいません。移動せずにターンを終えますか？</p>",[{label:"終える",v:true},{label:"戻る",v:false,ghost:true}]);if(!ok)return;}
-  for(let i=1;i<G.houses.length;i++)await cpuTurn(i);
+  G.anim=true;G.phase="anim";
+  const blocked=document.querySelectorAll("main section:nth-of-type(2),#cards,.zoom,#goalBtn,#svg,#houses,.turnbar");
+  blocked.forEach(el=>el.inert=true);
+  $("btnRoll").disabled=$("btnEnd").disabled=true;
+  $("svg").scrollIntoView({block:"center"});
+  try{
+    for(let i=1;i<G.houses.length;i++)await cpuTurn(i);
+  }finally{
+    spectator=null;G.anim=false;blocked.forEach(el=>el.inert=false);
+    follow(me().pos,true);renderMap();
+  }
   await yearlyProcess(1/4);
   if(G.month===9){
     if(G.year>=END)return finish();
@@ -1838,7 +1891,7 @@ function renderMap(){
   const banner=$("goalBtn");
   banner.style.display=G.goal?"block":"none";
   if(G.goal){
-    banner.textContent="🚩 "+CITIES[G.goal].name+"　最短 "+G.distance[me().pos]+" マス　賞金 "+fmt(G.prize)+"　⌖";
+    banner.textContent="🚩 "+CITIES[G.goal].name+"　最短 "+G.distance[G.houses[spectator?.hi??0].pos]+" マス　賞金 "+fmt(G.prize)+"　⌖";
     banner.onclick=()=>{follow(CITY_NODE[G.goal],true);renderMap()};
   }
   const svg=$("svg");const u=svgPx();       // u = 画面の1ピクセルが地図の何単位か
@@ -1954,12 +2007,18 @@ function renderMap(){
   }
   // 家ごとの乗り物
 
-  [...G.houses.keys()].reverse().forEach(i=>{const h=G.houses[i];if(!h.alive)return;const N=NODES[h.pos];
+  const focus=spectator?.hi??0;
+  if(spectator){
+    const {path,step}=spectator;
+    const points=path.slice(0,step+1).map(n=>NODES[n].x+","+NODES[n].y).join(" ");
+    if(step)s+=`<polyline points="${points}" fill="none" stroke="white" stroke-width="${u*8}" stroke-linejoin="round"/><polyline points="${points}" stroke="${G.houses[focus].color}" stroke-width="${u*5}" fill="none" stroke-linejoin="round" stroke-dasharray="${u*9} ${u*4}"/>`;
+  }
+  [...G.houses.keys()].reverse().filter(i=>i!==focus).concat(focus).forEach(i=>{const h=G.houses[i];if(!h.alive)return;const N=NODES[h.pos];
     if(!inView(N.x,N.y,T*4))return;
-    const big=i===0,z=u*(big?1.05:.76),same=G.houses.filter(p=>p.alive&&p.pos===h.pos),slot=same.indexOf(h);
+    const big=i===focus,z=u*(big?1.05:.76),same=G.houses.filter(p=>p.alive&&p.pos===h.pos),slot=same.indexOf(h);
     const x=N.x+(slot?[0,-1,1,-2,2][slot]*u*43:0),y=N.y,kind=vehicle(h);
     s+='<g pointer-events="none" transform="translate('+x+' '+y+') scale('+z+' '+z/pitch+')"><title>'+fleet[kind]+'</title>'+miniature(kind,h.color);
-    if(big)s+='<path d="M-7 9L0 3L7 9" fill="'+h.color+'" stroke="white" stroke-width="2"/><text y="22" font-size="12" font-weight="900" text-anchor="middle" fill="'+h.color+'" stroke="white" stroke-width="3" paint-order="stroke">あなた</text>';
+    if(big)s+='<path d="M-7 9L0 3L7 9" fill="'+h.color+'" stroke="white" stroke-width="2"/><text y="22" font-size="12" font-weight="900" text-anchor="middle" fill="'+h.color+'" stroke="white" stroke-width="3" paint-order="stroke">'+(spectator?h.name:"あなた")+'</text>';
 
 
 
@@ -1969,14 +2028,14 @@ function renderMap(){
 
 
     s+=`</g>`;});
-  svg.innerHTML=s+guideArrows(u,pitch,close)+"</g>";
+  svg.innerHTML=s+(spectator?"":guideArrows(u,pitch,close))+"</g>";
   renderHud();
 }
 // 「あと○マス」などの表示
 function renderHud(){
   const hud=$("hud");if(!hud)return;
   const strip=$("branches");
-  strip.innerHTML="";
+  strip.innerHTML="";if(spectator){showRoute(G.houses[spectator.hi]);return}
   if(G.phase==="move"&&G.mv){
     const best=goalDirections();
     if(G.goal&&!best.length&&G.mv.path.length>1){
