@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国すごろく 代々大家！ — v2.4</title>
+<title>英国すごろく 代々大家！ — v2.5</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -244,6 +244,65 @@ header .switchLang button{font-size:12px;padding:3px 9px}
 :lang(en) .modal .legacyRanks.res{table-layout:auto;font-size:13px}
 @media(max-width:520px){#familyStrip{padding:6px 7px}.familyLine{gap:4px 5px}.familyLine b{font-size:12px}.pulse,.familyHint,.wealthPos{font-size:11px}.familyLine button{padding:6px 7px}.pulse{padding:2px 6px}table.legacyRanks.res td,table.legacyRanks.res th{font-size:11px;padding:4px 2px}}
 
+#tradeBar,.shopLinks{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;font-weight:750;font-size:13px}
+#tradeBar:not(:empty){margin:9px 0 4px}
+#tradeBar button,.shopLinks button{border:1px solid #066553;background:#0d776e;border-radius:10px;padding:7px 12px;box-shadow:0 2px #085349}
+#tradeBar #toCard,#tradeBar #openShop,.deal,#browseHere{background:linear-gradient(#ffe987,#ffb834);color:#543208;border:1px solid #c68114;box-shadow:0 2px #ac6019}
+#tradeBar #toRival{background:#473469;border-color:#302052}
+#tradeBar #tradeGuide,.shopLinks .shopInfo{background:white;border:1px solid #a8c1ce;color:#163950;box-shadow:0 1px #a8c1ce}
+.shopIntro{display:grid;gap:5px;text-align:center;font-size:14px;background:#ecf7ef;border:1px solid #94c2ae;padding:10px;border-radius:12px;margin-bottom:10px}
+.shopOpen{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#11624f}
+.shopIntro small{font-size:12px;line-height:1.6}
+.shopLinks{margin:3px 0}
+#marketLayer:not([hidden]){display:grid;place-items:center;position:fixed;inset:0;z-index:45;background:#092a43bb;padding:12px;backdrop-filter:blur(4px)}
+body.shopping{overflow:hidden}
+.storeWindow{max-height:93dvh;display:flex;flex-direction:column;background:#fffdf5;width:min(870px,100%);min-width:0;border:3px solid #ffce69;border-radius:18px;overflow:hidden;box-shadow:0 12px 36px #092a43a3}
+.storeTop{display:flex;gap:6px;align-items:center;justify-content:space-between;background:#103b54;color:#fff3bd;padding:11px 15px;font-size:17px;font-weight:900}
+#closeShop{font-size:14px;background:#fff8df;color:#154257;border:none;flex:none}
+#marketBody{overflow:auto;overscroll-behavior:contain;min-height:0;}
+#marketBody #cityPanel{border:none;padding:12px 16px 18px}
+#marketBody .plots{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));align-items:start}
+#marketBody .souvenir,#marketBody .city-head,#marketBody .postcard,#marketBody #cityPanel>.hint{display:none}
+#marketBody .shopIntro{margin:0}
+#marketBody .plot{font-size:15px;padding:10px}
+#marketBody .plot .acts button{font-size:13px;padding:7px}
+.plot .nm{font-weight:800;color:#0e425e;font-size:14px}
+.plot .acts{margin-top:5px}
+.plot .deal{display:block;width:100%;font-size:13px;padding:7px 3px}
+.shortCash,.rentRisk,.spent{color:#a53126;font-weight:750}
+.buildingList{width:100%;display:grid;gap:5px;padding:3px 0;font-size:12px}
+.buildingList button{text-align:left;border:1px solid #0e6163}
+.buildingList small{font-size:11px;display:block;margin-top:2px;color:#fff6bf}
+.yieldBox{font-size:12px;font-weight:750;line-height:1.55;color:#11604f;padding:5px 6px;border-radius:7px;background:#e0f5e9}
+p.yieldBox{font-size:15px;padding:10px}
+.yieldBox.rentRisk{background:#ffede2;color:#9e2f20}
+.earned{color:#0c775b}
+.receiptLine{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 3px;border-bottom:1px dashed #bdc7c7;text-align:left}
+.receiptLine b{white-space:nowrap}
+.rentReceipt,.drawScene,.billScene{text-align:center}
+.rentReceipt strong{display:block;font-size:32px;margin:5px auto 11px}
+.drawPrize{position:relative;overflow:hidden;margin:16px auto;text-align:center;width:min(205px,100%);padding:18px 12px;background:linear-gradient(155deg,#fffde7,#ffe478 60%,#ffbd36);border:5px double #a06110;border-radius:18px;box-shadow:0 5px #c7881b,0 12px 25px #9e640d36;font-weight:bold;color:#372c46}
+.drawPrize span{display:block;font-size:58px;padding:12px 0;filter:drop-shadow(0 4px 0 #b3783150)}
+.drawPrize b{display:block;font-size:20px}
+.drawPrize div{margin:10px 0 4px;font-size:14px;line-height:1.5}
+.billScene small{display:block;text-align:left;color:#516985;font-size:13px;line-height:1.65}
+#map svg.billBird{width:auto;height:auto;max-height:46px;aspect-ratio:1;display:inline-block;background:none;margin:0;cursor:default;flex:none}
+.billWarn,.billNote{display:flex;justify-content:center;gap:10px;align-items:center;border-radius:12px;background:#403263;color:#fff6cf;font-size:13px;font-weight:700;margin:5px 0;padding:4px 8px}
+.billWarn{background:#fbe7e1;color:#97352a}
+.billNote b{color:#ffd663;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ .drawPrize{animation:flipIn .58s cubic-bezier(.21,.74,.28,1.12)}
+ .billScene .billBird{animation:birdIn .48s ease-out}
+ @keyframes flipIn{from{transform:perspective(520px) rotateY(-130deg) scale(.45);opacity:.1}to{transform:perspective(520px) rotateY(0) scale(1)}}
+ @keyframes birdIn{from{transform:translateY(-38px) rotate(-17deg) scale(.55)}75%{transform:translateY(6px) rotate(4deg)}to{transform:translateY(0) rotate(0)}}
+}
+@media(max-width:520px){
+ .storeTop{font-size:14px;padding:8px}#marketBody #cityPanel{padding:9px}
+ #tradeBar{font-size:12px}#tradeBar button{padding:7px 8px}
+ #marketBody .plot{min-height:auto}#marketBody .plots{grid-template-columns:1fr}
+ .modal #mbtns button{font-size:14px}
+}
+
 </style>
 </head>
 <body>
@@ -261,17 +320,18 @@ header .switchLang button{font-size:12px;padding:3px 9px}
   <section>
     <div class="card" id="map">
       <h2><span data-ui="イギリス全図" data-en="Britain & Northern Ireland">イギリス全図</span> </h2>
-      <div id="familyStrip"></div>
+      <div id="familyStrip"></div><div id="billBar" aria-live="polite"></div>
       <div class="zoom"><button class="ghost" id="soundBtn">SE</button><button class="ghost" id="zIn">＋</button><button class="ghost" id="zOut">−</button><button class="ghost" id="angle"><span data-ui="真上から" data-en="Top view">真上から</span> </button><button class="ghost" id="zAll"><span data-ui="全体" data-en="Overview">全体</span> </button><button class="ghost" id="zMe"><span data-ui="自分の駒へ" data-en="My piece">自分の駒へ</span> </button></div>
       <button id="goalBtn" style="display:none;width:100%;background:#163d59;color:#fff2ba;border:2px solid #e9bf68;padding:7px;margin:4px 0;font-weight:700"></button><div style="position:relative"><svg id="svg" viewBox="0 0 762 503"></svg><div id="hud"></div></div><div id="branches" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:5px 0"></div>
 
+      <div id="tradeBar"></div>
       <div class="turnbar">
         <button id="btnRoll"><span data-ui="🎲 サイコロを振る" data-en="🎲 Roll dice">🎲 サイコロを振る</span> </button>
         <span class="dice" id="dice"></span>
         <button id="btnEnd"><span data-ui="ターンを終える" data-en="End turn">ターンを終える</span> </button>
       </div>
       <div class="hint" id="turnHint"></div>
-      <div id="cards" style="margin-top:8px"></div><details class="legend"><summary><span data-ui="マスと路線の見方" data-en="Map key">マスと路線の見方</span> </summary><span data-ui="🔵 収入・能力アップ　🔴 支出・能力ダウン　🟡 カード　🏠 都市　🎓 大学　茶色は街道、白い点線は航路" data-en="🔵 Rewards or better traits　🔴 Losses or lower traits　🟡 Cards　🏠 Town　🎓 University　Brown routes are roads. White dashes are sea routes.">🔵 収入・能力アップ　🔴 支出・能力ダウン　🟡 カード　🏠 都市　🎓 大学　茶色は街道、白い点線は航路</span> </details>
+      <div id="cards" style="margin-top:8px"></div><details class="legend"><summary><span data-ui="マスと路線の見方" data-en="Map key">マスと路線の見方</span> </summary><span data-ui="🔵 収入・能力アップ　🔴 支出・能力ダウン　🟡 カード抽選　🏠 ローカル駅・都市　赤い屋根のローカル駅は家賃あり　🎓 大学　茶色は街道、白い点線は航路" data-en="🔵 Rewards or better traits　🔴 Losses or lower traits　🟡 Random cards　🏠 Town or local stop (red roof means rent)　🎓 University　Brown routes are roads. White dashes are sea routes.">🔵 収入・能力アップ　🔴 支出・能力ダウン　🟡 カード抽選　🏠 ローカル駅・都市　赤い屋根のローカル駅は家賃あり　🎓 大学　茶色は街道、白い点線は航路</span> </details>
     </div>
     <div class="card" style="margin-top:12px">
       <h2><span data-ui="各家の状況" data-en="The families">各家の状況</span> </h2>
@@ -279,7 +339,7 @@ header .switchLang button{font-size:12px;padding:3px 9px}
     </div>
   </section>
   <section>
-    <div class="card" id="cityPanel"></div>
+    <div id="citySlot"><div class="card" id="cityPanel"></div></div>
     <div class="card" style="margin-top:12px">
       <h2><span data-ui="わが家の操作" data-en="My household">わが家の操作</span> </h2>
       <div id="myPanel"></div>
@@ -290,8 +350,14 @@ header .switchLang button{font-size:12px;padding:3px 9px}
     </div>
   </section>
 </main>
-<footer><span data-ui="英国すごろく 代々大家！ · v2.4 · jtecpc.co.uk" data-en="Landlords & Legacies · v2.4 · jtecpc.co.uk">英国すごろく 代々大家！ · v2.4 · jtecpc.co.uk</span> </footer>
+<footer><span data-ui="英国すごろく 代々大家！ · v2.5 · jtecpc.co.uk" data-en="Landlords & Legacies · v2.5 · jtecpc.co.uk">英国すごろく 代々大家！ · v2.5 · jtecpc.co.uk</span> </footer>
 <dialog id="toss" aria-label="サイコロ"></dialog>
+<div id="marketLayer" hidden>
+  <div class="storeWindow" role="dialog" aria-modal="true" aria-labelledby="marketTitle">
+   <div class="storeTop"><span id="marketTitle"></span><button id="closeShop"></button></div>
+   <div id="marketBody"></div>
+  </div>
+</div>
 <div id="modalRoot"></div>
 
 <script>
@@ -1403,6 +1469,511 @@ const NODES=[],ADJ=[],CITY_NODE={},EDGE_NODES=[];
   }
 })();
 
+// Fictional property markets on the existing game routes. Positions are schematic.
+const LOCAL_LINES=`london heathrow|アクトン:Acton|イーリング:Ealing|サウソール:Southall
+heathrow egham|ステインズ:Staines
+egham reading|ブラックネル:Bracknell|ウォーキンガム:Wokingham
+windsor reading|スラウ:Slough|メイデンヘッド:Maidenhead|トワイフォード:Twyford
+reading oxford|パンボーン:Pangbourne|ディドコット:Didcot
+reading swindon|シール:Theale|ニューベリー:Newbury|ハンガーフォード:Hungerford
+swindon bath|チッペナム:Chippenham|コーシャム:Corsham
+london guildford|ウィンブルドン:Wimbledon|サービトン:Surbiton|ウォーキング:Woking
+guildford winchester|ファーナム:Farnham|オールトン:Alton
+winchester southampton|イーストリー:Eastleigh
+reading winchester|ベイジングストーク:Basingstoke
+southampton bournemouth|ブロッケンハースト:Brockenhurst|クライストチャーチ:Christchurch
+bournemouth dorchester|プール:Poole|ウェアラム:Wareham
+dorchester exeter|ブリッドポート:Bridport|アクスミンスター:Axminster|ホニトン:Honiton
+exeter taunton|ティバートン:Tiverton
+taunton bristol|ブリッジウォーター:Bridgwater|ウェストン・スーパー・メア:Weston-super-Mare|ネイルシー:Nailsea
+bristol bath|ケインシャム:Keynsham
+chepstow cardiff|ニューポート:Newport
+cardiff swansea|ブリジェンド:Bridgend|ポート・タルボット:Port Talbot|ニース:Neath
+bristol gloucester|イェイト:Yate|ダーズリー:Dursley
+gloucester birmingham|チェルトナム:Cheltenham|イヴシャム:Evesham|レディッチ:Redditch
+london brighton|クロイドン:Croydon|レッドヒル:Redhill|ガトウィック:Gatwick|クローリー:Crawley|ヘイワーズ・ヒース:Haywards Heath
+brighton portsmouth|ワージング:Worthing|アランデル:Arundel|チチェスター:Chichester
+portsmouth southampton|フェアラム:Fareham
+london rochester|グリニッジ:Greenwich|ダートフォード:Dartford|グレーブセンド:Gravesend
+rochester canterbury|シッティングボーン:Sittingbourne|フェイバーシャム:Faversham
+london colchester|ストラトフォード:Stratford|ロンフォード:Romford|ブレントウッド:Brentwood|チェルムズフォード:Chelmsford|ウィザム:Witham
+colchester norwich|サドベリー:Sudbury|ベリー・セント・エドマンズ:Bury St Edmunds|ディス:Diss
+norwich thetford|アトルバラ:Attleborough
+thetford cambridge|ニューマーケット:Newmarket
+cambridge london|サフロン・ウォルデン:Saffron Walden|ビショップス・ストートフォード:Bishop's Stortford|ハーロウ:Harlow|トッテナム:Tottenham
+cambridge peterborough|セント・アイヴス（東部）:St Ives (Cambs)|ハンティンドン:Huntingdon
+peterborough leicester|スタンフォード:Stamford|オーカム:Oakham
+peterborough doncaster|スポルディング:Spalding|スリーフォード:Sleaford|ニューアーク:Newark|レットフォード:Retford
+doncaster york|セルビー:Selby
+doncaster sheffield|ロザラム:Rotherham
+grantham nottingham|ビンガム:Bingham
+nottingham sheffield|マンスフィールド:Mansfield|チェスターフィールド:Chesterfield
+oxford bath|ファリンドン:Faringdon|マームズベリー:Malmesbury
+oxford coventry|バンベリー:Banbury|レミントン・スパ:Leamington Spa|ケニルワース:Kenilworth
+coventry birmingham|ソリハル:Solihull
+coventry leicester|ナニートン:Nuneaton|ヒンクリー:Hinckley
+birmingham stoke|ウォルソール:Walsall|スタッフォード:Stafford|ストーン:Stone
+stoke manchester|マクルズフィールド:Macclesfield|ストックポート:Stockport
+birmingham derby|タムワース:Tamworth|バートン:Burton upon Trent
+derby nottingham|ロング・イートン:Long Eaton
+manchester liverpool|オルトリンガム:Altrincham|ウォリントン:Warrington|ウィドネス:Widnes
+manchester leeds|スタリーブリッジ:Stalybridge|ハダースフィールド:Huddersfield|デューズベリー:Dewsbury
+leeds sheffield|ウェイクフィールド:Wakefield|バーンズリー:Barnsley
+leeds york|ガーフォース:Garforth
+manchester preston|ボルトン:Bolton|チョーリー:Chorley
+preston lancaster|ガースタング:Garstang
+lancaster kendal|カーンフォース:Carnforth
+kendal carlisle|ペンリス:Penrith
+newcastle carlisle|ヘクサム:Hexham|ハルトホイッスル:Haltwhistle|ブランプトン:Brampton
+york durham|サースク:Thirsk|ノーサラートン:Northallerton|ダーリントン:Darlington
+durham newcastle|チェスター・ル・ストリート:Chester-le-Street
+newcastle berwick|モーペス:Morpeth|アニック:Alnwick|チャットヒル:Chathill
+berwick edinburgh|ダンバー:Dunbar|マッセルバラ:Musselburgh
+edinburgh glasgow|リビングストン:Livingston|バスゲイト:Bathgate|エアドリー:Airdrie
+glasgow stirling|カンバーノールド:Cumbernauld
+stirling edinburgh|フォルカーク:Falkirk|リンリスゴー:Linlithgow
+stirling perth|ダンブレーン:Dunblane|グレンイーグルス:Gleneagles
+perth dundee|インチャイラ:Inchyra
+edinburgh kirkcaldy|インバーキーシング:Inverkeithing
+dundee montrose|アーブロース:Arbroath
+montrose aberdeen|ストーンヘイブン:Stonehaven
+aberdeen elgin|インバルリー:Inverurie|ハントリー:Huntly|キース:Keith
+elgin inverness|フォレス:Forres|ネアン:Nairn
+pitlochry aviemore|ブレア・アソル:Blair Atholl|キングシー:Kingussie
+liverpool chester|バーケンヘッド:Birkenhead
+wrexham shrewsbury|ゴボウェン:Gobowen
+shrewsbury birmingham|テルフォード:Telford|ウォルバーハンプトン:Wolverhampton
+chester llandudno|フリント:Flint|リル:Rhyl|コルウィン・ベイ:Colwyn Bay
+llandudno bangor|コンウィ:Conwy
+shrewsbury aberystwyth|ウェルシュプール:Welshpool|ニュータウン:Newtown|マカンスレス:Machynlleth
+carmarthen swansea|ラネリー:Llanelli
+cardiff merthyr|ポンティプリッド:Pontypridd
+exeter plymouth|トットネス:Totnes|アイビーブリッジ:Ivybridge
+exeter torquay|ダウリッシュ:Dawlish|ニュートン・アボット:Newton Abbot
+plymouth truro|リスカード:Liskeard|セント・オーステル:St Austell
+redruth penzance|キャンボーン:Camborne|ヘイル:Hayle
+salisbury bath|ウォーミンスター:Warminster|トローブリッジ:Trowbridge
+birmingham worcester|ブロムスグローブ:Bromsgrove
+worcester hereford|グレート・マルバーン:Great Malvern
+hereford shrewsbury|レオミンスター:Leominster|ラドロー:Ludlow|チャーチ・ストレットン:Church Stretton
+london bedford|ウェンブリー:Wembley|ワトフォード:Watford|セント・オールバンズ:St Albans|ルートン:Luton|フリットウィック:Flitwick
+bedford northampton|ミルトン・キーンズ:Milton Keynes
+northampton leicester|マーケット・ハーバラ:Market Harborough
+bedford cambridge|セント・ネオッツ:St Neots
+cambridge kingslynn|イーリー:Ely|ダウンハム・マーケット:Downham Market
+ipswich norwich|ストウマーケット:Stowmarket
+canterbury dover|シェパーズウェル:Shepherdswell
+brighton hastings|ルイス:Lewes|イーストボーン:Eastbourne|ベクスヒル:Bexhill
+hastings dover|ライ:Rye|フォークストン:Folkestone
+york hull|ビバリー:Beverley
+york scarborough|モルトン:Malton
+middlesbrough durham|ストックトン:Stockton
+leeds harrogate|ホースフォース:Horsforth
+glasgow ayr|ペイズリー:Paisley|トルーン:Troon
+belfast armagh|リズバーン:Lisburn|ルーガン:Lurgan|ポータダウン:Portadown
+newry belfast|バンブリッジ:Banbridge
+belfast bushmills|バリーメナ:Ballymena|バリーマネー:Ballymoney
+bushmills derry|コールレーン:Coleraine
+derry belfast|ダンギブン:Dungiven|アントリム:Antrim
+heathrow oxford|アクスブリッジ:Uxbridge|ハイ・ウィコム:High Wycombe|プリンシズ・リズバラ:Princes Risborough
+oxford bedford|ビスター:Bicester|ブレッチリー:Bletchley
+bedford colchester|スティーブニッジ:Stevenage|スタンステッド:Stansted|ブレインツリー:Braintree
+oxford northampton|ブラックリー:Brackley
+northampton coventry|ラグビー:Rugby
+swindon oxford|ワンテージ:Wantage
+oxford gloucester|ウィットニー:Witney|バーフォード:Burford
+gloucester bath|ストラウド:Stroud
+swindon salisbury|マールバラ:Marlborough|ピュージー:Pewsey
+reading salisbury|アンドーヴァー:Andover
+stoke chester|クルー:Crewe|ナントウィッチ:Nantwich
+liverpool preston|オームスカーク:Ormskirk
+preston bradford|ブラックバーン:Blackburn|バーンリー:Burnley
+bradford manchester|ハリファックス:Halifax|ロッチデール:Rochdale
+york middlesbrough|イーシングウォルド:Easingwold|ストークスリー:Stokesley
+inverness fortwilliam|フォート・オーガスタス:Fort Augustus
+oban glasgow|ダルマリー:Dalmally|アロッカー:Arrochar|ダンバートン:Dumbarton`;
+const localKeys=[];
+Object.assign(englishText,{"小さな貸家":"Cottage","パン屋":"Bakery","地元商店街":"Local high street","駅前の商店街":"Station shops","町のパン屋":"Town bakery","焼きたてパン":"Fresh bread","果樹園のりんご":"Orchard apples","牧場のミルク":"Fresh milk","いちごのタルト":"Strawberry tart"});
+for(const row of LOCAL_LINES.split("\n")){
+  const [pair,...stops]=row.split("|"),[a,b]=pair.split(" ");
+  const link=EDGE_NODES.find(e=>e.a===a&&e.b===b&&!e.sea);
+  if(!link||stops.length>link.chain.length-2)throw Error("Local route: "+pair);
+  const indices=[0];
+  stops.forEach((names,i)=>{
+    const [ja,en]=names.split(":"),key="local"+localKeys.length;
+    const j=Math.round((i+1)*(link.chain.length-1)/(stops.length+1));
+    const ix=link.chain[j],n=NODES[ix],t=j/(link.chain.length-1);
+    localKeys.push(key);indices.push(j);englishText[ja]=en;
+    const base=42+ix%48;
+    CITIES[key]={name:ja,local:true,base,plots:2,fac:"町のパン屋",icon:"🥖",rail:Math.max(CITIES[a].rail,CITIES[b].rail),uni:"",uniY:0,
+      lat:CITIES[a].lat*(1-t)+CITIES[b].lat*t,lon:CITIES[a].lon*(1-t)+CITIES[b].lon*t};
+    IND[key]={name:"地元商店街",pts:[[1770,1],[1870,1.3],[2025,1.9]]};
+    CITY_NODE[key]=ix;Object.assign(n,{type:"city",city:key,local:true});
+  });
+  indices.push(link.chain.length-1);
+  for(let i=1;i<indices.length;i++){
+    const start=indices[i-1],end=indices[i];
+    for(const ix of link.chain.slice(start+1,end))NODES[ix].between=[NODES[link.chain[start]].city,NODES[link.chain[end]].city];
+  }
+}
+
+// Retain the original yellow stops, fill gaps evenly and leave the seasonal deck independent.
+(function spreadCardStops(){
+  const gapList=[],rng=mulberry(91245);
+  function add(run){
+    if(run.length)gapList.push({nodes:run,tie:rng()});
+  }
+  // A first roll from either starting town should offer a card stop where possible.
+  for(const home of ["london","bath"])for(let roll=3;roll<=18;roll++){
+    const ends=Object.keys(endsFrom(CITY_NODE[home],roll)).map(i=>NODES[i]).filter(n=>n.type!=="city");
+    if(ends.length&&!ends.some(n=>n.type==="yellow"))ends[Math.floor(rng()*ends.length)].type="yellow";
+  }
+  for(const e of EDGE_NODES){
+    let run=[];
+    for(const i of e.chain.slice(1,-1)){
+      if(NODES[i].type==="yellow"||NODES[i].type==="city"){add(run);run=[]}
+      else run.push(i);
+    }
+    add(run);
+  }
+  let needed=Math.round(NODES.filter(n=>n.type!=="city").length*.36)-NODES.filter(n=>n.type==="yellow").length;
+  while(needed-->0&&gapList.length){
+    gapList.sort((a,b)=>a.nodes.length-b.nodes.length||a.tie-b.tie);
+    const run=gapList.pop().nodes,j=Math.floor((run.length-1)/2+rng()*.99);
+    NODES[run[j]].type="yellow";
+    add(run.slice(0,j));add(run.slice(j+1));
+  }
+})();
+
+
+// Landing rent is paid once per visit, separately from quarterly property income.
+function manager(p){
+  const active=p.lessee!=null&&remain(p)>0;
+  const hi=active?p.lessee:p.free;
+  return typeof hi==="number"&&G.houses[hi]?.alive?hi:null;
+}
+function stopRent(p,bonus=0){
+  const site=Math.max(5,Math.round(landValue(p,bonus)*.02));
+  return site+(p.b?Math.max(10,Math.round(rentOf(p,bonus))):0);
+}
+function rentDue(hi,c){
+  const lines=[];
+  let total=0;
+  for(const p of G.plots){
+    if(p.city!==c)continue;
+    const owner=manager(p);
+    if(owner==null||owner===hi)continue;
+    const amount=stopRent(p);
+    lines.push({p,owner,amount});total+=amount;
+  }
+  return {lines,total};
+}
+function plotLabel(p){
+  return (EN?`Plot ${p.k+1} · `:`${p.k+1}番地　`)+(p.b?(p.b==="factory"?factoryName(p.city):BTYPES[p.b].name):(EN?"Land":"土地"));
+}
+async function collectRent(hi,c){
+  const h=G.houses[hi],q=quarter();
+  if(!h.alive||G.over||h.visitTick===q)return;
+  h.visitTick=q;
+  const {lines,total}=rentDue(hi,c);
+  if(!total)return;
+  h.cash-=total;
+  const receipts=new Map();
+  for(const {owner,amount} of lines){
+    G.houses[owner].cash+=amount;
+    receipts.set(owner,(receipts.get(owner)||0)+amount);
+  }
+  for(const [owner,sum] of receipts){
+    const payee=G.houses[owner];
+    addLog(()=>EN?`Landing rent in ${CITIES[c].name} · ${h.name} paid ${payee.name} ${fmt(sum)}.`:`【停車家賃】${CITIES[c].name}で${h.name}が${payee.name}に${fmt(sum)}を支払った。`);
+  }
+  const mine=hi===0?-total:receipts.get(0)||0;
+  $("hCash").textContent=fmt(me().cash);$("hWorth").textContent=fmt(worth(0));
+  renderHouses();renderLog();renderFamily();renderBill();
+  const short=()=>EN?`${h.name} paid ${fmt(total)} rent in ${CITIES[c].name}.`:`${h.name}が${CITIES[c].name}で家賃${fmt(total)}を支払い。`;
+  if(!mine){
+    $("turnHint").textContent=short();
+    if(spectator)await replayWait(850);
+    return;
+  }
+  se(mine>0?"arrival":"bill");
+  const name=CITIES[c].name;
+  const headline=mine>0?(EN?"Rent received!":"家賃が入りました！"):(EN?"Rent due":"家賃のお支払い");
+  const note=EN?`${h.name} landed in ${name}.`:`${h.name}が${name}に停車しました。`;
+  const items=lines.filter(l=>!hi||l.owner===0).map(l=>`<div class="receiptLine"><span>${plotLabel(l.p)}<br><small>${h.name} → ${G.houses[l.owner].name}</small></span><b>${fmt(l.amount)}</b></div>`).join("");
+  await modal(`<div class="rentReceipt"><h3>${headline}</h3><div>${note}</div><strong class="${mine>0?"earned":"spent"}">${mine>0?"+":""}${fmt(mine)}</strong>${items}<p>${EN?"Your cash":"あなたの所持金"}　<b>${fmt(me().cash)}</b></p>
+  <small>${EN?"Only landing here triggers this payment. Passing through is free.":"通過は無料。都市にぴったり止まったときだけ発生します。"}</small></div>`);
+}
+function tradeHere(c){
+  return !!c&&!G.over&&me().alive&&!G.anim&&(G.phase==="act"||G.phase==="roll")&&cityAt(me().pos)===c;
+}
+function priceLabel(n){return fmt(Math.ceil(n-1e-8))}
+function leaseFee(p){return landValue(p)*(p.free==="college"?.03:.02)}
+function earnings(p,bonus=0){
+  if(p.lessee==="tenant"&&remain(p)>0)return p.groundRent;
+  const ground=p.lessee===0&&remain(p)>0?p.groundRent:canBuyAny(p)&&p.free!==null?leaseFee(p):0;
+  let base=rentOf(p,bonus);
+  if((p.b==="bath"&&S(me(),"bath")))base*=1.5;
+  if(p.b==="station"&&S(me(),"rail"))base*=1.3;
+  return base*(1+P(me(),"biz")/250)*(1-G.mods.incomeTax)-ground;
+}
+function incomePreview(p,type){
+  const trial=type?{...p,b:type}:p;
+  // Include the effect of the building on its town without changing game state.
+  const bonus=type?BTYPES[type].anchor:0;
+  const cash=earnings(trial,bonus),visit=stopRent(trial,bonus);
+  return EN?`Est. ${fmt(cash)}/year · ${fmt(visit)} per stop`:`年収目安 ${fmt(cash)}　停車家賃 ${fmt(visit)}`;
+}
+
+// Sir Bill carries his unpaid bills to the next family he meets.
+const BILL_LIMIT=300,BILL_COUNT=5;
+const billName=()=>EN?"Sir Bill":"ツケトリ卿";
+function billArt(size=56){
+  return `<svg class="billBird" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse cx="50" cy="92" rx="36" ry="5" fill="#0b173c" opacity=".18"/>
+    <g stroke="#321d46" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M35 79l-5 12 16-1-4-10m16 1 4 10 14 1-10-13" fill="#ffa922"/>
+    <path d="M26 51L4 55l14 9L6 69l27 10" fill="#4f4a86"/>
+    <path d="M28 49Q13 78 43 85Q79 94 79 58L63 42Z" fill="#1a234c"/>
+    <path d="M32 52L46 77 55 55 65 79 77 53" fill="#fff7e5"/>
+    <path d="M41 54l15 4 10-6 1 14-12-5-12 6Z" fill="#e34550"/>
+    <path d="M50 17C18 17 15 52 43 56Q82 65 83 36Q79 16 50 17Z" fill="#27274e"/>
+    <path d="M27 35Q32 20 52 24" fill="none" stroke="#6268ab" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="54" cy="38" rx="11" ry="12" fill="#fff"/><ellipse cx="75" cy="36" rx="7" ry="10" fill="#fff"/>
+    <g fill="#0a1028" stroke="none"><ellipse cx="59" cy="39" rx="5" ry="7"/><ellipse cx="78" cy="37" rx="3.5" ry="6"/></g>
+    <path d="M43 27l19 5M79 25l-9 5" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <path d="M60 46Q77 35 95 51L74 55 66 53Z" fill="#ffbc2d"/><path d="M68 52l20 1-12 6Z" fill="#ed741c"/>
+    <g transform="rotate(-14 43 18)"><path d="M26 21L25 3H57L56 21" fill="#19204b"/><path d="M26 12H57V20H26Z" fill="#d83c56"/><rect x="15" y="18" width="52" height="6" rx="3" fill="#45477c"/></g>
+    <g transform="rotate(13 64 74)"><rect x="43" y="62" width="42" height="26" rx="4" fill="#d13741"/><rect x="48" y="66" width="32" height="18" rx="2" fill="#ffdf86" stroke="#a3572a"/><text x="64" y="81" text-anchor="middle" stroke="none" fill="#722f39" font-family="Georgia,serif" font-size="18" font-weight="bold">£</text></g>
+    <path d="M32 57Q16 64 35 78Q50 85 54 71L36 60" fill="#4a4b89"/>
+    </g></svg>`;
+}
+function billRules(){
+  return EN?"Below £300 in cash at turn end, Sir Bill may join you. He collects £20–60 at the end of up to five turns. Pass or land on a rival to hand over the remaining bills.":"手番終了時に所持金が£300未満だと、ツケトリ卿が現れることがあります。請求は1回£20〜60、最大5回。相手のコマを通過するか、同じマスに止まると残りの請求を押しつけられます。";
+}
+function renderBill(){
+  const box=$("billBar"),b=G.bill;
+  if(!b){
+    box.innerHTML=me().cash<BILL_LIMIT&&!G.over?`<div class="billWarn">${billArt(31)}${EN?"Low cash! Below £300, Sir Bill may appear.":"所持金が£300未満！ ツケトリ卿にご用心。"}</div>`:"";
+    return;
+  }
+  const h=G.houses[b.hi];
+  const line=b.hi===0?(EN?"Move past a rival to pass him on!":"他家のコマを通って押しつけよう！"):(EN?`Following ${h.name}`:`${h.name}に同行中`);
+  box.innerHTML=`<div class="billNote">${billArt(44)}<div><b>${billName()}　${EN?`${b.left} bills left`:`請求 あと${b.left}回`}</b><br>${line}</div></div>`;
+}
+function firstRival(hi,path){
+  if(G.bill?.hi!==hi)return null;
+  for(const n of path){
+    const target=G.houses.findIndex((h,j)=>h.alive&&j!==hi&&h.pos===n);
+    if(target>=0)return {target,n};
+  }
+  return null;
+}
+async function billNotice(message,show){
+  addLog(()=>billName()+" · "+message());
+  renderBill();renderMap();renderHouses();renderLog();
+  $("hCash").textContent=fmt(me().cash);$("hWorth").textContent=fmt(worth(0));
+  if(show){
+    se("bill");
+    await modal(`<div class="billScene">${billArt(100)}<h3>${billName()}</h3><p>${message()}</p><small>${billRules()}</small></div>`);
+  }
+}
+// Only the committed path counts. Previewing routes and undoing steps cannot transfer him.
+async function passBill(hi,steps){
+  const hit=firstRival(hi,steps);
+  if(!hit)return;
+  const {target,n}=hit,b=G.bill,from=G.houses[hi],to=G.houses[target];
+  b.hi=target;
+  const msg=()=>EN?`${from.name} passed Sir Bill to ${to.name} at ${placeName(n)}! Bills left: ${b.left}.`:`${placeName(n)}で${from.name}が${to.name}にツケトリ卿を押しつけた！　残り${b.left}回。`;
+  await billNotice(msg,hi===0||target===0);
+}
+async function settleBill(hi){
+  const h=G.houses[hi],q=quarter();
+  if(!h.alive||G.over||h.billTick===q)return;
+  h.billTick=q;
+  if(!G.bill){
+    if(h.cash>=BILL_LIMIT||G.billGone===q||Math.random()>=(h.cash<100?.5:.3))return;
+    G.bill={hi,left:BILL_COUNT};
+    await billNotice(()=>EN?`“Time to settle up!” Sir Bill has joined ${h.name}. His first bill is due next turn.`:`「お勘定をいただきに参りました！」 金欠の${h.name}に取りついた。請求は次の手番から。`,hi===0);
+    return;
+  }
+  if(G.bill.hi!==hi)return;
+  const amount=Math.min(ri(20,60),Math.max(0,Math.floor(h.cash)));
+  h.cash-=amount;
+  const left=--G.bill.left;
+  if(!left){G.bill=null;G.billGone=q}
+  await billNotice(()=>EN?`${h.name} paid ${fmt(amount)}. ${left?`Bills left: ${left}.`:"All paid up! Sir Bill has flown away."}`:`${h.name}が${fmt(amount)}を支払った。${left?`請求はあと${left}回。`:"これで完済！ ツケトリ卿は飛び去った。"}`,hi===0);
+}
+
+let marketOpen=false;
+function openMarket(){
+  const c=cityAt(me().pos);
+  if(!tradeHere(c)||!c||marketOpen)return;
+  marketOpen=true;G.sel=c;
+  $("marketBody").appendChild($("cityPanel"));
+  $("marketLayer").hidden=false;
+  document.querySelector("main").inert=true;
+  document.querySelector("header").inert=true;
+  document.body.classList.add("shopping");
+  renderCity();
+  $("marketBody").scrollTop=0;
+  $("closeShop").focus({preventScroll:true});
+}
+function closeMarket(){
+  if(!marketOpen||$("modalRoot").childElementCount)return;
+  $("citySlot").appendChild($("cityPanel"));
+  $("marketLayer").hidden=true;
+  document.querySelector("main").inert=false;
+  document.querySelector("header").inert=false;
+  document.body.classList.remove("shopping");
+  marketOpen=false;render();
+  $("openShop")?.focus({preventScroll:true});
+}
+function availableAt(c){
+  return G.plots.filter(p=>p.city===c&&canBuyAny(p)).sort((x,y)=>priceFor(0,x)-priceFor(0,y));
+}
+function shopIntro(c,here){
+  const available=availableAt(c);
+  const canPay=available.filter(p=>priceFor(0,p)<=me().cash);
+  const charge=rentDue(0,c).total;
+  const title=CITIES[c].local?(EN?"Local stop":"ローカル駅"):(EN?"Town":"都市");
+  const state=here?(EN?"Open for trade":"売買できます"):(EN?"Preview only":"下見中");
+  const due=charge?(EN?`Pay ${fmt(charge)} on landing`:`停車時の支払い ${fmt(charge)}`):(EN?"No rent to pay":"停車時の支払いなし");
+  return `<div class="shopIntro">
+    <div class="shopOpen"><b>${title} · ${state}</b><span>${EN?`${available.length} for sale`:`販売中 ${available.length}件`}</span></div>
+    <div>${here?(EN?`Cash ${fmt(me().cash)} · You can afford ${canPay.length}`:`所持金 ${fmt(me().cash)}　購入可能 ${canPay.length}件`):due}</div>
+    <small>${here?(EN?"Buy a building to earn every turn. Land earns landing rent even before you build.":"建物付きなら毎ターン収入。空き地だけでも停車家賃を受け取れます。"):(EN?"Finish your move here to trade. Passing through costs nothing.":"ここで出目を使い切ると売買できます。通過は無料です。")}</small>
+    <div class="shopLinks">${!marketOpen&&here?`<button id="browseHere">${EN?"Buy or build":"物件を買う・建てる"}</button>`:""}<button class="shopInfo">${EN?"How to invest":"投資の手引き"}</button></div>
+  </div>`;
+}
+async function explainTrade(){
+  const mine=G.plots.filter(p=>manager(p)===0||p.free===0);
+  const help=EN?`<h3>🏠 Investing in property</h3>
+   <p><b>1. Pick a stop.</b> Trade in your starting town before rolling or finish a move on a town or local stop. After rolling, choose “Reachable stops” to travel there. Other towns are preview only.</p>
+   <p><b>2. Start small.</b> Look for a green local stop. Buying a cottage includes the land. Vacant plots cost less. Buy land, then select a building.</p>
+   <p><b>3. Collect rent.</b> Buildings pay a quarter of estimated annual income each turn. When another family lands here, they also pay you landing rent on each plot, even vacant ones. No charge for passing through.</p>
+   <p><b>Leases.</b> A leaseholder pays ground rent and collects rent until expiry. If you grant a 99-year lease to a tenant, you keep only ground rent.</p>
+   <p>🟨 Yellow stops award random cards. ${billRules()}</p>`:
+   `<h3>🏠 はじめての不動産投資</h3>
+   <p><b>① 駅を選ぶ</b><br>出発前は今いる駅で購入できます。サイコロを振った後は「止まれる駅」から選ぶと、出目ぴったりで自動移動します。他の駅は下見だけです。</p>
+   <p><b>② まずは小さな貸家</b><br>緑のローカル駅なら「小さな貸家」を土地ごと購入できます。安い空き地を買い、同じ手番で好きな建物を建てることもできます。</p>
+   <p><b>③ 家賃を受け取る</b><br>建物からは年収目安の4分の1が毎ターン入ります。さらに、他家がこの駅に止まると、土地だけでも区画ごとに停車家賃を受け取れます。通過は無料です。</p>
+   <p><b>リースの場合</b><br>期限付きで借りると地代を払い、満期まで家賃を受け取ります。自分の物件を99年リースで貸すと、受け取るのは地代だけです。</p>
+   <p>🟨 黄色マスではランダムでカード獲得。${billRules()}</p>`;
+  await modal(help+`<h4>${EN?"Your portfolio":"保有物件"} · ${mine.length}</h4>`+mine.map(p=>`<div class="receiptLine"><span>${CITIES[p.city].name}<br><small>${plotLabel(p)}</small></span><b>${manager(p)===0?(EN?"Per stop ":"停車家賃 ")+fmt(stopRent(p)):(EN?"Ground rent only":"地代のみ")}</b></div>`).join(""));
+}
+function plotIncome(p,mine){
+  const active=manager(p);
+  let line="";
+  if(canBuyAny(p)||mine)line=incomePreview(p);
+  else if(active!=null)line=EN?`Pay ${fmt(stopRent(p))} on landing`:`停車すると ${fmt(stopRent(p))} 支払い`;
+  else if(p.free===0&&p.lessee==="tenant")line=(EN?"Ground rent/year ":"年間地代 ")+fmt(p.groundRent);
+  return line?`<div class="yieldBox ${!mine&&active!=null?"rentRisk":""}">${line}</div>`:"";
+}
+function buyButton(p){
+  const cost=priceFor(0,p),lease=p.free!==null;
+  const name=lease?(EN?`Buy ${p.offer}-year lease`:`${p.offer}年リースを買う`):p.b?(EN?"Buy property":"建物ごと買う"):(EN?"Buy land":"土地を買う");
+  return `<button class="deal" data-a="buy" data-p="${p.id}" ${me().cash<cost?"disabled":""}>${name}　${priceLabel(cost)}</button>`+
+    (me().cash<cost?`<small class="shortCash">${EN?"Short by ":"あと " }${priceLabel(cost-me().cash)}${EN?"":" 必要"}</small>`:"");
+}
+function buildingButtons(p){
+  const c=p.city;
+  return `<div class="buildingList"><b>${EN?"Choose a building":"建てるものを選択"}</b>`+Object.keys(BTYPES).filter(t=>canBuildType(t,c)).map(t=>{
+    const bc=buildCost(0,t,c),name=t==="factory"?factoryName(c):BTYPES[t].name;
+    return `<button data-a="build" data-t="${t}" data-p="${p.id}" ${me().cash<bc?"disabled":""}>${name}　${priceLabel(bc)}<small>${incomePreview(p,t)}</small></button>`;
+  }).join("")+"</div>";
+}
+async function dealConfirm(p,t){
+  const c=p.city,lease=!t&&p.free!==null,price=t?buildCost(0,t,c):priceFor(0,p);
+  const thing=t?(t==="factory"?factoryName(c):BTYPES[t].name):plotLabel(p);
+  const action=t?(EN?"Build":"建設する"):lease?(EN?"Buy lease":"リースを買う"):(EN?"Buy":"購入する");
+  const after=me().cash-price;
+  const term=lease?(EN?`Lease for ${p.offer} years · Annual ground rent ${fmt(leaseFee(p))}`:`${p.offer}年リース・年間地代 ${fmt(leaseFee(p))}`):!t?(EN?"Freehold":"土地の所有権付き"):"";
+  const tip=!p.b&&!t?(EN?"Vacant land earns landing rent only. You can build immediately after purchase.":"空き地は停車家賃のみ。購入後すぐに建物を建てられます。"):(EN?"Income is credited quarterly. Landing rent is an extra payment.":"年収は4回に分けて入金。停車家賃は別に受け取れます。");
+  if(after<0)return false;
+  return modal(`<h3>🏠 ${CITIES[c].name} · ${thing}</h3><p>${term}</p>
+    <div class="receiptLine">${EN?"Cost":"費用"}<b>${priceLabel(price)}</b></div>
+    <div class="receiptLine">${EN?"Cash after purchase":"支払い後の所持金"}<b>${fmt(after)}</b></div>
+    <p class="yieldBox">${incomePreview(p,t)}</p><p>${tip}</p>
+    ${after<BILL_LIMIT&&!G.bill?`<p class="shortCash">${EN?"Below £300, Sir Bill could appear!":"所持金が£300未満になります。ツケトリ卿にご用心！"}</p>`:""}`,
+    [{label:action,v:true},{label:EN?"Cancel":"やめる",v:false,ghost:true}]);
+}
+function renderTrade(){
+  const bar=$("tradeBar"),c=cityAt(me().pos),moving=G.phase==="move"&&G.mv;
+  if(G.over||G.anim||G.phase==="anim"){bar.innerHTML="";return}
+  const routes=moving?reachEnds():{};
+  const choices=Object.keys(routes).map(Number);
+  const stops=choices.filter(i=>NODES[i].type==="city"),yellow=choices.filter(i=>NODES[i].type==="yellow");
+  const target=choices.filter(i=>!!firstRival(0,[...G.mv.path.slice(1),...routes[i].slice(1)]));
+  const open=!!c&&tradeHere(c);
+  const labels=EN?["Reachable stops","Card stops","Pass Sir Bill","How to invest"]:["止まれる駅","カード駅","押しつける","投資の手引き"];
+  const pickBtn=(id,icon,label,count)=>`<button id="${id}" ${count?"":"disabled"}>${icon} ${label} ${count}</button>`;
+  bar.innerHTML=(moving?(pickBtn("toTown","🏠",labels[0],stops.length)+pickBtn("toCard","🟨",labels[1],yellow.length)+(G.bill?.hi===0?pickBtn("toRival","🎩",labels[2],target.length):"")):
+    open?`<button id="openShop">🏠 ${EN?"Buy in "+CITIES[c].name:CITIES[c].name+"で物件を買う"}</button>`:
+    `<span>${EN?"Land on a 🏠 stop to trade":"🏠 都市・ローカル駅に止まると購入できます"}</span>`)+`<button id="tradeGuide">${labels[3]}</button>`;
+  if(open)$("openShop").onclick=openMarket;
+  $("tradeGuide").onclick=explainTrade;
+  if(!moving)return;
+  async function selectStop(list,title){
+    const buttons=list.map(i=>{
+      const n=NODES[i],city=n.city,due=city?rentDue(0,city).total:0,stock=city?availableAt(city):[];
+      const kind=city?(n.local?"🏡 ":"🏙️ "):n.type==="yellow"?"🟨 ":n.type==="red"?"🔴 ":"🔵 ";
+      const choice=city?(stock.length?(EN?" · from ":"　")+priceLabel(priceFor(0,stock[0]))+(EN?"":"〜"):(EN?" · Sold out":"　完売")):"";
+      const tax=due?(EN?" · Rent −":"　家賃 −")+fmt(due):"";
+      const touch=firstRival(0,[...G.mv.path.slice(1),...routes[i].slice(1)]);
+      const who=touch?"　🎩 → "+G.houses[touch.target].name:"";
+      const dist=G.distance?(EN?` · ${G.distance[i]} from goal`:`　目的地まで${G.distance[i]}`):"";
+      return {label:kind+placeName(i)+choice+tax+who+dist,v:i,ghost:true,sort:due};
+    }).sort((a,b)=>a.sort-b.sort);
+    const tip=EN?"Select a stop to move there using exactly your remaining spaces.":"選んだ駅やマスまで、残りの出目をすべて使って自動で進みます。";
+    const n=await modal(`<h3>${title}</h3><p>${tip}</p>`,[...buttons,{label:EN?"Back":"戻る",v:null}]);
+    if(n!==null&&routes[n]&&G.phase==="move"&&!G.anim)await moveTo(n);
+  }
+  $("toTown").onclick=()=>selectStop(stops,labels[0]);
+  $("toCard").onclick=()=>selectStop(yellow,labels[1]);
+  if(target.length)$("toRival").onclick=()=>selectStop(target,labels[2]);
+}
+function initMarket(){
+  $("closeShop").onclick=closeMarket;
+  $("marketLayer").onclick=e=>{if(e.target===$("marketLayer"))closeMarket()};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&marketOpen)closeMarket()});
+}
+
+
+async function rewardCards(hi){
+  const h=G.houses[hi],draws=S(h,"seer")?2:1;
+  for(let count=0;count<draws;count++){
+    const key=drawCard(P(h,"eye")),C=CARDS[key];
+    if(hi!==0){
+      if(["letter","tailor","spa","charity","scroll"].includes(key)||(key==="debt"&&h.debt>0))applyParamCard(h,key);
+      else{
+        if(h.cards.length>=MAX_CARDS)h.cards.splice(Math.max(0,h.cards.indexOf("news")),1);
+        h.cards.push(key);
+      }
+      addLog(()=>EN?`${h.name} drew ${C.name}.`:`${h.name}が黄色マスで「${C.name}」を引いた。`);
+      if(spectator){$("turnHint").textContent=h.name+"　🟨 "+C.icon+" "+C.name;await replayWait(600)}
+      continue;
+    }
+    se("card");
+    const full=h.cards.length>=MAX_CARDS;
+    const title=EN?"Lucky draw":"黄色マスでカード抽選";
+    const timing=C.when==="roll"?(EN?"Before rolling":"サイコロを振る前"):C.when==="passive"?(EN?"Automatic":"自動で発動"):(EN?"On your turn":"自分のターン中");
+    const face=`<div class="drawScene"><h3>${title}${draws===2?`　${count+1}/2`:""}</h3>
+      <div class="drawPrize"><small>✦　${timing}　✦</small><span>${C.icon}</span><b>${C.name}</b><div>${C.desc}</div></div>
+      <p>${full?(EN?"Your hand is full. Choose a card to replace.":"手札が満杯です。入れ替えるカードを選んでください。"):(EN?`Cards held after draw: ${h.cards.length+1}/${MAX_CARDS}`:`受け取り後の手札　${h.cards.length+1}／${MAX_CARDS}枚`)}</p></div>`;
+    const actions=full?h.cards.map((k,i)=>({label:CARDS[k].icon+" "+CARDS[k].name,v:i,ghost:true})):[];
+    actions.push({label:full?(EN?"Keep my hand":"入れ替えない"):(EN?"Take card":"カードを受け取る"),v:-1,ghost:full});
+    const choice=await modal(face,actions);
+    if(full&&(!Number.isInteger(choice)||choice<0||choice>=h.cards.length)){
+      addLog(()=>EN?`You left ${C.name} at the card stop.`:`手札を残し「${C.name}」を見送った。`);continue;
+    }
+    const old=full?CARDS[h.cards[choice]]:null;
+    if(full)h.cards.splice(choice,1,key);else h.cards.push(key);
+    addLog(()=>EN?`Card stop · ${old?"Replaced "+old.name+" with ":"Drew "}${C.name}.`:`黄色マスで${old?`「${old.name}」と入れ替えて`:""}「${C.name}」を手に入れた。`);
+    renderCards();
+  }
+}
+
 function factoryName(c){
   if(c==="glasgow")return G.year<1800?(EN?"Tobacco warehouse":"タバコ倉庫"):(EN?"Shipyard":"造船所");
   if(c==="belfast")return G.year<1860?(EN?"Linen mill":"リネン工場"):(EN?"Shipyard":"造船所");
@@ -1416,6 +1987,8 @@ function factoryIcon(c){
   return CITIES[c].icon;
 }
 const BTYPES={
+  cottage:{name:"小さな貸家",icon:"🏡",cost:85,yield:.12,anchor:0,local:true},
+  bakery:{name:"パン屋",icon:"🥖",cost:135,yield:.105,anchor:.05,local:true},
   house:{name:"タウンハウス",icon:"🏠",cost:300,yield:.07,anchor:0},
   terrace:{name:"労働者住宅",icon:"🏘️",cost:450,yield:.09,anchor:0,ind:true},
   shop:{name:"商店・市場",icon:"🏪",cost:350,yield:.08,anchor:.05},
@@ -1578,6 +2151,7 @@ async function mortality(hi){
 }
 function eliminate(hi,reason){
   const h=G.houses[hi];
+  if(G.bill?.hi===hi){G.bill=null;G.billGone=quarter()}
   h.alive=false;h.end=reason;h.endedAt=G.year;h.lastWorth=worth(hi);
   for(const p of G.plots){
     if(p.lessee===hi){if(p.free==null||typeof p.free!=="number")p.trust=false;p.lessee=null;p.leaseEnd=null;p.groundRent=0;if(NPC_OWNERS.includes(p.free))p.offer=99}
@@ -1666,15 +2240,15 @@ function anchorSum(c){
   if(c==="bath")s+=G.year<1820?.3:.15;
   return Math.min(s,1.2);
 }
-function landValue(p){return CITIES[p.city].base*indF(p.city)*p.loc*(1+anchorSum(p.city))*G.mods.market;}
+function landValue(p,bonus=0){return CITIES[p.city].base*indF(p.city)*p.loc*(1+Math.min(1.2,anchorSum(p.city)+bonus))*G.mods.market;}
 function bldgValue(p){
   if(!p.b)return 0;const t=BTYPES[p.b];
   return t.cost*cityCostF(p.city)*(t.ind?indF(p.city):Math.sqrt(indF(p.city)));
 }
 function plotTotal(p){return landValue(p)+bldgValue(p);}
-function rentOf(p){
+function rentOf(p,bonus=0){
   if(!p.b)return 0;const t=BTYPES[p.b];
-  let r=t.cost*cityCostF(p.city)*t.yield*(t.ind?indF(p.city):Math.sqrt(indF(p.city)))*(1+anchorSum(p.city)*.4);
+  let r=t.cost*cityCostF(p.city)*t.yield*(t.ind?indF(p.city):Math.sqrt(indF(p.city)))*(1+Math.min(1.2,anchorSum(p.city)+bonus)*.4);
   if(p.b==="bath")r*=G.mods.bath;
   if(p.b==="factory"&&(p.city==="glasgow"||p.city==="belfast"||p.city==="newcastle")&&G.year>=1868)r*=1.4;
   r*=G.mods.rent[p.city]||1;
@@ -1749,7 +2323,7 @@ function newGame(bgIdx){
   setSeasonTiles(START,0);
   G={year:START,month:0,phase:"roll",dice:[],mv:null,showReach:false,sel:null,log:[],anim:false,
      mods:{market:1,city:{},rent:{},bath:1,rate:.05,bathSubsidy:false,incomeTax:0,estate:1},
-     firedEvents:{},timed:[],houses:[],plots:[],over:false};
+     firedEvents:{},timed:[],houses:[],plots:[],bill:null,over:false};
   const order=[bgIdx,...[0,1,2,3].filter(i=>i!==bgIdx)];
   order.forEach((b,i)=>{
     const B=BACKGROUNDS[b];
@@ -1767,6 +2341,7 @@ function newGame(bgIdx){
       if((c==="london"&&k===1)||(c==="bath"&&k===2)||(c==="edinburgh"&&k===3)){p.free="estate";p.b="house";p.offer=ri(25,60);}
       if(c==="cardiff"&&k===1){p.free="estate";p.offer=99;}
       if((c==="london"&&k===3)||(c==="windsor"&&k<2)){p.free="crown";p.offer=99;}
+      if(CITIES[c].local&&k===0)p.b="cottage";
       G.plots.push(p);
     }
   }
@@ -1806,7 +2381,7 @@ function unlockSound(){
 }
 function se(key){
   if(!sounds||!audioCtx||audioCtx.state!=="running")return;
-  const notes={tick:[960],stop:[523,659,784,1047],arrival:[392,523,659,784,659,1047],dice:[190,310,230,415,540],step:[480],card:[659,988],sea:[330,494]}[key];
+  const notes={bill:[423,350,265,210],tick:[960],stop:[523,659,784,1047],arrival:[392,523,659,784,659,1047],dice:[190,310,230,415,540],step:[480],card:[659,988],sea:[330,494]}[key];
   const dt=key==="dice"?.042:key==="tick"?.04:key==="step"?.065:.108;
   notes.forEach((hz,i)=>{
     const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+dt*i;
@@ -1954,11 +2529,12 @@ async function goalCheck(i){
 function modal(html,buttons){
   return new Promise(res=>{
     const root=$("modalRoot");
+    if(marketOpen)$("marketLayer").inert=true;
     root.innerHTML=`<div class="modal-bg"><div class="modal">${html}<div class="row" id="mbtns"></div></div></div>`;
     const box=$("mbtns");
     (buttons||[{label:"OK",v:true}]).forEach(b=>{
       const el=document.createElement("button");el.textContent=b.label;if(b.face)el.insertAdjacentHTML("afterbegin",b.face);if(b.ghost)el.className="ghost";
-      el.onclick=()=>{root.innerHTML="";res(b.v);};box.appendChild(el);
+      el.onclick=()=>{root.innerHTML="";if(marketOpen)$("marketLayer").inert=false;res(b.v);};box.appendChild(el);
     });
   });
 }
@@ -2046,9 +2622,10 @@ function buildCost(hi,type,c){
   if(type==="station"&&S(h,"rail"))m*=.7;
   let cost=BTYPES[type].cost*cityCostF(c)*m;
   if(type==="bath"&&G.mods.bathSubsidy)cost*=.5;
-  return cost;
+  return Math.ceil(cost-1e-8);
 }
 function canBuildType(type,c){
+  if(BTYPES[type].local)return !!CITIES[c].local;
   if(type==="station")return G.year>=CITIES[c].rail;
   if(type==="bath")return G.mods.bathSubsidy||["bath","london","brighton","moffat","llandrindod","harrogate"].includes(c);
   return true;
@@ -2071,7 +2648,8 @@ function borrow(hi,amt){const h=G.houses[hi];amt=Math.min(amt,creditLimit(hi));i
 function repay(hi,amt){const h=G.houses[hi];amt=Math.min(amt,h.debt,h.cash);h.cash-=amt;h.debt-=amt;return amt;}
 const NPC_OWNERS=["college","estate","crown"];
 function canBuyAny(p){return (p.free===null&&p.lessee==null)||(NPC_OWNERS.includes(p.free)&&p.lessee==null&&p.offer>0);}
-function priceFor(hi,p){
+function priceFor(hi,p){return Math.ceil(askPrice(hi,p)-1e-8)}
+function askPrice(hi,p){
   const h=G.houses[hi];
   if(p.free===null)return plotTotal(p)*(1-P(h,"eye")/500)*(S(h,"realty")?.9:1);
   const sch=(1-P(h,"know")/300)*(S(h,"nego")?.8:1);
@@ -2156,7 +2734,7 @@ async function showThrow(values,family=false,actor=0){
  }
 }
 async function rollDice(){
-  if(G.anim||G.over||G.phase!=="roll")return;
+  if(G.anim||G.over||G.phase!=="roll"||marketOpen)return;
   G.anim=true;
   $("btnRoll").disabled=true;$("btnEnd").disabled=true;
   unlockSound();
@@ -2203,19 +2781,22 @@ async function stepTo(n){
   if(mvLeft()===0){await arrive();return;}
   render();
 }
-function stepBack(){if(G.phase!=="move"||!G.mv||G.mv.path.length<2)return;G.mv.path.pop();travel(me(),G.mv.path[G.mv.path.length-1],155);follow(me().pos);render();}
+function stepBack(){if(G.anim||G.phase!=="move"||!G.mv||G.mv.path.length<2)return;G.mv.path.pop();travel(me(),G.mv.path[G.mv.path.length-1],155);follow(me().pos);render();}
 async function moveTo(n){ // 「いけるかな」で光ったマスをクリックすると、そこまで自動で進む
   if(G.phase!=="move"||G.anim)return;
   const ends=reachEnds();if(!ends[n])return;
-  G.anim=true;
+  G.anim=true;renderTrade();$("btnEnd").disabled=true;
   for(const step of ends[n].slice(1)){se(NODES[step].sea?"sea":"step");G.mv.path.push(step);travel(me(),step,125);follow(step);renderMap();renderHud();await new Promise(r=>setTimeout(r,155));}
   G.anim=false;await arrive();
 }
 async function arrive(){
-  const n=me().pos;G.mv=null;G.showReach=false;G.phase="anim";render();
+  if(G.over||G.phase==="anim")return;
+  G.lastDeal=null;
+  const n=me().pos,steps=G.mv?G.mv.path.slice(1):[n];G.mv=null;G.showReach=false;G.phase="anim";render();
+  await passBill(0,steps);
   if(vehicle(me())===0)await new Promise(resolve=>setTimeout(resolve,175));
   await landOn(0,n);await goalCheck(0);
-  G.phase="act";const c=cityAt(n);if(c)G.sel=c;render();
+  G.phase="act";const c=cityAt(n);if(c)G.sel=c;render();if(c)openMarket();
 }
 // G.month is zero-based. Keep stations and card squares fixed for the entire game.
 const seasonalTiles=NODES.filter(n=>n.type==="blue"||n.type==="red");
@@ -2260,7 +2841,7 @@ function applyParamCard(h,k){
 }
 async function landOn(hi,n){
   const h=G.houses[hi],N=NODES[n];
-  if(N.type==="city"){if(hi===0)addLog(()=>(EN?`${h.name} arrived in ${CITIES[N.city].name}.`:`${h.name}は${CITIES[N.city].name}に着いた。`));return;}
+  if(N.type==="city"){await collectRent(hi,N.city);if(hi===0)addLog(()=>(EN?`${h.name} arrived in ${CITIES[N.city].name}.`:`${h.name}は${CITIES[N.city].name}に着いた。`));return;}
   if(N.type==="blue"||N.type==="red"){
     const r=Math.random(),hd=h.head;let txt="";
     const UP=()=>({biz:(EN?"You learnt a trick at the market":"市場で商いのこつをつかんだ"),dex:(EN?"An artisan took you on as an apprentice":"腕のいい職人に弟子入りして手仕事を覚えた"),know:(EN?"You spent an afternoon at the library":"旅先の図書館で本を読みふけった"),eye:(EN?"You learnt to spot bargains at an antiques fair":"骨董市で目を養った"),
@@ -2278,31 +2859,19 @@ async function landOn(hi,n){
     }
     if(hi===0){addLog(()=>(N.type==="blue"?(EN?"Blue space: ":"青マス："):(EN?"Red space: ":"赤マス："))+txt().replace(/<[^>]+>/g,""));await modal((EN?`<h3>${N.type==="blue"?"🔵 Blue space":"🔴 Red space"} · ${seasonName()}</h3><p>${txt()}</p><p class="hint">Rewards rise in summer and costs rise in winter.</p>`:`<h3>${N.type==="blue"?"🔵 青マス":"🔴 赤マス"}（${seasonName()}）</h3><p>${txt()}</p><p class="hint">季節によって金額が変わります（夏は青マスの収入が増え、冬は赤マスの支出が増えます）。</p>`));}
   }
-  if(N.type==="yellow"){
-    for(let draw=0;draw<(S(h,"seer")?2:1);draw++){
-    const k=drawCard(P(h,"eye")),C=CARDS[k];
-    if(hi===0){
-      let txt;
-      if(h.cards.length>=MAX_CARDS)txt=()=>(EN?`You drew ${C.icon} ${C.name} but your hand is full (${MAX_CARDS} cards).`:`「${C.icon}${C.name}」が出たが、カードがいっぱい（${MAX_CARDS}枚）で持てなかった。`);
-      else{h.cards.push(k);txt=()=>(EN?`You picked up <b>${C.icon} ${C.name}</b>!<br><span class="hint"> ${C.desc}</span>`:`「<b>${C.icon}${C.name}</b>」を手に入れた！<br><span class="hint">${C.desc}</span>`);}
-      addLog(()=>(EN?`Card stop: ${txt().replace(/<[^>]+>/g,"")}`:`カード駅：${txt().replace(/<[^>]+>/g,"")}`));await modal((EN?`<h3>🟡 Card stop</h3><p>${txt()}</p>`:`<h3>🟡 カード駅</h3><p>${txt()}</p>`));
-    }else{
-      if(["letter","tailor","spa","charity","scroll"].includes(k)||(k==="debt"&&h.debt>0))applyParamCard(h,k);
-      else if(h.cards.length<MAX_CARDS)h.cards.push(k);
-    }
-    }
-  }
+  if(N.type==="yellow")await rewardCards(hi);
 }
 
 // ================= カードを使う =================
 async function useCard(i){
+  if(G.over||G.anim||G.phase==="anim"||marketOpen)return;
   const h=me(),k=h.cards[i],C=CARDS[k];
   if(C.when==="roll"&&G.phase!=="roll")return;
   if(C.when==="passive")return;
   se("card");h.cards.splice(i,1);
   if(k==="express"||k==="limited"){h.extraDice+=k==="limited"?4:2;addLog(()=>(EN?`Played ${C.name}. Roll ${diceCount()+h.extraDice} dice this turn.`:`${C.name}を使った。このターンはサイコロが${diceCount()+h.extraDice}個。`));render();return;}
-  if(k==="jump"){const cs=Object.keys(CITIES);const c=pick(cs);h.pos=CITY_NODE[c];G.sel=c;G.phase="act";addLog(()=>(EN?`Whirlwind took you to ${CITIES[c].name}!`:`ぶっとびカードで${CITIES[c].name}に飛んだ！`));follow(h.pos,true);render();
-    await modal((EN?`<h3>🌀 Whirlwind</h3><p>You landed in ${CITIES[c].name}!</p>`:`<h3>🌀 ぶっとびカード</h3><p>${CITIES[c].name}に飛びました！</p>`));await goalCheck(0);return;}
+  if(k==="jump"){const cs=Object.keys(CITIES).filter(c=>CITY_NODE[c]!==h.pos);const c=pick(cs);h.pos=CITY_NODE[c];G.sel=c;G.phase="act";addLog(()=>(EN?`Whirlwind took you to ${CITIES[c].name}!`:`ぶっとびカードで${CITIES[c].name}に飛んだ！`));follow(h.pos,true);render();
+    await modal((EN?`<h3>🌀 Whirlwind</h3><p>You landed in ${CITIES[c].name}!</p>`:`<h3>🌀 ぶっとびカード</h3><p>${CITIES[c].name}に飛びました！</p>`));await arrive();return;}
   if(k==="cityjump"){G.phase="pickcity";addLog(()=>(EN?"Played a City pass.":"都市飛びカードを使った。"));view.reset();render();return;}
   if(k==="news"){const fut=EVENTS.filter(e=>e.y>G.year&&!G.firedEvents[e.eventId]).slice(0,3+Math.floor(P(h,"know")/25));
     await modal((EN?"<h3>📰 Newspaper</h3>":`<h3>📰 新聞</h3>`)+(fut.length?fut.map(e=>(EN?`<div class="ev"><b>Circa ${e.y} · ${e.t}</b>${e.d}</div>`:`<div class="ev"><b>${e.y}年ごろ　${e.t}</b>${e.d}</div>`)).join(""):(EN?"<p>No news to report.</p>":"<p>めぼしいうわさはなかった。</p>")));render();return;}
@@ -2335,6 +2904,8 @@ async function cpuTurn(hi){
       s=(cand.length||own.length)?2+indF(c)*(1+anchorSum(c)):.5;
     }else s=node.type==="blue"?1:node.type==="yellow"?.6:0;
     if(G.goal)s+=n===CITY_NODE[G.goal]?1000:(G.distance[h.pos]-G.distance[n])*.32;
+    if(node.type==="city")s-=Math.min(3,rentDue(hi,node.city).total/65);
+    if(firstRival(hi,ends[+k].slice(1)))s+=7;
     s+=Math.random()*.6;
     if(s>bs){bs=s;best=n;}
   }
@@ -2354,6 +2925,7 @@ async function cpuTurn(hi){
   const route=()=>h.name+"　"+placeName(path[0])+" → "+placeName(best)+(EN?" (":"（")+N+(EN?" spaces)":"マス）");
   addLog(route);$("turnHint").textContent=route();renderHouses();renderLog();
   await replayWait(G.goal&&best===CITY_NODE[G.goal]?1450:1050);
+  await passBill(hi,path.slice(1));
   await landOn(hi,best);await goalCheck(hi);
   const city=cityAt(best);
   if(city)cpuAct(hi,city);
@@ -2371,7 +2943,7 @@ function cpuAct(hi,city){
     const empty=here.filter(p=>((p.free===hi&&p.lessee==null)||p.lessee===hi)&&!p.b);
     if(empty.length){
       const p=empty[0];
-      let type=indF(p.city)>1.3?"factory":indF(p.city)>1.0?"terrace":"house";
+      let type=CITIES[p.city].local?"cottage":indF(p.city)>1.3?"factory":indF(p.city)>1.0?"terrace":"house";
       if(canBuildType("station",p.city)&&!here.some(q=>q.b==="station")&&Math.random()<.4)type="station";
       if(G.mods.bathSubsidy&&!here.some(q=>q.b==="bath")&&Math.random()<.4)type="bath";
       const bc=buildCost(hi,type,p.city);
@@ -2395,16 +2967,17 @@ function cpuAct(hi,city){
 
 // ================= 年の処理 =================
 async function endYear(){
-  if(G.anim||G.over||G.phase==="anim")return;
+  if(G.anim||G.over||G.phase==="anim"||marketOpen)return;
   if(G.phase==="roll"){const ok=await modal((EN?"<h3>End turn</h3><p>You haven’t rolled yet. End this turn without moving?</p>":"<h3>ターンを終える</h3><p>まだサイコロを振っていません。移動せずにターンを終えますか？</p>"),[{label:(EN?"End turn":"終える"),v:true},{label:(EN?"Back":"戻る"),v:false,ghost:true}]);if(!ok)return;}
   if(G.phase==="move"){if(mvLeft()>0){await modal((EN?"<h3>Keep moving</h3><p>Use all your remaining spaces before ending your turn.</p>":"<h3>まだ移動中です</h3><p>サイコロの目の数だけ進み切ってから、ターンを終えてください。</p>"));return;}const ok=await modal((EN?"<h3>End turn</h3><p>No destination selected. End your turn without moving?</p>":"<h3>ターンを終える</h3><p>まだ移動先を選んでいません。移動せずにターンを終えますか？</p>"),[{label:(EN?"End turn":"終える"),v:true},{label:(EN?"Back":"戻る"),v:false,ghost:true}]);if(!ok)return;}
   G.anim=true;G.phase="anim";
-  const blocked=document.querySelectorAll("main section:nth-of-type(2),#cards,.zoom,#goalBtn,#svg,#houses,.turnbar,#familyStrip");
+  const blocked=document.querySelectorAll("main section:nth-of-type(2),#cards,.zoom,#goalBtn,#svg,#houses,.turnbar,#familyStrip,#tradeBar");
   blocked.forEach(el=>el.inert=true);
   $("btnRoll").disabled=$("btnEnd").disabled=true;
   $("svg").scrollIntoView({block:"center"});
   try{
-    for(let i=1;i<G.houses.length;i++)await cpuTurn(i);
+    await settleBill(0);
+    for(let i=1;i<G.houses.length;i++){await cpuTurn(i);await settleBill(i)}
   }finally{
     spectator=null;G.anim=false;blocked.forEach(el=>el.inert=false);
     follow(me().pos,true);renderMap();
@@ -2424,7 +2997,7 @@ async function endYear(){
     runEvents(G.year,G.year);
   }else G.month+=3;
   if(!me().alive)return finish();
-  G.phase="roll";G.dice=[];G.mv=null;setSeasonTiles(G.year,G.month);follow(me().pos,true);
+  G.lastDeal=null;G.phase="roll";G.dice=[];G.mv=null;setSeasonTiles(G.year,G.month);follow(me().pos,true);
   render();
   if(pendingEvents.length){
     const html=(EN?`<h3>Events of ${G.year}</h3>`:`<h3>${G.year}年の出来事</h3>`)+pendingEvents.map(e=>(EN?`<div class="ev"><b>${e.y} · ${e.t}</b>${e.d}</div>`:`<div class="ev"><b>${e.y}年　${e.t}</b>${e.d}</div>`)).join("");
@@ -2975,6 +3548,11 @@ for(const [kind,name,keys] of [
  ['cheese','チェシャーチーズ','chester'],
  ['pasty','コーニッシュ・パスティ','truro redruth penzance stives falmouth newquay']
 ])for(const key of keys.split(" "))souvenirs[key]={kind,name};
+for(const [i,key] of localKeys.entries()){
+  townArt[key]={kind:["station","timber","farm","hall"][i%4],title:"駅前の商店街"};
+  const [kind,name]=[["bun","焼きたてパン"],["apple","果樹園のりんご"],["cow","牧場のミルク"],["berry","いちごのタルト"]][i%4];
+  souvenirs[key]={kind,name};
+}
 function friendArt(c){
  const {kind:k}=souvenirs[c],ink="#482d32",cream="#fff6d9";
  let b="";
@@ -3034,7 +3612,7 @@ function friendArt(c){
 function placeFriends(occupied,sx,sy,u,pitch){
  const W=view.w/u,H=view.h/u;
  const points=Object.keys(CITIES).map(c=>({c,n:NODES[CITY_NODE[c]]}))
-  .filter(({n})=>inView(n.x,n.y,0))
+  .filter(({n})=>(!n.local||view.w<80)&&inView(n.x,n.y,0))
   .sort((a,b)=>Math.hypot(sx(a.n)-W/2,sy(a.n)-H/2)-Math.hypot(sx(b.n)-W/2,sy(b.n)-H/2));
  let art="";
  for(const {c,n} of points){
@@ -3116,7 +3694,7 @@ function renderMap(){
   // 進める方向・いけるかな
   const opts=G.phase==="move"?nextOptions():[];
   const ends=G.phase==="move"&&G.showReach?reachEnds():{};
-  const col={blue:["#2f6fd6","#1d4fa3","#6ea1ef"],red:["#d8363a","#9f1f24","#f07a7d"],yellow:["#f0b51d","#b9850c","#ffd96b"]};
+  const col={blue:["#2f6fd6","#1d4fa3","#6ea1ef"],red:["#d8363a","#9f1f24","#f07a7d"],yellow:["#ffda15","#b6680a","#fff576"]};
   NODES.forEach((N,i)=>{
     if(N.type==="city"||!inView(N.x,N.y,T*2))return;
     const [c1,c2,c3]=col[N.type];const t=close?T:Math.min(T*.75,3.6);
@@ -3135,6 +3713,7 @@ function renderMap(){
     }else s+=`<g class="sq" data-n="${i}"><rect x="${N.x-t/2}" y="${N.y-t/2+(tilted?t*.19:0)}" width="${t}" height="${t}" rx="${t*.12}" fill="${c2}"/>
       <rect x="${N.x-t/2}" y="${N.y-t/2-t*.1}" width="${t}" height="${t}" rx="${t*.12}" fill="${c1}" stroke="${hl?"#fff200":"#ffffff"}" stroke-width="${hl?u*3:u*1}"/>
       ${close?`<rect x="${N.x-t*.32}" y="${N.y-t*.45}" width="${t*.64}" height="${t*.2}" rx="${t*.08}" fill="${c3}" opacity=".7"/>`:""}</g>`;
+    if(close&&N.type==="yellow")s+=`<g pointer-events="none" transform="translate(${N.x} ${N.y-t*.07}) scale(${t}) rotate(-13)"><rect x="-.25" y="-.36" width=".5" height=".7" rx=".07" fill="#fffde6" stroke="#97420a" stroke-width=".064"/><path d="M0 -.22L.16 0 0 .21-.16 0Z" fill="#d53528"/></g>`;
     if(opts.includes(i))s+=`<circle cx="${N.x}" cy="${N.y-t*.1}" r="${t*.9}" fill="none" stroke="#fff200" stroke-width="${u*3}" pointer-events="none"><animate attributeName="r" values="${t*.6};${t*1.1};${t*.6}" dur="1s" repeatCount="indefinite"/></circle>`;
   });
   // Place scenery in open spaces around the station, using screen pixels.
@@ -3142,6 +3721,7 @@ function renderMap(){
   const sx=n=>(n.x-view.x)/u,sy=n=>(n.y-cy)*pitch/u+view.h/(2*u);
   if(close)for(const [j,n] of NODES.entries()){
     if(!inView(n.x,n.y,80*u))continue;
+    if(n.local)occupied.push([sx(n),sy(n)+15,35,14]);
     const player=G.houses.some(h=>h.alive&&h.pos===j);
     occupied.push([sx(n),sy(n)-(player?9:0),player?32:opts.includes(j)?16:9,player?29:10]);
   }
@@ -3167,7 +3747,18 @@ function renderMap(){
       <rect x="${N.x-t/2}" y="${N.y-t/2-t*.1}" width="${t}" height="${t}" rx="${t*.1}" fill="#ffffff" stroke="${hl?"#fff200":G.sel===c?"#c0392b":"#9a8fb0"}" stroke-width="${hl?u*3:u*1.2}"/>
       <circle cx="${N.x}" cy="${N.y}" r="${t*.29}" fill="${ADJ[i].some(n=>NODES[n].sea)?'#1187a3':'#ba4544'}"/></g>`;
     const name=(ADJ[i].some(n=>NODES[n].sea)?"⚓":"")+C.name.split(EN?" (":"（")[0],label=townArt[c].title;
-    if(close){
+    if(close&&C.local){
+      const hint=rentDue(0,c).total;
+      const fill=hint?"#a63327":G.goal===c?"#b65e10":"#067055";
+      const width=Math.min(111,Math.max(44,name.length*(EN?6:10)+10));
+      s+=`<g transform="translate(${N.x} ${N.y}) scale(${u} ${u/pitch})" data-n="${i}" class="city-node">
+        <title>${name} ${EN?"Local stop":"ローカル駅"}</title>
+        <path d="M-10 7V-4L0 -12 10 -4V7Z" fill="#fffcdd" stroke="${fill}" stroke-width="2"/>
+        <path d="M-11 -3L0 -12 11 -3" stroke="${fill}" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="-3" y="0" width="6" height="7" fill="${fill}"/>
+        <g pointer-events="${G.phase==="move"?"none":"visiblePainted"}"><rect x="${-width/2}" y="10" width="${width}" height="15" rx="5" fill="${fill}" stroke="#fff4c6"/>
+        <text y="21" text-anchor="middle" style="fill:white;stroke:none" font-size="10" font-weight="800" ${name.length>(EN?16:10)?'textLength="100" lengthAdjust="spacingAndGlyphs"':''}>${name}</text></g></g>`;
+    }else if(close){
       const [dx,dy]=scenicSpot(N),scale=view.w<165?.94:.72;
       const width=Math.max(54,Math.min(134,name.length*(EN?8:12)+14));
 
@@ -3208,6 +3799,7 @@ function renderMap(){
       `<animateTransform attributeName="transform" type="translate" from="${prev.x-x} ${prev.y-y}" to="0 0" dur="${h.glide}ms" begin="indefinite" fill="freeze"/>`:"";
     h.moving=false;
     s+=`<g pointer-events="none">${glide}<g transform="translate(${x} ${y}) scale(${z} ${z/pitch})"><title>${fleet[kind]}</title>${kind===0?coach(h,pitch):miniature(kind,h.color)}`;
+    if(G.bill?.hi===i)s+=`<g transform="translate(11 -57)" pointer-events="none"><circle cx="17" cy="17" r="18" fill="#fff0ad" stroke="#56275a" stroke-width="2"/>${billArt(34)}</g>`;
     if(big)s+='<path d="M-7 9L0 3L7 9" fill="'+h.color+'" stroke="white" stroke-width="2"/><text y="22" font-size="12" font-weight="900" text-anchor="middle" fill="'+h.color+'" stroke="white" stroke-width="3" paint-order="stroke">'+(spectator?h.name:(EN?"You":"あなた"))+'</text>';
 
 
@@ -3281,7 +3873,7 @@ function initMapEvents(){
     if(drag&&!moved){
       const t=ev.target.closest&&ev.target.closest("[data-n]");
       if(t&&svg.contains(t)){const n=+t.dataset.n;
-        if(G.phase==="pickcity"&&NODES[n].type==="city"){me().pos=n;G.sel=NODES[n].city;G.phase="act";addLog(()=>(EN?`Your City pass took you to ${CITIES[NODES[n].city].name}.`:`都市飛びカードで${CITIES[NODES[n].city].name}に飛んだ。`));follow(n,true);render();void goalCheck(0);}
+        if(G.phase==="pickcity"&&NODES[n].type==="city"){if(n===me().pos){drag=null;return}me().pos=n;G.sel=NODES[n].city;G.phase="act";addLog(()=>(EN?`Your City pass took you to ${CITIES[NODES[n].city].name}.`:`都市飛びカードで${CITIES[NODES[n].city].name}に飛んだ。`));follow(n,true);void arrive();}
         else if(G.phase==="move"&&nextOptions().includes(n))stepTo(n);
         else if(G.phase==="move"&&G.showReach&&reachEnds()[n])moveTo(n);
         else if(NODES[n].type==="city"){G.sel=NODES[n].city;render();}
@@ -3290,7 +3882,7 @@ function initMapEvents(){
     drag=null;});
   // 矢印キーで進む方向を選ぶ（Backspaceで1マスもどる）
   window.addEventListener("keydown",ev=>{
-    if(G.phase!=="move"||$("modalRoot").innerHTML)return;
+    if(!G||G.anim||G.phase!=="move"||$("modalRoot").innerHTML)return;
     if(ev.key==="Backspace"){ev.preventDefault();stepBack();return;}
     const v={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[ev.key];if(!v)return;ev.preventDefault();
     const cur=NODES[me().pos];let best=null,bd=.3;
@@ -3314,15 +3906,15 @@ function render(){
   $("hSeason").textContent=seasonName()+(redSeason(G.month)?(EN?" 🔴 More red":" 🔴 赤多め"):(EN?" 🔵 More blue":" 🔵 青多め"));
   renderCards();
   $("hRate").textContent=(G.mods.rate*100).toFixed(0)+"%";$("hCash").textContent=fmt(h.cash);$("hWorth").textContent=fmt(worth(0));
-  renderFamily();renderMap();renderCity();renderHouses();renderMine();renderLog();
+  renderFamily();renderBill();renderTrade();renderMap();renderCity();renderHouses();renderMine();renderLog();
   $("btnRoll").disabled=G.phase!=="roll"||G.over;
-  $("btnEnd").disabled=G.over||G.anim;
+  $("btnEnd").disabled=G.over||G.anim||G.phase==="anim"||G.phase==="pickcity";
   const faces=["","⚀","⚁","⚂","⚃","⚄","⚅"];
   $("dice").textContent=G.dice.length?G.dice.map(d=>faces[d]).join("")+" = "+G.dice.reduce((a,b)=>a+b,0):"";
   $("turnHint").textContent=G.over?(EN?"Game over":"ゲーム終了"):G.phase==="roll"?(EN?`Roll ${diceCount()+me().extraDice} dice and move the full total. Season: ${seasonName()}.`:`サイコロを${diceCount()+me().extraDice}個振って、出た目の数だけマスを進みます（季節：${seasonName()}）。`):
     G.phase==="move"?(EN?`${mvLeft()} left. Tap the next glowing space or use the arrow keys. Select “In reach” to see all possible stops.`:`あと${mvLeft()}マス。黄色く光る隣のマスをクリック（または矢印キー）して進みます。「いけるかな」で止まれるマスが見えます。`):
     G.phase==="anim"?(EN?"Moving…":"移動中……"):G.phase==="pickcity"?(EN?"City pass: tap your chosen town on the map.":"都市飛びカード：地図で飛びたい都市をクリックしてください。"):
-    cityAt(h.pos)?(EN?`You’re in ${CITIES[cityAt(h.pos)].name}. Buy, sell or build, then select “End turn”.`:`${CITIES[cityAt(h.pos)].name}にいます。この都市の区画を売買・建設できます。終わったら「ターンを終える」。`):(EN?`You’re on the ${placeName(h.pos)}. You can only trade in towns. Select “End turn”.`:`${placeName(h.pos)}にいます。都市ではないので売買はできません。「ターンを終える」で次へ。`);
+    cityAt(h.pos)?(EN?`You’re in ${CITIES[cityAt(h.pos)].name}. Buy, sell or build, then select “End turn”.`:`${CITIES[cityAt(h.pos)].name}にいます。この都市の区画を売買・建設できます。終わったら「ターンを終える」。`):(EN?`You’re on the ${placeName(h.pos)}. Trade at a town or a local stop. Select “End turn”.`:`${placeName(h.pos)}にいます。都市かローカル駅で物件を買えます。「ターンを終える」で次へ。`);
 }
 function ownerLabel(p){
   const nm=x=>typeof x==="number"?`<span style="color:${G.houses[x].color};font-weight:700">${G.houses[x].name}</span>`:x==="college"?(EN?"College":"カレッジ"):x==="estate"?(EN?"Estate":"大地主"):x==="crown"?(EN?"👑 Crown Estate":"👑王室（クラウン・エステート）"):x==="tenant"?(EN?"Tenant":"借り手"):"";
@@ -3334,7 +3926,11 @@ function ownerLabel(p){
 }
 function renderCity(){
   const c=G.sel||cityAt(me().pos)||"london";const C=CITIES[c];
-  const here=cityAt(me().pos)===c&&G.phase==="act"&&!G.over;
+  const here=tradeHere(c);
+  if(marketOpen){
+    $("marketTitle").textContent=EN?"🏠 "+C.name+" · Property":"🏠 "+C.name+"　物件売買";
+    $("closeShop").textContent=EN?"Back to map":"地図に戻る";
+  }
   let html=(EN?`<div class="postcard"><svg viewBox="-36 -61 72 70" width="86" height="82" aria-hidden="true">${landmark(c)}</svg><div><h2>${C.name}</h2><b>${townArt[c].title}</b>  ${factoryIcon(c)} ${uniOpen(c)?"🎓":""}</div></div><div class="souvenir"><svg width="56" height="52" viewBox="-26 -26 52 46">${friendArt(c)}</svg><div><small>Local favourite</small><br><b>${souvenirs[c].name}</b></div></div><div class="city-head"><span class="ind">Industry: <b>${IND[c].name}</b> (market ×${indF(c).toFixed(2)}) · Local boost +${Math.round(anchorSum(c)*100)}% · Rail: ${C.rail>3000?"None":G.year>=C.rail?"Open":C.rail+""}</span></div>`:`<div class="postcard"><svg viewBox="-36 -61 72 70" width="86" height="82" aria-hidden="true">${landmark(c)}</svg><div><h2>${C.name}</h2><b>${townArt[c].title}</b>　${factoryIcon(c)} ${uniOpen(c)?"🎓":""}</div></div><div class="souvenir"><svg width="56" height="52" viewBox="-26 -26 52 46">${friendArt(c)}</svg><div><small>ご当地キャラクター</small><br><b>${souvenirs[c].name}</b></div></div><div class="city-head"><span class="ind">地場産業：<b>${IND[c].name}</b>（景気 ${indF(c).toFixed(2)}）・波及効果 +${Math.round(anchorSum(c)*100)}%・鉄道 ${C.rail>3000?"なし":G.year>=C.rail?"開通":C.rail+"年〜"}</span></div>`);
   if(C.uni)html+=(EN?`<div class="hint">🎓 ${C.uni} · ${uniOpen(c)?"The university supports land values and cannot be bought. ":`${C.uniY} (opening year). `}${(c==="oxford"||c==="cambridge")?"Colleges offer 99-year leases only.":""}</div>`:`<div class="hint">🎓 ${C.uni}：${uniOpen(c)?"大学が周りの地価を支えている（買えない核施設）。":`${C.uniY}年に誕生予定（この試作版の時代より後のものもあります）。`}${(c==="oxford"||c==="cambridge")?"カレッジは土地を売らず、99年リースで貸すだけ。":""}</div>`);
   if(c==="bath")html+=(EN?`<div class="hint">♨️ Roman baths boost local values. ${G.year<1820?"The fashionable place to see and be seen.":"Fashion is shifting to the coast."}</div>`:`<div class="hint">♨️ ローマ時代からの温泉（核施設）。${G.year<1820?"上流階級の社交場として大にぎわい。":"保養地の人気はブライトンなど海辺へ移りつつある。"}</div>`);
@@ -3377,31 +3973,30 @@ function renderCity(){
     bushmills:(EN?"🥃 A town famous for Irish whiskey, with a distilling licence traced to 1608.":"🥃 1608年に蒸溜の許可が出たと伝わる、アイリッシュ・ウイスキーの町。"),
     portsmouth:(EN?"⚓ A Royal Navy base. War brings work, while peace means fewer orders.":"⚓ イギリス海軍の母港。戦争の時代は景気が良いが、平和になると仕事が減る。")};
   if(NOTE[c])html+=`<div class="hint">${NOTE[c]}</div>`;
-  if(!here)html+=(EN?`<div class="hint">${G.phase==="act"?"You can only trade in the town you occupy.":"Land in a town to buy, sell and build."}</div>`:`<div class="hint">${G.phase==="act"?"ここは今いる都市ではないので、見るだけです。":"移動して都市に止まると、その都市で売買・建設ができます。"}</div>`);
+  html=shopIntro(c,here)+html;
   if(here&&uniOpen(c)){
     html+=(EN?`<div class="row turnbar"><button id="bStudy" ${me().cash<200||me().studied===G.year||P(me(),"know")>=100?"disabled":""}>🎓 Study for £200 (+15 Knowledge)</button></div>`:`<div class="row turnbar"><button id="bStudy" ${me().cash<200||me().studied===G.year||P(me(),"know")>=100?"disabled":""}>🎓 大学で学ぶ £200（知識+15）</button></div>`);
   }
   html+=`<div class="plots">`;
-  for(const p of G.plots.filter(p=>p.city===c)){
+  const priority=p=>G.lastDeal===p.id?-1:manager(p)===0&&!p.b?0:canBuyAny(p)?(p.b?1:2):manager(p)===0?3:4;
+  const list=G.plots.filter(p=>p.city===c).sort((a,b)=>priority(a)-priority(b)||(canBuyAny(a)&&canBuyAny(b)?priceFor(0,a)-priceFor(0,b):a.k-b.k));
+  for(const p of list){
     const mine=(p.free===0&&p.lessee==null)||p.lessee===0;
     const icon=p.b?(p.b==="factory"?factoryIcon(c):BTYPES[p.b].icon):"🌱";
-    const bname=p.b?(p.b==="factory"?factoryName(c):BTYPES[p.b].name):(EN?"Vacant land":"空き地");
+
     html+=(EN?`<div class="plot ${mine||p.free===0?"mine":""}"><div class="iso">${icon}</div>
-      <div class="nm">${bname}</div>
-      <div class="val">Value ${fmt(plotTotal(p))}${p.b?` · Annual income ${fmt(rentOf(p))}`:""}</div>
+      <div class="nm">${plotLabel(p)}</div>
+      <div class="val">Value ${fmt(plotTotal(p))}</div>${plotIncome(p,mine)}
       <div class="own">${ownerLabel(p)}${p.trust?' <span class="badge">🔒 In trust</span>':""}</div><div class="acts">`:`<div class="plot ${mine||p.free===0?"mine":""}"><div class="iso">${icon}</div>
-      <div class="nm">${bname}</div>
-      <div class="val">評価 ${fmt(plotTotal(p))}${p.b?` ・年収 ${fmt(rentOf(p))}`:""}</div>
+      <div class="nm">${plotLabel(p)}</div>
+      <div class="val">評価 ${fmt(plotTotal(p))}</div>${plotIncome(p,mine)}
       <div class="own">${ownerLabel(p)}${p.trust?' <span class="badge">🔒トラスト</span>':""}</div><div class="acts">`);
 
 
 
     if(here){
-      if(canBuyAny(p)){const pr=priceFor(0,p);html+=(EN?`<button data-a="buy" data-p="${p.id}" ${me().cash<pr?"disabled":""}>${p.free===null?"Buy":"Buy lease"} ${fmt(pr)}</button>`:`<button data-a="buy" data-p="${p.id}" ${me().cash<pr?"disabled":""}>${p.free===null?"買う":"リースを買う"} ${fmt(pr)}</button>`);}
-      if(mine&&!p.b){
-        for(const t in BTYPES){if(!canBuildType(t,c))continue;const bc=buildCost(0,t,c);
-          html+=`<button data-a="build" data-t="${t}" data-p="${p.id}" ${me().cash<bc?"disabled":""}>${t==="factory"?factoryName(c):BTYPES[t].name} ${fmt(bc)}</button>`;}
-      }
+      if(canBuyAny(p))html+=buyButton(p);
+      if(mine&&!p.b)html+=buildingButtons(p);
       if(mine&&!p.trust){const fee=plotTotal(p)*.05+50;html+=(EN?`<button class="ghost" data-a="trust" data-p="${p.id}" ${me().cash<fee?"disabled":""}>Set up trust ${fmt(fee)}</button>`:`<button class="ghost" data-a="trust" data-p="${p.id}" ${me().cash<fee?"disabled":""}>トラストに入れる ${fmt(fee)}</button>`);}
       if(p.free===0&&p.lessee==null&&!p.trust){
         html+=(EN?`<button class="ghost" data-a="sell" data-p="${p.id}" >Sell ${fmt(plotTotal(p)*.9)}</button>`:`<button class="ghost" data-a="sell" data-p="${p.id}" >売る ${fmt(plotTotal(p)*.9)}</button>`);
@@ -3413,6 +4008,8 @@ function renderCity(){
   }
   html+=`</div>`;
   $("cityPanel").innerHTML=html;
+  $("cityPanel").querySelector(".shopInfo").onclick=explainTrade;
+  if(!marketOpen&&here)$("browseHere").onclick=openMarket;
   if($("bStudy"))$("bStudy").onclick=()=>{const h=me();h.cash-=200;h.head.params.know=clampP(h.head.params.know+15);h.studied=G.year;
     if(Math.random()<.25){const s=learnSkill(h.head);if(s)addLog(()=>(EN?`You learnt a new skill at university: ${SKILLS[s].name}.`:`大学で学ぶうちに、特別なスキル「${SKILLS[s].name}」を身につけた。`));}
     addLog(()=>(EN?`${h.head.name} studied in ${CITIES[c].name}. Knowledge +15 (now ${h.head.params.know}).`:`${h.head.name}は${CITIES[c].name}の大学で学び、知識が15上がった（知識 ${h.head.params.know}）。`));render();};
@@ -3420,8 +4017,19 @@ function renderCity(){
 }
 async function act(a,pid,t){
   const p=G.plots[pid];
-  if(a==="buy"){const lh=p.free!==null;if(lh)buyLeasehold(0,p);else buyFree(0,p);addLog(()=>(EN?`${me().name} acquired ${lh?"a lease":"land"} in ${CITIES[p.city].name}.`:`${me().name}が${CITIES[p.city].name}の${lh?"リース":"土地"}を手に入れた。`));}
-  if(a==="build"){build(0,p,t);addLog(()=>(EN?`${me().name} built in ${CITIES[p.city].name}: ${t==="factory"?factoryName(p.city):BTYPES[t].name}.`:`${me().name}が${CITIES[p.city].name}に${t==="factory"?factoryName(p.city):BTYPES[t].name}を建てた。`));}
+  if(!p||!tradeHere(p.city)||G.sel!==p.city)return;
+  const own=manager(p)===0;
+  if(a==="buy"){
+    if(!canBuyAny(p)||!await dealConfirm(p,null)||!canBuyAny(p)||!tradeHere(p.city))return;
+    const lease=p.free!==null,price=priceFor(0,p);
+    if(!(lease?buyLeasehold(0,p):buyFree(0,p)))return;
+    se("stop");
+    addLog(()=>EN?`Bought ${plotLabel(p)} in ${CITIES[p.city].name} for ${fmt(price)}.${lease?" Leasehold.":""}`:`${CITIES[p.city].name}の${plotLabel(p)}${lease?"のリース":""}を${fmt(price)}で購入した。`);
+  }else if(!own||p.trust&&a!=="build")return;
+  if(a==="build"){
+    if(p.b||!BTYPES[t]||!canBuildType(t,p.city)||!await dealConfirm(p,t)||p.b||!tradeHere(p.city)||!build(0,p,t))return;
+    se("stop");addLog(()=>EN?`Built ${plotLabel(p)} in ${CITIES[p.city].name}.`:`${CITIES[p.city].name}の${plotLabel(p)}を建てた。`);
+  }
   if(a==="sell"){const v=plotTotal(p)*.9;sellFree(0,p);addLog(()=>(EN?`${me().name} sold land in ${CITIES[p.city].name} for ${fmt(v)}.`:`${me().name}が${CITIES[p.city].name}の土地を${fmt(v)}で売った。`));}
   if(a==="lease"){
     const ok=await modal((EN?`<h3>Sell a 99-year lease</h3><p>Keep the freehold and receive ${fmt(plotTotal(p)*.8)} now, plus about ${fmt(landValue(p)*.02)} in ground rent each year. The tenant takes the rent until ${G.year+99}, when the property returns to you.</p>`:`<h3>99年リースで売る</h3><p>土地（フリーホールド）は持ったまま、99年間使う権利を借り手に売ります。いま${fmt(plotTotal(p)*.8)}が入り、毎年少しの地代（約${fmt(landValue(p)*.02)}）を受け取れます。家賃収入はなくなりますが、${G.year+99}年に満期になると建物ごと戻ってきます。</p>`),[{label:(EN?"Sell":"売る"),v:true},{label:(EN?"Cancel":"やめる"),v:false,ghost:true}]);
@@ -3433,7 +4041,9 @@ async function act(a,pid,t){
     if(ok){me().cash-=fee;p.trust=true;addLog(()=>(EN?`${me().name} placed a plot in ${CITIES[p.city].name} in trust for ${fmt(fee)}.`:`${me().name}が${CITIES[p.city].name}の区画をトラストに入れた（手数料${fmt(fee)}）。`));}
   }
   if(a==="selllh"){const v=valueFor(p,0)*.9;sellLeasehold(0,p);addLog(()=>(EN?`${me().name} sold a lease for ${fmt(v)}.`:`${me().name}がリースを${fmt(v)}で売った。`));}
+  G.lastDeal=a==="buy"||a==="build"?p.id:null;
   render();
+  if(marketOpen&&(a==="buy"||a==="build"))$("marketBody").scrollTop=0;
 }
 function renderHouses(){
   $("houses").innerHTML=(EN?`<div class="house" style="border-color:var(--gold);grid-column:1/-1"><div class="hn" style="color:var(--gold)">👑 Royal history${me().bg==="royal"?"  · You play a fictional royal family":""}</div>
@@ -3517,7 +4127,7 @@ function renderMine(){
 }
 function renderCards(){
   const h=me();
-  $("cards").innerHTML=(EN?`<b>Cards (${h.cards.length}/${MAX_CARDS})</b> `:`<b>カード（${h.cards.length}/${MAX_CARDS}）</b> `)+(h.cards.length?h.cards.map((k,i)=>{const C=CARDS[k];const ok=!G.over&&C.when!=="passive"&&(C.when!=="roll"||G.phase==="roll");
+  $("cards").innerHTML=(EN?`<b>Cards (${h.cards.length}/${MAX_CARDS})</b> `:`<b>カード（${h.cards.length}/${MAX_CARDS}）</b> `)+(h.cards.length?h.cards.map((k,i)=>{const C=CARDS[k];const ok=!G.over&&!G.anim&&G.phase!=="anim"&&C.when!=="passive"&&(C.when!=="roll"||G.phase==="roll");
     return `<button class="ghost" data-card="${i}" title="${C.desc}" style="padding:3px 7px;font-size:12px;margin:2px" ${ok?"":"disabled"}>${C.icon}${C.name}</button>`;}).join(""):(EN?"<span class=\"hint\">Land on a yellow space to draw a card.</span>":'<span class="hint">黄色マス（カード駅）に止まるともらえます。</span>'))+
     (h.extraDice?(EN?`<div class="hint">Extra dice next roll: +${h.extraDice}</div>`:`<div class="hint">次のサイコロ +${h.extraDice}個</div>`):"")+(EN?"<div class=\"hint\">Play travel cards before rolling. 🤫 Cover-up works automatically.</div>":`<div class="hint">移動系のカードはサイコロを振る前に使います。🤫もみ消しカードは持っているだけで効きます。</div>`);
   $("cards").querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>useCard(+b.dataset.card));
@@ -3615,7 +4225,7 @@ async function start(retain=null,finishYear=END){
     if(choice===null||$("goTrip").disabled)return;
     $("goTrip").disabled=true;
     END=+$("until").value;root.innerHTML="";newGame(choice);
-    await modal((EN?"<h3>How to play</h3><p>All founders start at 17, single and childless. From 18, choose a spouse under <b>View proposals</b>. Poor health shortens your life. Rest to recover.</p><p>💍 If the head dies unmarried or without a living child, it’s game over. Adult children can marry and have children before they inherit.</p><p>🏆 Keep the family line alive to the final turn. The surviving family with the highest positive net worth wins.</p><p>Each year has four turns: January, April, July and October. Of the red and blue spaces, about 60% are red in January and October and blue in April and July.</p><p>🎡 Be first to land exactly on the chosen town and win a prize!</p><p>🎲 Roll and follow the yellow arrows for the shortest route.</p><p>🏘️ Buy land and build in town to earn rent. </p><details><summary>Travel, property and succession</summary><p>Tap the destination banner to find the town. Multiple yellow arrows indicate equally short routes.</p><p>① Move the full total of the dice. Choose glowing spaces on the map. You get more dice as transport improves.</p><p>② Blue spaces bring money or better traits. Red ones cost money or traits and may lead to scandal. Yellow card stops stay fixed. Look for express, whirlwind, newspaper and cover-up cards.</p><p>③ In town, buy land, build or sell 99-year leases. Universities 🎓 support land values. Pay to study there and improve Knowledge.</p><p>④ End your turn to collect rent and watch rival families move.</p><p>⑤ Your head has eight traits: willpower, charm, health, business, craft, judgement, knowledge and credit. Lifespans range from 20 to 100. Good health helps. Choose an heir from your children. Traits, cash and land normally halve, and skills disappear. Keep one full trait or one skill. Blue spaces may teach a new skill. Without an heir your game ends. High charm and low willpower increase the risk of an affair.</p><p>Zoom with the wheel or +/− and drag to pan. London is enlarged on this map.</p></details>":`<h3>旅のしおり</h3><p>全家が17歳、未婚・子どもなしで出発。18歳から<b>「縁談を見る」</b>で結婚できます。健康が低いと早く亡くなるので、静養も忘れずに。</p><p>💍 当主が亡くなったとき、未婚か、存命の子どもがいなければ<b>一家断絶でゲームオーバー</b>。成人した子どもは家を継ぐ前にも結婚し、子どもを持つことがあります。</p><p>🏆 最終ターンまで家系を残し、<b>純資産（現金＋不動産−借金）</b>がプラスで最も多い家が優勝！</p><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏘️ 町に止まったら土地を買い、建物を建てて家賃を増やしましょう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
+    await modal((EN?"<h3>How to play</h3><p>All founders start at 17, single and childless. From 18, choose a spouse under <b>View proposals</b>. Poor health shortens your life. Rest to recover.</p><p>💍 If the head dies unmarried or without a living child, it’s game over. Adult children can marry and have children before they inherit.</p><p>🏆 Keep the family line alive to the final turn. The surviving family with the highest positive net worth wins.</p><p>Each year has four turns: January, April, July and October. Of the red and blue spaces, about 60% are red in January and October and blue in April and July.</p><p>🎡 Be first to land exactly on the chosen town and win a prize!</p><p>🎲 Roll and follow the yellow arrows for the shortest route.</p><p>🏠 Buy property before rolling in your starting town or land on a town or a local stop. Select “Reachable stops” to move there. When a rival lands on your property, you collect extra rent.</p><p>🟨 Card stops award random cards. Below £300, Sir Bill might join you. Pass a rival to hand him over!</p><details><summary>Travel, property and succession</summary><p>Tap the destination banner to find the town. Multiple yellow arrows indicate equally short routes.</p><p>① Move the full total of the dice. Choose glowing spaces on the map. You get more dice as transport improves.</p><p>② Blue spaces bring money or better traits. Red ones cost money or traits and may lead to scandal. Yellow card stops stay fixed. Look for express, whirlwind, newspaper and cover-up cards.</p><p>③ In town, buy land, build or sell 99-year leases. Universities 🎓 support land values. Pay to study there and improve Knowledge.</p><p>④ End your turn to collect rent and watch rival families move.</p><p>⑤ Your head has eight traits: willpower, charm, health, business, craft, judgement, knowledge and credit. Lifespans range from 20 to 100. Good health helps. Choose an heir from your children. Traits, cash and land normally halve, and skills disappear. Keep one full trait or one skill. Blue spaces may teach a new skill. Without an heir your game ends. High charm and low willpower increase the risk of an affair.</p><p>Zoom with the wheel or +/− and drag to pan. London is enlarged on this map.</p></details>":`<h3>旅のしおり</h3><p>全家が17歳、未婚・子どもなしで出発。18歳から<b>「縁談を見る」</b>で結婚できます。健康が低いと早く亡くなるので、静養も忘れずに。</p><p>💍 当主が亡くなったとき、未婚か、存命の子どもがいなければ<b>一家断絶でゲームオーバー</b>。成人した子どもは家を継ぐ前にも結婚し、子どもを持つことがあります。</p><p>🏆 最終ターンまで家系を残し、<b>純資産（現金＋不動産−借金）</b>がプラスで最も多い家が優勝！</p><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏠 出発前の都市でも物件を買えます。サイコロを振ったら「止まれる駅」で都市やローカル駅を選びましょう。他家が止まると追加の家賃が入ります。 </p><p>🟨 黄色マスはカード抽選。所持金が£300未満になるとツケトリ卿が来るかも！ 他家のコマを通って押しつけよう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
      <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。1月・10月は赤が多く、4月・7月は青が多くなります。黄色の位置は変わりません。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
      <p>③ 都市に止まると、土地を買う・建物を建てる・99年リースで売る、などができます。🎓の付いた都市には大学があり、地価が支えられています。</p>
      <p>④「ターンを終える」で家賃や地代が入り、ほかの家も動きます。</p>
@@ -3650,7 +4260,7 @@ function gameTitle(){return EN?"Landlords & Legacies":"英国すごろく 代々
 const seasonName=()=>EN?["Winter","Spring","Summer","Autumn"][G.month/3]:seasonOf();
 function paintLanguage(){
   document.documentElement.lang=EN?"en-GB":"ja";
-  document.title=gameTitle()+" — v2.4";
+  document.title=gameTitle()+" — v2.5";
   document.querySelector("header h1").textContent=gameTitle();
   $("inGameLang").innerHTML=languageBar();
   document.querySelectorAll("[data-ui]").forEach(el=>{el.textContent=EN?el.dataset.en:el.dataset.ui});
@@ -3669,7 +4279,7 @@ function initLanguage(){
   paintLanguage();
   $("inGameLang").onclick=ev=>{
     const code=ev.target.dataset.lang;
-    if(!code||!G||G.anim||G.phase==="anim"||$("modalRoot").childElementCount||$("toss").open)return;
+    if(!code||!G||marketOpen||G.anim||G.phase==="anim"||$("modalRoot").childElementCount||$("toss").open)return;
     setLang(code);
     $("currentFace").dataset.id="";
     render();
@@ -3681,6 +4291,7 @@ $("btnRoll").onclick=rollDice;
 $("btnEnd").onclick=endYear;
 initLanguage();
 initMapEvents();
+initMarket();
 start();
 
 </script>
