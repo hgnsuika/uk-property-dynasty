@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="theme-color" content="#102f4d"><meta name="description" content="英国を駆ける鉄道すごろく。家族や友達、CPUと特急対決。物件を集める旅と、1770年から始まる大家の物語。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国すごろく 代々大家！ — v3.1</title>
+<title>英国すごろく 代々大家！ — v3.2</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -1058,6 +1058,134 @@ body[data-mode=dynasty] header{gap:3px 7px}body[data-mode=dynasty] header .stat,
 @media(min-width:366px) and (max-width:425px){.castResult .face,.castResult .unknownFace{width:28px;height:28px}.castResult{font-size:11.5px}}
 @media(max-width:370px){.castResult .littleDie{display:grid;position:absolute;right:4px;top:5px;width:13px;height:13px;border-radius:3px}.castResult{position:relative}.castResult small{padding-right:15px}}
 
+/* Mist and the goal payout */
+.mistSprite,.prizeCup{vertical-align:middle;flex:none;display:inline-block;overflow:visible;pointer-events:none;line-height:1}
+.mistSprite{filter:drop-shadow(0 1.5px 1px #20153c3b)}
+#mapMist .mistSprite{filter:drop-shadow(1px 2px 3px #260659)}
+#map svg.mistSprite{background:none;display:inline-block;margin:0;width:44px;height:44px;max-height:44px;aspect-ratio:1;overflow:visible;cursor:default;border-radius:0}
+.mistEye,.mistBody,.mistAura,.mistHand{transform-origin:center;transform-box:fill-box}
+@keyframes mistFloat{0%,100%{transform:translateY(-3px) rotate(-3deg)}50%{transform:translateY(3px) rotate(3deg)}}
+@keyframes mistTwinkle{0%,100%{opacity:.8;transform:scale(.96)}45%{opacity:1;transform:scale(1.07)}}
+@keyframes mistBlink{0%,88%,94%,100%{transform:scaleY(1)}91%{transform:scaleY(.08)}}
+@keyframes mistDance{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}}
+@keyframes mistCircle{to{stroke-dashoffset:-84}}
+@keyframes cupReveal{0%{transform:translateY(-12px) rotate(-13deg) scale(.74)}70%{transform:translateY(1px) rotate(7deg) scale(1.1)}100%{transform:none}}
+@keyframes popAward{0%{transform:scale(.8);opacity:.4}74%{transform:scale(1.09)}100%{transform:none;opacity:1}}
+@keyframes flickerCoin{0%{transform:translate(-70px) skewX(-28deg)}55%,100%{transform:translate(670px) skewX(-28deg)}}
+@keyframes arriveMist{0%{transform:translate(33px,-12px) scale(.72);opacity:0}64%{transform:translate(-3px,1px) scale(1.1);opacity:1}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.quiet) .mistBody{animation:mistFloat 2.6s ease-in-out infinite}
+ body:not(.quiet) .mistAura{animation:mistTwinkle 1.2s ease-in-out infinite}
+ body:not(.quiet) .mistEye{animation:mistBlink 4.9s linear infinite}
+ body:not(.quiet) .prank .mistHand{animation:mistDance .38s ease-in-out infinite}
+ body:not(.quiet) .mistRing{animation:mistCircle 5s linear infinite}
+ body:not(.quiet) .spiritTether{animation:mistCircle 3.8s linear infinite}
+ body:not(.quiet) .mistTicket .mistSprite,body:not(.quiet) .prankCard .mistSprite{animation:arriveMist .57s cubic-bezier(.2,.77,.23,1) both}
+ body:not(.quiet) .prizeCup{animation:cupReveal .52s ease-out}
+ body:not(.quiet) .payTop strong{animation:popAward .5s .12s both}
+ body:not(.quiet) .goldPayment:after{animation:flickerCoin 2.7s .37s 2 both}
+}
+.goldPayment{position:relative;isolation:isolate;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#fffad1,#ffd766 70%,#f3a239);color:#673013;padding:10px 12px 0;margin-bottom:10px;border:2px solid #d99321;box-shadow:inset 0 0 0 2px #fff5b9,0 2px #bd742741}
+.goldPayment:before{content:"";position:absolute;inset:-300%;background:repeating-conic-gradient(at 47% 48%,#fff8c474 0deg 6deg,transparent 6deg 15deg);pointer-events:none;z-index:-1}
+.goldPayment:after{content:"";position:absolute;top:0;bottom:0;left:0;width:36px;background:#fffdeb45;transform:translateX(-100px);pointer-events:none}
+.payTop{display:flex;align-items:center;justify-content:center;gap:15px;padding:1px 3px 9px;text-align:center}
+.payTop>div{display:flex;align-items:center;flex-direction:column;line-height:1.22;min-width:0;overflow-wrap:anywhere}
+.payTop small{font-size:15px;font-weight:830}
+#railSheet .payTop strong{color:#a23112;font-size:clamp(31px,7vw,42px);font-weight:950;text-shadow:0 2px #fff5b1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.payMath{border-top:1px dashed #b77b34;margin:0 -11px;padding:7px;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:3px 12px;line-height:1.45;background:#fff8dbad;font-size:13px}
+.payMath b{color:#7b3810;font-size:15px}
+.payMath span:nth-child(n+2){color:#902903;font-weight:800}
+.payMath span:nth-child(n+2) b{color:#fff;background:#af3514;border-radius:12px;padding:1px 7px;display:inline-block;font-size:14px}
+.mistTicket,.mistIntroduction,.mistCard,.prankCost,.bonusTotal,.booToast,.mistTips{display:flex;align-items:center;gap:12px;line-height:1.48}
+.mistTicket,.mistIntroduction,.mistCard{background:linear-gradient(118deg,#33235f,#61367e);border-radius:14px;color:#fff8ee;padding:9px 13px;border:1px solid #35245b;box-shadow:inset 0 0 0 2px #976bbc6b;margin:9px 0 12px;font-size:13px;overflow-wrap:anywhere}
+.mistTicket b,.mistCard strong{display:block;color:#ffe487;font-size:16px}
+.mistTicket b,.mistTicket span{text-wrap:pretty}
+.mistTicket small{color:#eee7fd;font-size:12px}
+.mistIntroduction{background:#f4ecff;border-color:#d7c5f3;box-shadow:none;color:#432264;margin:5px 0 12px;gap:10px;padding:8px 10px}
+#railSheet .mistCard{margin:0 0 12px;gap:18px;padding-block:15px}
+#railSheet .mistCard p{margin:5px 0 0}
+.mistTips{flex-direction:column;gap:6px;align-items:flex-start;font-size:14px;line-height:1.65;margin:0 2px 10px}
+.mistTips b{color:#502173}
+.mistRivals em{display:block;font-size:12px;color:#692995;font-style:normal;margin:2px 0 0}
+#railSheet .passScreen .mistIntroduction{max-width:335px;margin:12px auto 16px;text-align:left}
+.mistRivals{display:grid;gap:8px;margin:10px 0}
+#railSheet .mistRivals .soft{display:flex;gap:13px;text-align:left;padding:10px 13px}
+.mistRivals span:not(.face){flex:1;min-width:0;overflow-wrap:anywhere}
+.mistRivals small{display:block;color:#4a6274;margin-top:3px}
+#railSheet .ghostLink{grid-column:1/-1;background:#f1eaff;color:#482475;border-color:#dbc7eb;padding:5px}
+#railSheet .bonusTotal{justify-content:center;font-size:13px;color:#724819;background:#fff4c3;border:1px solid #dfca84;padding:5px 9px;border-radius:12px;margin-bottom:11px}
+.booToast{justify-content:center;gap:7px;font-size:14px;text-align:left;max-width:90vw}
+#railNotice:has(.booToast){background:#342054f7;border-color:#e2ccff;padding:8px 14px;pointer-events:none}
+#railSheet.trick{max-width:435px;border-color:#bd8cfc}
+#railSheet.trick .sheetTop,.prankCard{background:#312054;color:white;justify-content:center}
+#railSheet.trick .sheetIn{padding-top:0}
+.prankCard{background:radial-gradient(ellipse at 50% 35%,#7552ac 4%,#482575 46%,#312054 80%);text-align:center;margin:0 -21px;padding:8px 20px 19px;line-height:1.55;overflow-wrap:anywhere}
+#railSheet .prankCard h3{color:#ffdf87;font-size:23px;margin:3px 0}
+.prankCost{padding:16px 5px;gap:13px;font-size:13px;overflow-wrap:anywhere}
+.prankCost span>b{font-size:16px;display:block;color:#69225a}
+#express .trainSeat.haunted{background:linear-gradient(106deg,#e9d6ff,#faf7ff 75%);border-color:#aa7bd9;border-bottom-color:var(--team)}
+#express .trainSeat.haunted.active{box-shadow:inset 0 0 0 2px #ffcb4f}
+.hauntedBadge{display:flex;align-items:center;pointer-events:none;padding:0;order:0;margin:0 -2px}
+#express .billAlert{justify-content:flex-start;gap:10px;color:#482563;border-color:#c69cde;background:linear-gradient(95deg,#ede1ff,#fff9ff);margin:0;line-height:1.4}
+.billAlert>span{flex:1;overflow-wrap:anywhere}
+#express .billAlert small{display:block;margin:1px 0 0;color:#59357e;font-size:12px}
+#express .tagAction,#express .tagExplain{font-size:13px;color:white;background:linear-gradient(138deg,#543379,#7133a6);border-radius:10px;min-height:31px;padding:1px 10px 1px 6px;gap:5px;box-shadow:0 2px #3c1f5c}
+#express .tagExplain{background:#ede0ff;color:#482863;box-shadow:none;font-size:12px}
+#express .rOption.withMist{border-color:#be95d9;background:#f9f4fc}
+#express .rOption.withMist small{color:#6c3089;font-weight:760}
+#express .rOption.withMist.chosen{border-color:#7025ae;background:#f2e0ff;box-shadow:inset 0 0 0 1px #8122b7}
+#express .routeConfirm button span{overflow-wrap:anywhere}
+#express .billing{gap:8px;justify-content:center;font-size:13px}
+#railSheet.destination .revealTicket{margin-bottom:12px}
+#railSheet.destination .prizeLine{font-size:13px;font-weight:800;text-align:center;color:#73511b;padding-top:7px}
+.storyWin{text-align:center}.storyWin>p{margin:.5em 0}.storyWin>b{font-size:32px;color:#a1341a}.storyWin .billNote{text-align:left;line-height:1.6;margin:12px 0}
+@media(max-width:1110px),(max-height:580px){
+ .hauntedBadge{position:absolute;top:-6px;right:-4px;z-index:2;filter:drop-shadow(0 0 2px white)}
+ .hauntedBadge svg{width:24px;height:24px}
+ .haunted .toGoal{margin-right:8px}
+}
+@media(max-width:820px){
+ .hauntedBadge{top:-8px;right:-3px}
+ .hauntedBadge svg{width:23px;height:23px}
+ #express .trainSeat.haunted{overflow:visible}
+ #express .billAlert{font-size:12px;gap:5px;padding:3px 7px}
+ #express .billAlert small{display:inline-block;margin-left:6px;font-size:10.6px}
+ #express .tagAction,#express .tagExplain{min-height:27px;font-size:12px}
+ #express .tagAction svg:first-child{width:23px;height:23px}
+ #express .billing{font-size:11.5px}
+ #railSheet .mistTicket b{font-size:14px}
+}
+@media(max-width:640px),(max-height:635px){
+ #railSheet.destination .sheetIn{padding:10px 13px 12px}
+ .prankCard{margin:0 -13px}
+ #railSheet.trick .sheetIn{padding:0 13px 15px}
+ .payTop{gap:8px;padding:1px 3px 7px}
+ .payTop .prizeCup{width:52px;height:52px}
+ .payTop small{font-size:13px}
+ #railSheet .payTop strong{font-size:30px}
+ .payMath{font-size:12px;gap:4px 7px}
+ .payMath b,.payMath span:nth-child(n+2) b{font-size:13px}
+ .mistTicket{padding:7px 10px;gap:6px;font-size:12px;margin:7px 0 8px}
+ .mistTicket .mistSprite{width:58px;height:58px}
+ .mistTicket small,.mistIntroduction,#railSheet.destination .prizeLine{font-size:11.5px}
+ .mistIntroduction{margin-bottom:8px;padding:6px 8px}
+ .mistIntroduction .mistSprite{width:41px;height:41px}
+ #railSheet.destination .revealTicket{margin-bottom:6px}
+ #railSheet .mistCard{gap:7px;padding:9px}
+ .mistCard .mistSprite{width:72px;height:72px}
+ .mistTips{font-size:13px}
+ .mistRivals{margin:6px 0}
+ #railSheet .mistRivals .soft{gap:7px;padding:10px 8px}
+ .mistRivals em,.mistRivals small{font-size:11.5px}
+ .mistCard strong{font-size:15px}
+}
+@media(max-height:550px){
+ #railSheet.destination .ticketPrize{padding:4px 0 0}
+ #railSheet.destination .townSeal svg,.prankCard .mistSprite{width:57px;height:57px}
+ .mistTicket .mistSprite{width:48px;height:48px}
+ .mistTicket{margin:5px 0}
+}
+
 </style>
 </head>
 <body data-mode="home">
@@ -1106,7 +1234,7 @@ body[data-mode=dynasty] header{gap:3px 7px}body[data-mode=dynasty] header .stat,
     </div>
   </section>
 </main>
-<footer><span data-ui="英国すごろく 代々大家！ · v3.1 · jtecpc.co.uk" data-en="Landlords & Legacies · v3.1 · jtecpc.co.uk">英国すごろく 代々大家！ · v3.1 · jtecpc.co.uk</span> </footer>
+<footer><span data-ui="英国すごろく 代々大家！ · v3.2 · jtecpc.co.uk" data-en="Landlords & Legacies · v3.2 · jtecpc.co.uk">英国すごろく 代々大家！ · v3.2 · jtecpc.co.uk</span> </footer>
 <dialog id="toss" aria-label="サイコロ"></dialog>
 <div id="marketLayer" hidden>
   <div class="storeWindow" role="dialog" aria-modal="true" aria-labelledby="marketTitle">
@@ -2480,84 +2608,142 @@ function incomePreview(p,type){
   return EN?`Est. ${fmt(cash)}/year · ${fmt(visit)} per stop`:`年収目安 ${fmt(cash)}　停車家賃 ${fmt(visit)}`;
 }
 
-// Sir Bill carries his unpaid bills to the next family he meets.
-const BILL_LIMIT=300,BILL_COUNT=5;
-const billName=()=>EN?"Sir Bill":"ツケトリ卿";
-function billArt(size=56){
-  return `<svg class="billBird" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
-    <ellipse cx="50" cy="92" rx="36" ry="5" fill="#0b173c" opacity=".18"/>
-    <g stroke="#321d46" stroke-width="2.4" stroke-linejoin="round">
-    <path d="M35 79l-5 12 16-1-4-10m16 1 4 10 14 1-10-13" fill="#ffa922"/>
-    <path d="M26 51L4 55l14 9L6 69l27 10" fill="#4f4a86"/>
-    <path d="M28 49Q13 78 43 85Q79 94 79 58L63 42Z" fill="#1a234c"/>
-    <path d="M32 52L46 77 55 55 65 79 77 53" fill="#fff7e5"/>
-    <path d="M41 54l15 4 10-6 1 14-12-5-12 6Z" fill="#e34550"/>
-    <path d="M50 17C18 17 15 52 43 56Q82 65 83 36Q79 16 50 17Z" fill="#27274e"/>
-    <path d="M27 35Q32 20 52 24" fill="none" stroke="#6268ab" stroke-width="5" stroke-linecap="round"/>
-    <ellipse cx="54" cy="38" rx="11" ry="12" fill="#fff"/><ellipse cx="75" cy="36" rx="7" ry="10" fill="#fff"/>
-    <g fill="#0a1028" stroke="none"><ellipse cx="59" cy="39" rx="5" ry="7"/><ellipse cx="78" cy="37" rx="3.5" ry="6"/></g>
-    <path d="M43 27l19 5M79 25l-9 5" fill="none" stroke-width="4" stroke-linecap="round"/>
-    <path d="M60 46Q77 35 95 51L74 55 66 53Z" fill="#ffbc2d"/><path d="M68 52l20 1-12 6Z" fill="#ed741c"/>
-    <g transform="rotate(-14 43 18)"><path d="M26 21L25 3H57L56 21" fill="#19204b"/><path d="M26 12H57V20H26Z" fill="#d83c56"/><rect x="15" y="18" width="52" height="6" rx="3" fill="#45477c"/></g>
-    <g transform="rotate(13 64 74)"><rect x="43" y="62" width="42" height="26" rx="4" fill="#d13741"/><rect x="48" y="66" width="32" height="18" rx="2" fill="#ffdf86" stroke="#a3572a"/><text x="64" y="81" text-anchor="middle" stroke="none" fill="#722f39" font-family="Georgia,serif" font-size="18" font-weight="bold">£</text></g>
-    <path d="M32 57Q16 64 35 78Q50 85 54 71L36 60" fill="#4a4b89"/>
-    </g></svg>`;
+// Original artwork for Mist, the ghost conductor. Every instance has its own
+// paint servers, so dialogs, the route map and the standings can coexist.
+let mistPaint=0;
+const mistName=()=>EN?'Mist':'ミスト';
+function mistArt(size=58,mood='grin'){
+ const id='mist'+(++mistPaint)+'-',sleep=mood==='sleep',evil=mood==='prank',pale=mood==='ward';
+ const gradient=(key,a,b,c)=>`<linearGradient id="${id+key}" x1=".24" x2=".67" y2="1"><stop stop-color="${a}"/><stop offset=".58" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+ const fill=k=>'url(#'+id+k+')';
+ const star=(x,y,z)=>`<path transform="translate(${x} ${y}) scale(${z})" fill="#ffde58" stroke="#fff8b5" stroke-width="1" d="M0-10Q.5-1 8 0Q1 .5 0 10Q-1 .5-8 0Q-1-1 0-10Z"/>`;
+ const eye=(x,y)=>`<g transform="translate(${x} ${y})"><g class="mistEye">
+   ${sleep?'<path d="M-7 0Q0 9 7 0" fill="none" stroke="#35204e" stroke-width="4" stroke-linecap="round"/>':`<ellipse rx="7.1" ry="10" fill="#261743"/><path d="M-4 4Q0 6 4 2Q4 8 0 8Q-4 8-4 4" fill="#8054c5"/><circle cx="-2.3" cy="-4" r="2.7" fill="white"/><circle cx="2" cy="4" r="1.4" fill="#b5fff8"/>`}
+ </g></g>`;
+ return `<svg class="mistSprite ${mood}" width="${size}" height="${size}" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+ <defs>${gradient('silk','#ffffff','#e2fcff','#819af2')}${gradient('hat','#8c58dc','#483178','#2e194d')}${gradient('rim','#fffcac','#ffbf37','#cb5b17')}${gradient('shade','#a9fff0','#8d9cd8','#6b3ba3')}</defs>
+ <g class="mistAura">${star(11,49,.8)}${star(111,22,.83)}${star(101,111,.65)}
+ <path d="M6 81C-3 67 13 68 7 57C23 65 24 75 13 80Z" fill="#82fff1" stroke="#6345a7" stroke-width="2.3"/><path d="M10 78Q6 72 13 68Q17 74 10 78" fill="#fff"/>
+ </g>
+ <g class="mistBody" stroke="#311b55" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M24 68C12 25 83 15 100 45Q114 63 98 83C98 98 88 109 73 110C58 112 42 128 25 117C9 108 16 96 5 92C19 90 23 103 30 97C38 90 27 85 24 68Z" fill="${fill('silk')}"/>
+ <path d="M9 94C24 101 18 111 39 110Q51 110 55 99Q74 97 87 89L97 82C95 97 86 105 72 108C57 110 41 126 25 115C12 107 19 100 9 94Z" stroke="none" fill="${fill('shade')}"/>
+ <path d="M25 77Q55 101 96 79Q93 94 71 105L55 103Q36 101 25 77" fill="${fill('hat')}"/>
+ <path d="M36 88Q54 101 85 92" stroke="#eabbff" stroke-width="2.5" fill="none"/>
+ <g class="mistHand"><path d="M87 84Q98 73 104 66Q115 57 114 68Q124 66 120 78C118 89 103 93 96 93Q90 93 87 84" fill="${fill('silk')}"/>
+ <path d="M29 80Q19 73 12 78Q4 83 13 87Q14 99 31 97Q44 95 42 87L37 82" fill="${fill('silk')}"/></g>
+ <path d="M51 91L70 97L85 89L87 105L70 102L53 108Z" fill="#dd3f81"/>
+ <circle cx="69" cy="99" r="7" fill="${fill('rim')}" stroke-width="2.7"/>
+ <path d="M66 97L69 99L71 96" fill="none" stroke-width="1.8"/>
+ <g stroke="none"><ellipse cx="39" cy="73" rx="8" ry="4" fill="#f496b8"/><ellipse cx="94" cy="68" rx="7" ry="4" fill="#f496b8"/>
+ ${eye(51,61)}${eye(83,57)}</g>
+ ${evil?'<path d="M41 48L59 54M73 52L89 42" stroke-width="4.5" fill="none"/>':''}
+ ${sleep?'<ellipse cx="67" cy="78" rx="4" ry="5" fill="#321b51"/>':pale?'<path d="M59 81Q68 68 77 80" fill="none"/>':`<path d="M52 73Q68 78 84 68Q81 88 69 89Q60 90 52 73Z" fill="#42224e" stroke-width="2.3"/><path d="M61 83Q69 75 78 80Q71 94 61 83" stroke="none" fill="#ff629d"/><path d="M55 75L61 76L59 80ZM75 74L81 71L79 78Z" fill="white" stroke="none"/>`}
+ <path d="M30 59Q29 51 35 48" fill="none" stroke="white" stroke-width="4"/>
+ <g transform="rotate(-9 57 35)">
+ <path d="M27 38C6 30 10 15 28 13Q58-1 90 12C105 17 101 28 88 35L87 41Q53 35 27 44Z" fill="${fill('hat')}"/>
+ <path d="M20 24Q35 6 68 11" stroke="#c497ff" fill="none" stroke-width="4.3"/>
+ <path d="M25 32Q56 22 90 31L90 41Q55 34 27 44Z" fill="${fill('rim')}" stroke-width="2.7"/>
+ <path d="M31 43Q72 31 97 41Q85 53 54 47Z" fill="#251d48" stroke-width="2.5"/>
+ <path d="M55 44Q78 49 92 42" stroke="#9363d1" fill="none" stroke-width="2.4"/>
+ <path d="M41 21L56 26H70L87 19L80 30L65 32L48 31Z" fill="#ffc844" stroke-width="2"/>
+ <circle cx="64" cy="25" r="12" fill="${fill('rim')}" stroke-width="2.6"/>
+ <path d="M65 17A8 8 0 1 0 72 27Q61 29 65 17Z" fill="#452865" stroke="none"/>
+ </g></g></svg>`;
 }
+function prizeCup(size=64){
+ return `<svg class="prizeCup" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
+ <g stroke="#884218" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M27 23H9Q7 52 35 50M73 23H91Q93 52 65 50" fill="none" stroke-width="9"/><path d="M27 23H9Q7 52 35 50M73 23H91Q93 52 65 50" fill="none" stroke="#ffbe24" stroke-width="4"/>
+ <path d="M44 55H56V69L67 78H33L44 69Z" fill="#ffc440"/><path d="M24 17H76C77 82 25 82 24 17Z" fill="#ffbf29"/>
+ <path d="M32 20Q30 52 50 58Q42 46 42 20" fill="#fff6a6" stroke="none"/><path d="M74 20Q73 55 52 60Q65 49 65 20" fill="#e68026" stroke="none"/>
+ <rect x="20" y="10" width="60" height="11" rx="5" fill="#ffe46d"/><path d="M50 26L54 34L63 35L56 42L58 51L50 46L42 51L44 42L37 35L46 34Z" fill="#fff59d" stroke="#ba6320" stroke-width="2.5"/>
+ <rect x="28" y="76" width="44" height="13" rx="3" fill="#4e3244"/><path d="M38 82H62" stroke="#fed657" stroke-width="6"/>
+ </g></svg>`;
+}
+
+// The story slot retains the G.bill.hi field from older versions.
+const STORY_BONUS=200;
 function billRules(){
-  return EN?"Below £300 in cash at turn end, Sir Bill may join you. He collects £20–60 at the end of up to five turns. Pass or land on a rival to hand over the remaining bills.":"手番終了時に所持金が£300未満だと、ツケトリ卿が現れることがあります。請求は1回£20〜60、最大5回。相手のコマを通過するか、同じマスに止まると残りの請求を押しつけられます。";
+  return EN?'A goal earns an extra £200. Mist haunts the family farthest from that town, drawing lots for ties. On 40% of haunted turns the ghost may take money or a card. Pass or land on another family to hand Mist over.':'一番乗りで通常賞金に加えて£200！ その街から最も遠い家におばけ車掌ミストが取りつきます。同距離なら抽選。手番終了時に40％の確率でお金やカードにいたずらします。他家を通過するか、同じマスに止まってなすりつけましょう。';
 }
 function renderBill(){
-  const box=$("billBar"),b=G.bill;
-  if(!b){
-    box.innerHTML=me().cash<BILL_LIMIT&&!G.over?`<div class="billWarn">${billArt(31)}${EN?"Low cash! Below £300, Sir Bill may appear.":"所持金が£300未満！ ツケトリ卿にご用心。"}</div>`:"";
-    return;
-  }
-  const h=G.houses[b.hi];
-  const line=b.hi===0?(EN?"Move past a rival to pass him on!":"他家のコマを通って押しつけよう！"):(EN?`Following ${h.name}`:`${h.name}に同行中`);
-  box.innerHTML=`<div class="billNote">${billArt(44)}<div><b>${billName()}　${EN?`${b.left} bills left`:`請求 あと${b.left}回`}</b><br>${line}</div></div>`;
+  const box=$('billBar'),b=G.bill;
+  if(!b||G.over||!G.houses[b.hi]?.alive){box.innerHTML='';return}
+  const h=G.houses[b.hi],mine=b.hi===0;
+  const line=mine?(EN?'Pass or land on a rival to hand Mist over!':'相手を通過するか同じマスでなすりつけ！'):(EN?'Following '+h.name:h.name+'の後ろに取りついている！');
+  box.innerHTML=`<div class="billNote">${mistArt(47)}<div><b>${EN?'Ghost conductor Mist · 40% prank chance':'おばけ車掌ミスト　いたずら率40％'}</b><br>${line}</div></div>`;
 }
 function firstRival(hi,path){
-  if(G.bill?.hi!==hi)return null;
+  if(G.bill?.hi!==hi||!path.length||(G.goal&&path.at(-1)===CITY_NODE[G.goal]))return null;
   for(const n of path){
     const target=G.houses.findIndex((h,j)=>h.alive&&j!==hi&&h.pos===n);
     if(target>=0)return {target,n};
   }
   return null;
 }
-async function billNotice(message,show){
-  addLog(()=>billName()+" · "+message());
+async function storyGhostNotice(message,show,prank){
+  addLog(()=>mistName()+' · '+message());
   renderBill();renderMap();renderHouses();renderLog();
-  $("hCash").textContent=fmt(me().cash);$("hWorth").textContent=fmt(worth(0));
-  if(show){
-    se("bill");
-    await modal(`<div class="billScene">${billArt(100)}<h3>${billName()}</h3><p>${message()}</p><small>${billRules()}</small></div>`);
-  }
+  $('hCash').textContent=fmt(me().cash);$('hWorth').textContent=fmt(worth(0));
+  if(!show)return;
+  se(prank?'haunt':'handoff');
+  const header=prank?(EN?'A prank from Mist!':'ミストのいたずら！'):(EN?'Mist changes trains!':'ミストが乗り移った！');
+  await modal(`<div class="billScene">${mistArt(106,prank?'prank':'grin')}<h3>${header}</h3><p>${message()}</p><small>${billRules()}</small></div>`);
 }
-// Only the committed path counts. Previewing routes and undoing steps cannot transfer him.
+// Only a committed path can pass Mist. A goal always overrides ordinary contact.
 async function passBill(hi,steps){
   const hit=firstRival(hi,steps);
   if(!hit)return;
-  const {target,n}=hit,b=G.bill,from=G.houses[hi],to=G.houses[target];
-  b.hi=target;
-  const msg=()=>EN?`${from.name} passed Sir Bill to ${to.name} at ${placeName(n)}! Bills left: ${b.left}.`:`${placeName(n)}で${from.name}が${to.name}にツケトリ卿を押しつけた！　残り${b.left}回。`;
-  await billNotice(msg,hi===0||target===0);
+  const {target,n}=hit,from=G.houses[hi],to=G.houses[target];
+  G.bill={hi:target};
+  const msg=()=>EN?`${from.name} passed Mist to ${to.name} at ${placeName(n)}!`:`${placeName(n)}で${from.name}が${to.name}にミストをなすりつけた！`;
+  await storyGhostNotice(msg,hi===0||target===0,false);
 }
 async function settleBill(hi){
   const h=G.houses[hi],q=quarter();
   if(!h.alive||G.over||h.billTick===q)return;
   h.billTick=q;
-  if(!G.bill){
-    if(h.cash>=BILL_LIMIT||G.billGone===q||Math.random()>=(h.cash<100?.5:.3))return;
-    G.bill={hi,left:BILL_COUNT};
-    await billNotice(()=>EN?`“Time to settle up!” Sir Bill has joined ${h.name}. His first bill is due next turn.`:`「お勘定をいただきに参りました！」 金欠の${h.name}に取りついた。請求は次の手番から。`,hi===0);
-    return;
+  if(G.bill?.hi!==hi||Math.random()>=.4)return;
+  const others=G.houses.filter((a,i)=>a.alive&&i!==hi);
+  const pool=[];
+  if(h.cash>=1)pool.push('fare');
+  if(others.length&&h.cash>=others.length)pool.push('tea');
+  if(h.cards.length)pool.push('card');
+  if(!pool.length)return;
+  const choice=pool[ri(0,pool.length-1)];
+  let line;
+  if(choice==='card'){
+    const card=CARDS[h.cards.splice(ri(0,h.cards.length-1),1)[0]];
+    line=()=>EN?`Mist ate ${h.name}’s ${card.name} card!`:`ミストが${h.name}の「${card.name}」を食べてしまった！`;
+  }else if(choice==='tea'){
+    const each=Math.min(20,Math.floor(h.cash/others.length)),total=each*others.length;
+    for(const a of others)a.cash+=each;
+    h.cash-=total;
+    line=()=>EN?`Mist treated the rivals to tea. ${h.name} paid ${fmt(total)}.`:`勝手にお茶会！ ${h.name}がほかの家に${fmt(each)}ずつ、合計${fmt(total)}をおごらされた。`;
+  }else{
+    const cost=Math.min(ri(20,60),Math.floor(h.cash));
+    h.cash-=cost;
+    line=()=>EN?`Mist charged ${h.name} a phantom fare of ${fmt(cost)}.`:`ミストが${h.name}から幽霊列車の運賃${fmt(cost)}を取り立てた！`;
   }
-  if(G.bill.hi!==hi)return;
-  const amount=Math.min(ri(20,60),Math.max(0,Math.floor(h.cash)));
-  h.cash-=amount;
-  const left=--G.bill.left;
-  if(!left){G.bill=null;G.billGone=q}
-  await billNotice(()=>EN?`${h.name} paid ${fmt(amount)}. ${left?`Bills left: ${left}.`:"All paid up! Sir Bill has flown away."}`:`${h.name}が${fmt(amount)}を支払った。${left?`請求はあと${left}回。`:"これで完済！ ツケトリ卿は飛び去った。"}`,hi===0);
+  await storyGhostNotice(line,hi===0,true);
+}
+async function goalCheck(i){
+  const h=G.houses[i];
+  if(!G.goal||h.pos!==CITY_NODE[G.goal])return;
+  const goalKey=G.goal,ordinary=G.prize,total=ordinary+STORY_BONUS,dist=G.distance||distances(h.pos);
+  const rivals=G.houses.map((v,j)=>j).filter(j=>j!==i&&G.houses[j].alive);
+  const far=Math.max(...rivals.map(j=>dist[G.houses[j].pos]));
+  const pool=rivals.filter(j=>dist[G.houses[j].pos]===far);
+  const id=pool.length>1?pool[ri(0,pool.length-1)]:pool[0],other=G.houses[id];
+  G.bill=other?{hi:id}:null;G.goal=null;G.distance=null;h.cash+=total;se('arrival');
+  const msg=()=>h.name+(EN?' arrived in ':'が')+CITIES[goalKey].name+(EN?' first!':'に一番乗り！');
+  const curse=()=>!other?'':EN?`Mist follows ${other.name}, ${far} spaces away${pool.length>1?' (tie broken by lot)':''}.`:`ゴールから${far}マス離れていた${other.name}にミストが取りついた！${pool.length>1?'（同距離から抽選）':''}`;
+  addLog(()=>msg()+(EN?' Prize including £200 bonus ':' ボーナス£200込みで ')+fmt(total)+'　'+curse());
+  renderBill();renderMap();renderHouses();renderLog();
+  $('hCash').textContent=fmt(me().cash);$('hWorth').textContent=fmt(worth(0));
+  await modal(`<div class="storyWin">${prizeCup(76)}<h3>${msg()}</h3><p>${EN?'Prize ':'通常賞金 '}${fmt(ordinary)}　＋　${EN?'Goal bonus ':'ゴールボーナス '}${fmt(STORY_BONUS)}</p><b>+${fmt(total)}</b>${other?`<div class="billNote">${mistArt(72)}<div>${curse()}<br>${EN?'Pass or land on a rival to hand Mist over!':'ほかの家を通過するか、同じマスでなすりつけ！'}</div></div>`:''}</div>`,[{label:(EN?'Spin for the next town':'次の目的地を抽選'),v:true}]);
+  await spinGoal();
 }
 
 let marketOpen=false;
@@ -2650,7 +2836,7 @@ async function dealConfirm(p,t){
     <div class="receiptLine">${EN?"Cost":"費用"}<b>${priceLabel(price)}</b></div>
     <div class="receiptLine">${EN?"Cash after purchase":"支払い後の所持金"}<b>${fmt(after)}</b></div>
     <p class="yieldBox">${incomePreview(p,t)}</p><p>${tip}</p>
-    ${after<BILL_LIMIT&&!G.bill?`<p class="shortCash">${EN?"Below £300, Sir Bill could appear!":"所持金が£300未満になります。ツケトリ卿にご用心！"}</p>`:""}`,
+    `,
     [{label:action,v:true},{label:EN?"Cancel":"やめる",v:false,ghost:true}]);
 }
 function renderTrade(){
@@ -2661,9 +2847,9 @@ function renderTrade(){
   const stops=choices.filter(i=>NODES[i].type==="city"),yellow=choices.filter(i=>NODES[i].type==="yellow");
   const target=choices.filter(i=>!!firstRival(0,[...G.mv.path.slice(1),...routes[i].slice(1)]));
   const open=!!c&&tradeHere(c),nearest=moving?legacySuggest(choices):null;
-  const labels=EN?["Reachable stops","Card stops","Pass Sir Bill","How to invest"]:["止まれる駅","カード駅","押しつける","投資の手引き"];
+  const labels=EN?["Reachable stops","Card stops","Pass Mist","How to invest"]:["止まれる駅","カード駅","なすりつけ","投資の手引き"];
   const pickBtn=(id,icon,label,count)=>`<button id="${id}" ${count?"":"disabled"}>${icon} ${label} ${count}</button>`;
-  bar.innerHTML=(moving?((nearest!=null?`<button id="closest">➜ ${EN?"Closest":"目的地に近づく"} · ${placeName(nearest)} (${G.distance[nearest]})</button>`:"")+pickBtn("toTown","🏠",labels[0],stops.length)+pickBtn("toCard","🟨",labels[1],yellow.length)+(G.bill?.hi===0?pickBtn("toRival","🎩",labels[2],target.length):"")):
+  bar.innerHTML=(moving?((nearest!=null?`<button id="closest">➜ ${EN?"Closest":"目的地に近づく"} · ${placeName(nearest)} (${G.distance[nearest]})</button>`:"")+pickBtn("toTown","🏠",labels[0],stops.length)+pickBtn("toCard","🟨",labels[1],yellow.length)+(G.bill?.hi===0?pickBtn("toRival","👻",labels[2],target.length):"")):
     open?`<button id="openShop">🏠 ${EN?"Buy in "+CITIES[c].name:CITIES[c].name+"で物件を買う"}</button>`:
     `<span>${EN?"Land on a 🏠 stop to trade":"🏠 都市・ローカル駅に止まると購入できます"}</span>`)+`<button id="tradeGuide">${labels[3]}</button>`;
   if(open)$("openShop").onclick=openMarket;
@@ -2677,7 +2863,7 @@ function renderTrade(){
       const choice=city?(stock.length?(EN?" · from ":"　")+priceLabel(priceFor(0,stock[0]))+(EN?"":"〜"):(EN?" · Sold out":"　完売")):"";
       const tax=due?(EN?" · Rent −":"　家賃 −")+fmt(due):"";
       const touch=firstRival(0,[...G.mv.path.slice(1),...routes[i].slice(1)]);
-      const who=touch?"　🎩 → "+G.houses[touch.target].name:"";
+      const who=touch?"　👻 → "+G.houses[touch.target].name:"";
       const dist=G.distance?(EN?` · ${G.distance[i]} from goal`:`　目的地まで${G.distance[i]}`):"";
       return {label:kind+placeName(i)+choice+tax+who+dist,v:i,ghost:true,sort:G.distance?G.distance[i]:due};
     }).sort((a,b)=>a.sort-b.sort);
@@ -3137,7 +3323,7 @@ function unlockSound(force=false){
 }
 function se(key){
   if(!sounds||!audioCtx||audioCtx.state!=="running")return;
-  const notes={bill:[423,350,265,210],tick:[960],stop:[523,659,784,1047],arrival:[392,523,659,784,659,1047],dice:[190,310,230,415,540],step:[480],card:[659,988],sea:[330,494]}[key];
+  const notes={haunt:[392,370,311,233,196],handoff:[440,554,831,622],bill:[423,350,265,210],tick:[960],stop:[523,659,784,1047],arrival:[392,523,659,784,659,1047],dice:[190,310,230,415,540],step:[480],card:[659,988],sea:[330,494]}[key];
   const dt=key==="dice"?.042:key==="tick"?.04:key==="step"?.065:.108;
   notes.forEach((hz,i)=>{
     const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+dt*i;
@@ -3246,21 +3432,10 @@ async function spinGoal(){
   rotor.children[winner].firstElementChild.setAttribute("stroke-width","5");
   G.goal=cities[winner];G.distance=distances(CITY_NODE[G.goal]);
   G.prize=200+Math.min(600,G.distance[me().pos]*5);
-  $("wheelInfo").textContent=(EN?"Shortest route: ":"現在地から最短 ")+G.distance[me().pos]+(EN?" spaces · Prize ":" マス　賞金 ")+fmt(G.prize);
-  se("stop");go.disabled=false;addLog(()=>(EN?"Next stop: ":"次の目的地は")+CITIES[G.goal].name+(EN?". Prize: ":"。賞金は")+fmt(G.prize)+(EN?".":"。"));
+  $("wheelInfo").textContent=(EN?"Shortest route: ":"現在地から最短 ")+G.distance[me().pos]+(EN?" spaces · Prize ":" マス　賞金 ")+fmt(G.prize+STORY_BONUS)+(EN?" (incl. £200 bonus)":"（ボーナス£200込み）");
+  se("stop");go.disabled=false;addLog(()=>(EN?"Next stop: ":"次の目的地は")+CITIES[G.goal].name+(EN?". Prize: ":"。賞金は")+fmt(G.prize+STORY_BONUS)+(EN?" including a £200 bonus.":"（ボーナス£200込み）。"));
   render();await done;
 }
-async function goalCheck(i){
-  const h=G.houses[i];
-  if(!G.goal||h.pos!==CITY_NODE[G.goal])return;
-  const goalKey=G.goal,name=CITIES[G.goal].name,bonus=G.prize;
-  G.goal=null;G.distance=null;h.cash+=bonus;se("arrival");
-  const msg=()=>h.name+(EN?" arrived in ":"が")+CITIES[goalKey].name+(EN?" first!":"に一番乗り！");
-  addLog(()=>msg()+(EN?" Prize: ":" 賞金 ")+fmt(bonus)+(EN?".":" を獲得。"));
-  await modal("<h3>🏆 "+msg()+(EN?"</h3><p>Prize: ":"</h3><p>賞金 ")+fmt(bonus)+(EN?".</p>":" を獲得しました。</p>"),[{label:(EN?"Spin for the next town":"次の目的地を抽選"),v:true}]);
-  await spinGoal();
-}
-
 function modal(html,buttons){
   return new Promise(res=>{
     const root=$("modalRoot");
@@ -4392,7 +4567,7 @@ function renderMap(){
   const banner=$("goalBtn");
   banner.style.display=G.goal?"block":"none";
   if(G.goal){
-    banner.textContent="🚩 "+CITIES[G.goal].name+(EN?" · ":"　最短 ")+G.distance[G.houses[spectator?.hi??0].pos]+(EN?" spaces · Prize ":" マス　賞金 ")+fmt(G.prize)+"　⌖";
+    banner.textContent="🚩 "+CITIES[G.goal].name+(EN?" · ":"　最短 ")+G.distance[G.houses[spectator?.hi??0].pos]+(EN?" spaces · Prize ":" マス　賞金 ")+fmt(G.prize+STORY_BONUS)+(EN?" incl. £200 bonus":"（ボーナス£200込み）")+"　⌖";
     banner.onclick=()=>{follow(CITY_NODE[G.goal],true);renderMap()};
   }
   const svg=$("svg");const u=svgPx();       // u = 画面の1ピクセルが地図の何単位か
@@ -4536,7 +4711,10 @@ function renderMap(){
       `<animateTransform attributeName="transform" type="translate" from="${prev.x-x} ${prev.y-y}" to="0 0" dur="${h.glide}ms" begin="indefinite" fill="freeze"/>`:"";
     h.moving=false;
     s+=`<g pointer-events="none">${glide}<g transform="translate(${x} ${y}) scale(${z} ${z/pitch})"><title>${fleet[kind]}</title>${kind===0?coach(h,pitch):miniature(kind,h.color)}`;
-    if(G.bill?.hi===i)s+=`<g transform="translate(11 -57)" pointer-events="none"><circle cx="17" cy="17" r="18" fill="#fff0ad" stroke="#56275a" stroke-width="2"/>${billArt(34)}</g>`;
+    if(G.bill?.hi===i){
+      const side=prev&&prev.x>N.x?1:-1;
+      s+='<g transform="translate('+(side*33)+' -27)"><path d="M0 1 Q'+(-side*17)+' 23 '+(-side*30)+' 18" fill="none" stroke="#f8de86" stroke-width="3" stroke-dasharray="3 2"/><g transform="translate(-22 -25)">'+mistArt(44)+'</g></g>';
+    }
     if(big)s+='<path d="M-7 9L0 3L7 9" fill="'+h.color+'" stroke="white" stroke-width="2"/><text y="22" font-size="12" font-weight="900" text-anchor="middle" fill="'+h.color+'" stroke="white" stroke-width="3" paint-order="stroke">'+(spectator?h.name:(EN?"You":"あなた"))+'</text>';
 
     s+=`</g></g>`;});
@@ -4902,7 +5080,7 @@ async function start(retain=null,finishYear=END){
     if(choice===null||$("goTrip").disabled)return;
     $("goTrip").disabled=true;
     END=+$("until").value;root.innerHTML="";newGame(choice);
-    await modal((EN?"<h3>How to play</h3><p>All founders start at 17, single and childless. From 18, choose a spouse under <b>View proposals</b>. Poor health shortens your life. Rest to recover.</p><p>💍 If the head dies unmarried or without a living child, it’s game over. Adult children can marry and have children before they inherit.</p><p>🏆 Keep the family line alive to the final turn. The surviving family with the highest positive net worth wins.</p><p>Each year has four turns: January, April, July and October. Of the red and blue spaces, about 60% are red in January and October and blue in April and July.</p><p>🎡 Be first to land exactly on the chosen town and win a prize!</p><p>🎲 Roll and follow the yellow arrows for the shortest route.</p><p>🏠 Buy property before rolling in your starting town or land on a town or a local stop. Select “Reachable stops” to move there. When a rival lands on your property, you collect extra rent.</p><p>🟨 Card stops award random cards. Below £300, Sir Bill might join you. Pass a rival to hand him over!</p><details><summary>Travel, property and succession</summary><p>Tap the destination banner to find the town. Multiple yellow arrows indicate equally short routes.</p><p>① Move the full total of the dice. Choose glowing spaces on the map. You get more dice as transport improves.</p><p>② Blue spaces bring money or better traits. Red ones cost money or traits and may lead to scandal. Yellow card stops stay fixed. Look for express, whirlwind, newspaper and cover-up cards.</p><p>③ In town, buy land, build or sell 99-year leases. Universities 🎓 support land values. Pay to study there and improve Knowledge.</p><p>④ End your turn to collect rent and watch rival families move.</p><p>⑤ Your head has eight traits: willpower, charm, health, business, craft, judgement, knowledge and credit. Lifespans range from 20 to 100. Good health helps. Choose an heir from your children. Traits, cash and land normally halve, and skills disappear. Keep one full trait or one skill. Blue spaces may teach a new skill. Without an heir your game ends. High charm and low willpower increase the risk of an affair.</p><p>Zoom with the wheel or +/− and drag to pan. London is enlarged on this map.</p></details>":`<h3>旅のしおり</h3><p>全家が17歳、未婚・子どもなしで出発。18歳から<b>「縁談を見る」</b>で結婚できます。健康が低いと早く亡くなるので、静養も忘れずに。</p><p>💍 当主が亡くなったとき、未婚か、存命の子どもがいなければ<b>一家断絶でゲームオーバー</b>。成人した子どもは家を継ぐ前にも結婚し、子どもを持つことがあります。</p><p>🏆 最終ターンまで家系を残し、<b>純資産（現金＋不動産−借金）</b>がプラスで最も多い家が優勝！</p><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると賞金獲得！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏠 出発前の都市でも物件を買えます。サイコロを振ったら「止まれる駅」で都市やローカル駅を選びましょう。他家が止まると追加の家賃が入ります。 </p><p>🟨 黄色マスはカード抽選。所持金が£300未満になるとツケトリ卿が来るかも！ 他家のコマを通って押しつけよう。</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
+    await modal((EN?"<h3>How to play</h3><p>All founders start at 17, single and childless. From 18, choose a spouse under <b>View proposals</b>. Poor health shortens your life. Rest to recover.</p><p>💍 If the head dies unmarried or without a living child, it’s game over. Adult children can marry and have children before they inherit.</p><p>🏆 Keep the family line alive to the final turn. The surviving family with the highest positive net worth wins.</p><p>Each year has four turns: January, April, July and October. Of the red and blue spaces, about 60% are red in January and October and blue in April and July.</p><p>🎡 Reach the town first for the prize plus a £200 bonus!</p><p>🎲 Roll and follow the yellow arrows for the shortest route.</p><p>🏠 Buy property before rolling in your starting town or land on a town or a local stop. Select “Reachable stops” to move there. When a rival lands on your property, you collect extra rent.</p><p>🟨 Card stops award random cards. The farthest family gets haunted. Mist may play a prank at turn end (40%). Pass or land on another family to hand the ghost over!</p><details><summary>Travel, property and succession</summary><p>Tap the destination banner to find the town. Multiple yellow arrows indicate equally short routes.</p><p>① Move the full total of the dice. Choose glowing spaces on the map. You get more dice as transport improves.</p><p>② Blue spaces bring money or better traits. Red ones cost money or traits and may lead to scandal. Yellow card stops stay fixed. Look for express, whirlwind, newspaper and cover-up cards.</p><p>③ In town, buy land, build or sell 99-year leases. Universities 🎓 support land values. Pay to study there and improve Knowledge.</p><p>④ End your turn to collect rent and watch rival families move.</p><p>⑤ Your head has eight traits: willpower, charm, health, business, craft, judgement, knowledge and credit. Lifespans range from 20 to 100. Good health helps. Choose an heir from your children. Traits, cash and land normally halve, and skills disappear. Keep one full trait or one skill. Blue spaces may teach a new skill. Without an heir your game ends. High charm and low willpower increase the risk of an affair.</p><p>Zoom with the wheel or +/− and drag to pan. London is enlarged on this map.</p></details>":`<h3>旅のしおり</h3><p>全家が17歳、未婚・子どもなしで出発。18歳から<b>「縁談を見る」</b>で結婚できます。健康が低いと早く亡くなるので、静養も忘れずに。</p><p>💍 当主が亡くなったとき、未婚か、存命の子どもがいなければ<b>一家断絶でゲームオーバー</b>。成人した子どもは家を継ぐ前にも結婚し、子どもを持つことがあります。</p><p>🏆 最終ターンまで家系を残し、<b>純資産（現金＋不動産−借金）</b>がプラスで最も多い家が優勝！</p><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると、賞金に加えてボーナス£200！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏠 出発前の都市でも物件を買えます。サイコロを振ったら「止まれる駅」で都市やローカル駅を選びましょう。他家が止まると追加の家賃が入ります。 </p><p>🟨 黄色マスはカード抽選。ゴールから一番遠い家にミストが取りつき、手番の最後に40％の確率でいたずら。他家を通過するか同じマスに止まってなすりつけよう！</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
      <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。1月・10月は赤が多く、4月・7月は青が多くなります。黄色の位置は変わりません。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
      <p>③ 都市に止まると、土地を買う・建物を建てる・99年リースで売る、などができます。🎓の付いた都市には大学があり、地価が支えられています。</p>
      <p>④「ターンを終える」で家賃や地代が入り、ほかの家も動きます。</p>
@@ -4933,7 +5111,7 @@ function gameTitle(){return EN?"Landlords & Legacies":"英国すごろく 代々
 const seasonName=()=>EN?["Winter","Spring","Summer","Autumn"][G.month/3]:seasonOf();
 function paintLanguage(){
   document.documentElement.lang=EN?"en-GB":"ja";
-  document.title=gameTitle()+" — v3.1";
+  document.title=gameTitle()+" — v3.2";
   document.querySelector("header h1").textContent=gameTitle();
   $("inGameLang").innerHTML=languageBar();
   document.querySelectorAll("[data-ui]").forEach(el=>{el.textContent=EN?el.dataset.en:el.dataset.ui});
@@ -5010,8 +5188,8 @@ const RAIL_CARDS={
   choose:['target','指定席券|Reserved seat','1〜6から好きな出目を選ぶ。|Choose your roll from 1 to 6.',6],
   switch:['swap','乗り換え券|Platform swap','選んだ相手と場所を交換してから振る。|Swap places with a rival, then roll.',9],
   pay:['coin','臨時配当券|Extra dividend','年収の半額を受け取ってから振る。最低£80、最高£400。|Collect half your yearly income (£80–400), then roll.',10],
-  cover:['umbrella','大きな傘|Umbrella','赤マス・家賃・請求のどれか1回を防いでから傘は消える。使った後に振れる。|Cover the next red space, rent or bill. Roll as usual.',10],
-  post:['mail','転送届|Forwarding slip','ツケトリ卿を相手に送ってから振る。請求は最大3回。|Send Sir Bill to a rival for up to three bills, then roll.',7],
+  cover:['umbrella','大きな傘|Umbrella','赤マス・家賃・おばけのいたずらのどれかを1回防ぐ。使った後に振れる。|Block one red space, rent charge or ghost prank. Roll as usual.',10],
+  post:['mail','転送届|Forwarding slip','自分に取りついたミストを、好きな相手になすりつけてから振る。|If haunted, send Mist to any rival and then roll.',7],
   bell:['bell','汽笛券|Whistle','汽笛を2つ足してから振る。1つで出目を±1できる。|Gain two whistles, then roll. Spend one to move one space more or less.',9],
   gather:['magnet','集金券|Collection','各ライバルから最大£70ずつ集めてから振る。|Collect up to £70 from each rival, then roll.',8],
   fly:['balloon','気球券|Balloon','候補の街から1つ選んで飛ぶ。着地して買い物ができる。|Fly to one of three towns and shop there instead of rolling.',9],
@@ -5177,6 +5355,7 @@ const RAIL_BOARDS={britain:createRailBoard('britain')};
 
 // Rules independent of the interface. Replayable random stream for saves and tests.
 const Rail=(()=>{
+ const GOAL_BONUS=200,PRANK_CHANCE=.4;
  const board=s=>RAIL_BOARDS[s.region], actor=s=>s.people[s.active];
  const town=(s,id)=>board(s).nodes[id]?.city;
  const year=s=>1+Math.floor(s.round/4),season=s=>s.round%4;
@@ -5192,7 +5371,7 @@ const Rail=(()=>{
  const note=(s,key,...args)=>{const e={key,args,id:s.active,q:s.round};s.events.push(e);s.history.unshift(e);if(s.history.length>100)s.history.pop();return e};
  function sample(s,arr,n){const pool=[...arr],out=[];while(n--&&pool.length)out.push(pool.splice(Math.floor(random(s)*pool.length),1)[0]);return out}
  function draw(s,exclude=[]){
-   const entries=Object.entries(RAIL_CARDS).filter(([k])=>!exclude.includes(k));
+   const entries=Object.entries(RAIL_CARDS).filter(([k])=>!exclude.includes(k)&&(k!=='post'||s.ghost));
    let at=random(s)*entries.reduce((v,[,c])=>v+c[3],0);
    return entries.find(([,c])=>(at-=c[3])<0)?.[0]||entries[0][0];
  }
@@ -5200,11 +5379,11 @@ const Rail=(()=>{
    const {region='britain',count=3,humans=1,years=3,level=1,names=[]}=config;
    if(!Object.hasOwn(RAIL_MAPS,region)||![2,3,4].includes(count)||!Number.isInteger(humans)||humans<1||humans>count||![1,3,5,10].includes(years)||![0,1,2].includes(level))throw Error('Invalid setup');
    const b=RAIL_BOARDS[region];
-   const s={v:31,seed,region,years,level,humans,round:0,turn:0,active:0,
+   const s={v:32,seed,region,years,level,humans,round:0,turn:0,active:0,
      people:Array.from({length:count},(_,id)=>({id,human:id<humans,name:id<humans?String(names[id]||'').trim().slice(0,18):'',
-       pos:b.start,cash:1050,hero:0,cards:[],bells:1,shield:0,goals:0,streak:0,visits:[],tea:-1,
+       pos:b.start,cash:1050,hero:0,cards:[],bells:1,shield:0,goals:0,goalBonuses:0,streak:0,visits:[],tea:-1,
        delivered:0,rents:0,railEarnings:0,dividends:0,help:[],yearStart:1050,oldRank:1})),
-     owners:b.ids.map(()=>[-1,-1,-1]),goal:null,past:[],prize:0,bill:null,history:[],events:[],lastSeason:[],annual:[],
+     owners:b.ids.map(()=>[-1,-1,-1]),goal:null,past:[],prize:0,ghost:null,history:[],events:[],lastSeason:[],annual:[],
      specialty:0,teaShops:[],used:null,phase:'cast',dice:[],award:null,flights:[],pick:[],fair:0};
    return s;
  }
@@ -5339,6 +5518,7 @@ const Rail=(()=>{
  }
  function targets(s,k){
    if(k==='fly')return s.flights.slice();
+   if(k==='post'&&s.ghost?.who!==s.active)return [];
    if(k==='post'||k==='switch')return s.people.filter(q=>q.id!==s.active&&(k!=='switch'||q.pos!==actor(s).pos)).map(q=>q.id);
    return [];
  }
@@ -5358,7 +5538,7 @@ const Rail=(()=>{
      }
      case 'bell':p.bells+=2;break;
      case 'pay':{const n=cap(Math.round(income(s,p)*.5),80,400);p.cash+=n;note(s,'payout',n);break}
-     case 'post':s.bill={who:target,age:0};note(s,'send',target);break;
+     case 'post':s.ghost={who:target};note(s,'send',target);break;
      case 'gather':{
        let v=0;for(const q of s.people)if(p.id!==q.id){const n=cap(q.cash,0,70);q.cash-=n;v+=n}
        p.cash+=v;note(s,'collect',v);break;
@@ -5375,16 +5555,17 @@ const Rail=(()=>{
  const total=s=>s.dice.reduce((a,n)=>a+n,0);
  function choices(s){return s.phase!=='route'?[]:actor(s).bells?(total(s)===1?[0,1]:[0,-1,1]):[0]}
  // Distinct final squares are keyed by last step while expanding. Favour a
- // legal path handing off Sir Bill, then one with a sea fare. No U-turns.
+ // legal path handing off Mist, then one with a sea fare. No U-turns.
  function routes(s,boost=0){
    if(!choices(s).includes(boost))return [];
-   const b=board(s),p=actor(s),steps=total(s)+boost,holding=s.bill?.who===p.id;
+   const b=board(s),p=actor(s),steps=total(s)+boost,holding=s.ghost?.who===p.id;
    let states=[{at:p.pos,prev:-1,path:[p.pos],fare:0,tag:-1,score:0,boost}];
    for(let step=0;step<steps;step++){
      const map=new Map();
      for(const v of states)for(const n of b.nodes[v.at].adj){
        if(n===v.prev)continue;
-       const tag=holding&&v.tag===-1?s.people.find(q=>q.id!==p.id&&q.pos===n)?.id??-1:v.tag;
+       const tag=step===steps-1&&n===s.goal?-1:
+         holding&&v.tag===-1?s.people.find(q=>q.id!==p.id&&q.pos===n)?.id??-1:v.tag;
        const fare=Math.min(160,v.fare+(b.water.has(v.at+':'+n)?40:0));
        const score=(tag!==-1?500:0)+fare;
        const key=step===steps-1?n:n*1000+v.at;
@@ -5395,30 +5576,45 @@ const Rail=(()=>{
    }
    return states.sort((a,b)=>distance(s,a.at)-distance(s,b.at)||b.score-a.score||a.at-b.at);
  }
+ // Keep the suggested escape paths identical to ordinary movement choices.
+ function escapes(s){
+   if(s.phase!=='route'||s.ghost?.who!==s.active)return [];
+   const plans=new Map();
+   for(const step of choices(s))for(const r of routes(s,step)){
+     if(r.tag<0)continue;
+     const current=plans.get(r.tag);
+     if(!current||Math.abs(r.boost)<Math.abs(current.boost)||
+        (Math.abs(r.boost)===Math.abs(current.boost)&&utility(s,r)>utility(s,current)))plans.set(r.tag,r);
+   }
+   return [...plans.values()].sort((a,b)=>Math.abs(a.boost)-Math.abs(b.boost)||utility(s,b)-utility(s,a));
+ }
  function move(s,id,boost=0){
    const route=routes(s,boost).find(r=>r.at===id);if(!route)return false;
    if(boost)actor(s).bells--;land(s,route);return route;
  }
+ const payout=(s,p=actor(s))=>s.prize+GOAL_BONUS+Math.min(200,p.streak*100);
  function arriveGoal(s,p){
-   const hit=s.goal;
+   // Distances must be measured from this flag, before choosing another.
+   const hit=s.goal,amount=payout(s,p),base=s.prize,extra=amount-base-GOAL_BONUS;
    s.people.forEach(q=>q.streak=q.id===p.id?q.streak+1:0);
-   const amount=s.prize+Math.min(200,(p.streak-1)*100);
-   p.goals++;p.cash+=amount;s.past.push(hit);
-   const rival=s.people.filter(q=>q.id!==p.id).sort((a,b)=>distance(s,b.pos)-distance(s,a.pos)||worth(s,b)-worth(s,a))[0];
+   p.goals++;p.cash+=amount;p.goalBonuses+=GOAL_BONUS;s.past.push(hit);
+   const others=s.people.filter(q=>q.id!==p.id);
+   const far=Math.max(...others.map(q=>distance(s,q.pos)));
+   const tied=others.filter(q=>distance(s,q.pos)===far);
+   const rival=tied.length===1?tied[0]:pickOne(s,tied);
    const final=remaining(s)===1&&s.turn===s.people.length-1;
-   s.award={hit,id:p.id,amount,streak:p.streak,who:final?-1:rival.id};
-   note(s,'goal',hit,amount,p.streak);
-   if(!final){
-     s.bill={who:rival.id,age:0};note(s,'send',rival.id);nextGoal(s);
-   }else s.bill=null;
+   s.award={hit,id:p.id,amount,base,bonus:GOAL_BONUS,extra,streak:p.streak,who:rival.id,far,tied:tied.length,final};
+   note(s,'goal',hit,amount,p.streak,GOAL_BONUS,extra);
+   s.ghost={who:rival.id};note(s,'haunt',rival.id,far,hit,tied.length);
+   if(!final)nextGoal(s);
  }
  function land(s,route){
    const b=board(s),p=actor(s),to=route.path.at(-1),n=b.nodes[to];
    p.pos=to;s.phase='end';note(s,'move',to,route.flight?0:route.path.length-1);
    if(route.fare){p.cash+=route.fare;p.railEarnings+=route.fare;note(s,'sea',route.fare)}
-   if(s.bill?.who===p.id){
+   if(s.ghost?.who===p.id&&to!==s.goal){
      const target=route.flight?s.people.find(q=>q.id!==p.id&&q.pos===to)?.id:route.tag;
-     if(target!=null&&target>=0){s.bill.who=target;note(s,'pass',target)}
+     if(target!=null&&target>=0){s.ghost.who=target;note(s,'pass',target,s.people[target].pos)}
    }
    if(s.dice.length>1&&s.dice.every(v=>v===s.dice[0])){
      const cash=s.dice.length===3?350:100;p.cash+=cash;note(s,'doubles',cash);
@@ -5480,14 +5676,32 @@ const Rail=(()=>{
    actor(s).cash+=cash;if(!cash)actor(s).bells++;
    const invite=s.invite;note(s,'festival',s.fair,d,cash,invite);s.phase=invite?'ready':'end';s.invite=false;return {d,cash,invite};
  }
+ // One check per committed turn, after the last opportunity to hand Mist off.
+ function ghostTurn(s,p){
+   if(s.ghost?.who!==p.id)return;
+   if(random(s)>=PRANK_CHANCE){note(s,'nap');return}
+   if(p.shield>0){p.shield--;note(s,'ward');return}
+   const choices=['phantomFare','booTea'];
+   if(p.bells>0)choices.push('whistleLost');
+   if(p.cards.length)choices.push('chew');
+   const key=pickOne(s,choices);
+   switch(key){
+     case 'phantomFare':{
+       const loss=pickOne(s,[80,120,160]);p.cash-=loss;note(s,key,loss);break;
+     }
+     case 'booTea':{
+       const price=40;
+       for(const q of s.people)if(q.id!==p.id){q.cash+=price;p.cash-=price}
+       note(s,key,price*(s.people.length-1),price);break;
+     }
+     case 'whistleLost':p.bells--;note(s,key);break;
+     case 'chew':note(s,key,p.cards.splice(Math.floor(random(s)*p.cards.length),1)[0]);break;
+   }
+ }
  function finishTurn(s){
    if(s.phase!=='end')return false;
    const p=actor(s);
-   if(s.bill?.who===p.id){
-     const bill=s.bill,loss=[60,110,180][bill.age];
-     if(!protect(s,p)){p.cash-=loss;note(s,'bill',loss,bill.age)}
-     if(++bill.age>=3){s.bill=null;note(s,'leave')}
-   }
+   ghostTurn(s,p);
    const recap=s.events.slice();s.lastSeason.push(...recap);
    if(++s.turn<s.people.length)startTurn(s);
    else{
@@ -5558,9 +5772,9 @@ const Rail=(()=>{
  }
  function utility(s,r){
    const p=actor(s),n=board(s).nodes[r.at],d=distance(s,r.at),time=remaining(s);
-   let u=r.fare+(r.tag>=0?165:0)+(r.at===s.goal?s.prize+330:0);
+   let u=r.fare+(r.tag>=0?165:0)+(r.at===s.goal?payout(s,p)+330:0);
    if(n.type==='C'){
-     const free=stock(s,r.at),budget=p.cash+(s.goal===r.at?s.prize:0);
+     const free=stock(s,r.at),budget=p.cash+(s.goal===r.at?payout(s,p):0);
      const due=dues(s,r.at,p.id).reduce((a,v)=>a+v,0);
      const all=canTakeAll(s,r.at,p)&&free.reduce((v,k)=>v+cost(s,r.at,k),0)<=budget;
      const willing=free.filter(k=>cost(s,r.at,k)<=budget);
@@ -5601,7 +5815,7 @@ const Rail=(()=>{
      if(k==='pay')score=one||income(s,p)>250||p.cash<200?225:65;
      if(k==='bargain')score=p.cash>340?126:25;
      if(k==='gather')score=172;
-     if(k==='cover')score=s.bill?.who===p.id?235:79;
+     if(k==='cover')score=s.ghost?.who===p.id?235:79;
      if(k==='home')score=d>=5?245:0;
      if(k==='switch'){
        target=targets(s,k).sort((a,b)=>distance(s,s.people[a].pos)-distance(s,s.people[b].pos))[0];
@@ -5609,7 +5823,7 @@ const Rail=(()=>{
      }
      if(k==='post'){
        target=ranking(s).find(r=>r.id!==p.id).id;
-       score=s.bill?.who===p.id?310:129;
+       score=s.ghost?.who===p.id?310:129;
      }
      if(k==='fly'){
        target=targets(s,k).sort((a,b)=>utility(s,{at:b,tag:-1,fare:0})-utility(s,{at:a,tag:-1,fare:0}))[0];
@@ -5651,7 +5865,7 @@ const Rail=(()=>{
    return false;
  }
  function valid(s){
-   if(!s||s.v!==31||!Object.hasOwn(RAIL_BOARDS,s.region)||![1,3,5,10].includes(s.years)||!Number.isInteger(s.round)||s.round<0||s.round>=4*s.years||!['cast','ready','number','route','shop','ticket','fair','end','settle','done'].includes(s.phase))return false;
+   if(!s||s.v!==32||!Object.hasOwn(RAIL_BOARDS,s.region)||![1,3,5,10].includes(s.years)||!Number.isInteger(s.round)||s.round<0||s.round>=4*s.years||!['cast','ready','number','route','shop','ticket','fair','end','settle','done'].includes(s.phase))return false;
    const b=board(s),ints=Number.isSafeInteger,townId=c=>b.ids.includes(c),inRange=(n,a,z)=>ints(n)&&n>=a&&n<=z;
    const okList=(a,pred)=>Array.isArray(a)&&a.every(pred);
    if(!Array.isArray(s.people)||!inRange(s.people.length,2,4)||!inRange(s.humans,1,s.people.length)||!inRange(s.level,0,2))return false;
@@ -5659,8 +5873,8 @@ const Rail=(()=>{
    const casting=s.phase==='cast',maxFair=RAIL_FAIRS[s.region].length-1;
    if(!seat(s.active)||!seat(s.turn)||!ints(s.prize)||!ints(s.seed)||!inRange(s.specialty,0,2))return false;
    if(casting?(s.round!==0||s.turn!==0||s.active!==0||s.goal!==null):(!townId(s.goal)||!inRange(s.firstFair,0,maxFair)))return false;
-   if(s.bill&&(!seat(s.bill.who)||!inRange(s.bill.age,0,2)))return false;
-   if(!okList(s.people,(p,i)=>p&&p.id===i&&p.human===(i<s.humans)&&typeof p.name==='string'&&ints(p.cash)&&inRange(p.pos,0,b.nodes.length-1)&&okList(p.cards,cardKey)&&p.cards.length<=6&&okList(p.visits,townId)&&okList(p.help,townId)&&[p.bells,p.shield,p.goals,p.streak,p.yearStart,p.dividends,p.rents,p.railEarnings].every(ints)))return false;
+   if(s.ghost!==null&&(!s.ghost||!seat(s.ghost.who)||casting))return false;
+   if(!okList(s.people,(p,i)=>p&&p.id===i&&p.human===(i<s.humans)&&typeof p.name==='string'&&ints(p.cash)&&inRange(p.pos,0,b.nodes.length-1)&&okList(p.cards,cardKey)&&p.cards.length<=6&&okList(p.visits,townId)&&okList(p.help,townId)&&[p.bells,p.shield,p.goals,p.goalBonuses,p.streak,p.yearStart,p.dividends,p.rents,p.railEarnings].every(ints)))return false;
    const heroes=s.people.map(p=>p.hero).filter(Boolean);
    if(new Set(heroes).size!==heroes.length||!heroes.every(h=>inRange(h,1,6)))return false;
    if(!s.people.every((p,i)=>inRange(p.hero,casting?0:1,6)&&(p.tea===-1||townId(p.tea))&&(!casting||(i<heroes.length?p.hero>0&&p.cards.length===2&&p.cards[0]==='express'&&p.cards[1]===RAIL_CAST[p.hero][1]:!p.hero&&!p.cards.length))))return false;
@@ -5677,6 +5891,16 @@ const Rail=(()=>{
  // Version 3 stored 16 cities followed by the stops of that region.
  // Version 3.1 packs the 32 cities, both groups of existing stops, then new links.
  function migrate(input){
+   if(input?.v===31){
+     try{
+       const s=JSON.parse(JSON.stringify(input));
+       s.v=32;s.ghost=s.bill?{who:s.bill.who}:null;delete s.bill;
+       for(const p of s.people)p.goalBonuses=0;
+       // A previously claimed prize is never paid twice.
+       if(s.award)Object.assign(s.award,{base:s.award.amount,bonus:0,extra:0,final:s.award.who===-1});
+       return valid(s)?s:null;
+     }catch{return null}
+   }
    if(input?.v!==3)return valid(input)?input:null;
    if(!['south','north'].includes(input.region))return null;
    try{
@@ -5705,10 +5929,10 @@ const Rail=(()=>{
        if(e.key==='festival')e.args[0]=fair(e.args[0]);
        if(e.key==='allTowns')e.key='regionMedal';
      }
-     return valid(s)?s:null;
+     return migrate(s);
    }catch{return null}
  }
- return {newRace,opening,cast,depart,migrate,board,actor,town,year,season,lastYear,remaining,valid,ranking,stock,dues,full,whole,canTakeAll,buyout,assets,worth,income,rent,value,cost,basket,suggest,holdings,card,targets,playable,reserve,total,choices,routes,move,buy,take,challenge,finishTurn,continueYear,aiAct,distance,utility};
+ return {GOAL_BONUS,PRANK_CHANCE,payout,escapes,aiRoute,newRace,opening,cast,depart,migrate,board,actor,town,year,season,lastYear,remaining,valid,ranking,stock,dues,full,whole,canTakeAll,buyout,assets,worth,income,rent,value,cost,basket,suggest,holdings,card,targets,playable,reserve,total,choices,routes,move,buy,take,challenge,finishTurn,continueYear,aiAct,distance,utility};
 })();
 
 // Persistence for the historical game. Store raw names and dated effects;
@@ -5989,7 +6213,7 @@ const Express=(()=>{
  });
  function mode(which){
    scene=which;document.body.dataset.mode=which;
-   document.title=gameTitle()+' — v3.1'+(which==='race'?' · '+tr('特急対決','Express'):'');
+   document.title=gameTitle()+' — v3.2'+(which==='race'?' · '+tr('特急対決','Express'):'');
    A.hidden=which==='dynasty';H.hidden=true;closeSheet();
  }
  const langSwitch=()=>`<div class="switchLang">${btn('lang/ja','日本語','',check(!EN))}${btn('lang/en','English','',check(EN))}</div>`;
@@ -6001,7 +6225,7 @@ const Express=(()=>{
    <div class="departure">
      <div class="brandPoster"><h1><img width="1536" height="512" src="${EN?covers.en:covers.ja}" alt="${gameTitle()}"></h1></div>
      <div class="navStrip">
-      <div class="navBrand">${art('train',22)} ${tr('特急対決','Express match')} <small>v3.1</small></div>
+      <div class="navBrand">${art('train',22)} ${tr('特急対決','Express match')} <small>v3.2</small></div>
       <div>${btn('rules',art('help',17)+tr('遊び方','How to play'),'navbtn')}${langSwitch()}</div>
      </div>
      <div id="departureDetails"></div>
@@ -6095,6 +6319,80 @@ const Express=(()=>{
      <div class="castRoster">${roster}</div>
      <p class="fine">${next?tr('次の人に交代！ 出た目が重なったら自動で振り直します。','Pass the device. Duplicate rolls are repeated automatically.'):tr('全員に急行券を1枚。さらに、キャラごとのカードが1枚！','Start with an Express ticket and your character’s own card.')}</p>
      ${action}${btn('home',art('home',15)+tr('タイトルに戻る','Return to title'),'castExit')}`,'casting',false);
+ }
+
+// Express presentation for goals, hauntings and legal handoffs.
+ const ghostRate=Math.round(R.PRANK_CHANCE*100)+'%';
+ const underCurse=(i=s.active)=>s.ghost?.who===i;
+ const booTitle=()=>tr('おばけ車掌ミスト','Mist, the ghost conductor');
+ const incident=e=>!!e&&['phantomFare','booTea','chew','whistleLost','ward'].includes(e.key);
+ function mischief(e){
+   const [a,b]=e.args;
+   switch(e.key){
+     case 'phantomFare':return [tr('幽霊列車の運賃','Phantom fare'),tr('「片道ですか？ 往復分いただきまーす！」','“One way? I’ll charge for a return!”'),tr('運賃を取られた ','Paid a spooky fare ')+good(-a)];
+     case 'booTea':return [tr('勝手にお茶会！','Tea for everyone!'),tr('「みんな、おかわりは？ お代はこの人持ち！」','“More tea? It’s on this passenger!”'),tr('ほかの家に'+money(b)+'ずつおごった ','Treated each rival to '+money(b)+' of tea ')+good(-a)];
+     case 'chew':return [tr('切符をパクリ！','A tasty ticket!'),tr('「穴をあけるだけのつもりが、つい……」','“I only meant to punch a hole in it…”'),tr('「'+cardName(a)+'」を食べられた！','Mist ate the '+cardName(a)+' card!')];
+     case 'whistleLost':return [tr('汽笛が消えた！','Missing whistle!'),tr('「これ、夜中に鳴らすと楽しいんだよね」','“I love blowing this at midnight!”'),tr('汽笛を1つ隠された！','Mist hid one whistle!')];
+     case 'ward':return [tr('傘でブロック！','Umbrella to the rescue!'),tr('「あれっ？ すり抜けられないぞ！」','“Why can’t I float through that?”'),tr('大きな傘がいたずらを防いだ！','One umbrella stopped the prank!')];
+   }
+ }
+ function goalPanel(a){
+   return `<section class="goldPayment">
+     <div class="payTop">${prizeCup(74)}<div><small>${name(a.id)} · ${city(a.hit)}</small><strong>${signed(a.amount)}</strong></div></div>
+     <div class="payMath"><span>${tr('通常賞金','Prize')} <b>${money(a.base)}</b></span>
+       <span>${tr('ゴールボーナス','Goal bonus')} <b>${signed(a.bonus)}</b></span>
+       ${a.extra?`<span>${tr(a.streak+'連続','Streak '+a.streak)} <b>${signed(a.extra)}</b></span>`:''}</div>
+   </section>`;
+ }
+ function hauntPanel(a){
+   return `<div class="mistTicket">${mistArt(78)}<div><small>${tr('ゴールから最も遠い','Farthest from the goal')} · ${spaces(a.far)}${a.tied>1?tr('（同距離から抽選）',' (tie by lot)'):''}</small>
+     <b>${tr(name(a.who)+'にミストが取りついた！','Mist haunts '+name(a.who)+'!')}</b>
+     <span>${a.final?tr('最後の到着！ いたずらはお休み。','Last stop! No more pranks.'):tr('通過か同じマスでなすりつけ！','Pass or land on a rival to hand Mist over!')}</span></div></div>`;
+ }
+ function hauntInfo(){
+   const haunted=s?.ghost?.who,playing=s&&scene==='race',rivals=playing&&haunted!=null?s.people.filter(q=>q.id!==haunted).sort((a,b)=>R.board(s).dist[s.people[haunted].pos][a.pos]-R.board(s).dist[s.people[haunted].pos][b.pos]):[];
+   sheet(art('ticket',23)+booTitle(),`<div class="mistCard">${mistArt(100)}
+     <div><strong>${haunted==null?tr('「最初のゴールでお会いしましょう！」','“See you at the first goal!”'):tr(name(haunted)+'に取りつき中！','Following '+name(haunted)+'!')}</strong>
+     <p>${tr('呪いの切符を握った車掌さん。手番の最後に'+ghostRate+'の確率で、お金やカード、汽笛を狙います。','A conductor with a cursed ticket. At turn end there’s a '+ghostRate+' chance Mist goes after cash, a card or a whistle.')}</p></div></div>
+     <div class="mistTips"><b>${tr('なすりつけるには？','How do I pass Mist?')}</b>
+       <p>${tr('相手の列車を通過するか、同じマスに止まると、最初に出会った家にミストが移ります。移せるときは行き先に「なすりつけ」が出ます。','Pass or land on a rival. Mist transfers to the first train you meet. Look for “Pass Mist” when choosing a stop.')}</p>
+       <p>${tr('転送届なら遠くの家にも移せます。大きな傘はいたずらを1回防ぎます。','A Forwarding slip works at any distance. An umbrella stops one prank.')}</p>
+       <p>${tr('一番乗りで通常賞金に加えて£200。ゴールのたびに、その街から一番遠い家に取りつき直します。同距離なら抽選です。','First to the goal earns the prize plus £200. Each goal moves Mist to the family farthest from that town. Ties are drawn at random.')}</p>
+     </div>
+     ${rivals.length?`<div class="mistRivals">${rivals.map(q=>btn('locate/'+q.pos,avatar(q.id,30)+`<span>${name(q.id)}</span><b>${spaces(R.board(s).dist[s.people[haunted].pos][q.pos])}</b>`+art('aim',17),'soft')).join('')}</div>`:''}
+     ${btn('close',tr('わかった！','Got it'),'primary wide')}`,'ghostGuide');
+ }
+ function prankSheet(e){
+   const [title,words,outcome]=mischief(e),guard=e.key==='ward';
+   se(guard?'card':'haunt');
+   sheet(art(guard?'umbrella':'ticket')+(guard?tr('いたずらを防いだ！','Prank blocked!'):tr('ミストのいたずら！','Mist strikes!')),
+    `<div class="prankCard">${mistArt(132,guard?'ward':'prank')}<h3>${title}</h3><p>${words}</p></div>
+    <div class="prankCost">${avatar(e.id,38)}<span>${name(e.id)}<b>${outcome}</b></span></div>
+    ${btn('afterPrank',tr('次へ','Continue')+art('arrow',18),'primary wide')}`,'trick',false);
+ }
+ function contactDetail(r){
+   const position=s.people[r.tag].pos,index=r.path.indexOf(position,1),stop=index===r.path.length-1;
+   return tr(index+'マス目 · '+spot(position)+(stop?'に停車':'を通過'), 'Step '+index+' · '+(stop?'Land on ':'Pass ')+spot(position));
+ }
+ function handoffSheet(){
+   const plans=R.escapes(s);
+   if(!plans.length)return hauntInfo();
+   sheet(mistArt(37)+tr('なすりつける相手','Pass Mist to a rival'),`
+     <p class="fine">${tr('相手を選ぶと、通過または同じマスに止まれるルートを表示します。','Pick a train to preview a route that passes it or lands on it.')}</p>
+     <div class="mistRivals">${plans.map(r=>btn('tagPick/'+r.tag,avatar(r.tag,43)+`<span><b>${name(r.tag)}</b><em>${contactDetail(r)}</em><small>${s.people[r.tag].pos===r.at?tr('同じマスでなすりつけ','Share a stop'):tr('行き先 ','Stop · ')+spot(r.at)+' · '+spaces(r.path.length-1)}${r.boost?tr('（汽笛1つ）',' (1 whistle)'):''}</small></span>`+art('arrow',21),'soft')).join('')}</div>`,'tagPicker');
+ }
+ function handoffButton(){
+   if(!underCurse())return '';
+   const list=R.escapes(s);
+   return list.length?btn('tagList',mistArt(27)+tr('なすりつけ','Pass Mist')+art('arrow',14),'tagAction'):btn('billInfo',mistArt(23)+tr('なすりつけ方','Pass tips'),'tagExplain');
+ }
+ function selectHandoff(id){
+   const r=R.escapes(s).find(v=>v.tag===id);if(!r)return;
+   closeSheet();boost=r.boost;sortStops='smart';preview(r.at);
+ }
+ function hauntedToast(e,received=false){
+   const line=received&&['pass','send'].includes(e.key)?tr(name(e.id)+'からミストが飛び移ってきた！','Mist jumped to your train from '+name(e.id)+'!'):tell(e);
+   return `<span class="booToast">${mistArt(39,e.key==='nap'?'sleep':incident(e)?'prank':'grin')}<span>${line}</span></span>`;
  }
 
 // Interactive, pan-and-zoom illustrated board. Only the tokens change while moving.
@@ -6392,6 +6690,43 @@ const Express=(()=>{
    <path d="M-25 11-3 9" stroke="#ffc652" stroke-width="4"/>
    </g>`;
  }
+ // Keep the spirit in world coordinates so it can lag behind on corners and
+ // cross between two trains independently of the camera or their scale.
+ function parkedMist(id){
+   const b=R.board(s),p=s.people[id],n=b.nodes[p.pos],same=s.people.filter(q=>q.pos===p.pos);
+   const step=Math.min(71,193/same.length),dx=(same.indexOf(p)-(same.length-1)/2)*step;
+   const carX=n.x+dx,carY=n.y-26;
+   const poses=[[-82,-46],[-77,-80],[-46,-98],[-8,-105],[66,-75],[77,-47]];
+   let cost=Infinity,place;
+   for(const [i,[u,v]] of poses.entries()){
+     const x=carX+u,y=carY+v;
+     let score=i*38;
+     if(x<46||x>atlasW-46||y<42)score+=1e5;
+     for(const q of b.nodes)if(q.id!==n.id&&Math.abs(q.x-x)<154&&Math.abs(q.y-y)<170){
+       const d=Math.hypot(q.x-x,q.y-y);
+       if(d<82)score+=(82-d)**2;
+       if(q.city&&Math.abs(q.x-x)<116&&Math.abs(q.y+50-y)<55)score+=830;
+     }
+     for(const q of same)if(q.id!==id){
+       const gap=Math.hypot(u-(same.indexOf(q)-same.indexOf(p))*step,v);
+       if(gap<77)score+=(77-gap)**2*2;
+     }
+     if(score<cost){cost=score;place={x,y,carX,carY}}
+   }
+   return place;
+ }
+ function placeMist(x,y,carX,carY,lean=0){
+   const sprite=$('mapMist'),chain=$('mistRibbon');
+   if(!sprite||!chain)return;
+   sprite.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${lean.toFixed(1)})`);
+   const tether=`M${x} ${y+13} Q${(x+carX)/2} ${Math.max(y+11,carY)+24} ${carX} ${carY+4}`;
+   chain.setAttribute('d',tether);$('goldTether').setAttribute('d',tether);
+ }
+ function restingMist(id){
+   const {x,y,carX,carY}=parkedMist(id);
+   placeMist(x,y,carX,carY);
+   return {x,y,carX,carY};
+ }
  function pieces(){
    const b=R.board(s),p=R.actor(s);
    const group=s.people.filter(q=>q.id!==p.id).concat(p);
@@ -6401,20 +6736,27 @@ const Express=(()=>{
      const step=many?Math.min(71,193/same.length):0;
      const scale=many?(active?.98:.79)*step/71:active?1.08:.8;
      const dx=(ix-(same.length-1)/2)*step;
-     const tagged=s.bill?.who===q.id;
+     const tagged=s.ghost?.who===q.id;
      return `<g id="engine${q.id}" transform="translate(${n.x+dx} ${n.y-8-(active?5:0)}) scale(${scale})">
       ${active?'<ellipse cy="12" rx="47" ry="19" fill="#ffff9e" stroke="#fff" stroke-width="5"/>':''}
       <g class="cab">${trainPiece(q.id,n.sea)}</g>
       <g transform="translate(-23 -47)"><circle r="18" fill="${colours[q.id]}" stroke="#fff8d6" stroke-width="3"/><text y="8" font-size="21" font-weight="900" text-anchor="middle" fill="white">${q.id+1}</text></g>
-      ${tagged?`<g transform="translate(-15 ${n.y<140?-82:-112}) scale(.61)">${billArt(100).replace('<svg ','<svg overflow="visible" ')}</g>`:''}
+      ${tagged?`<circle cy="-12" r="54" fill="none" stroke="#fff2bf" stroke-width="5" opacity=".8"/><circle cy="-12" r="54" fill="none" stroke="#8244bc" stroke-width="5.5" stroke-dasharray="10 11" class="mistRing"/>`:''}
     </g>`;
-   }).join('');
+   }).join('')+(s.ghost?`<g id="mapHaunt">
+     <path id="mistRibbon" d="" stroke="#472367" stroke-width="9" fill="none" stroke-linecap="round"/>
+     <path id="goldTether" d="" stroke="#ffe08a" fill="none" class="spiritTether" stroke-width="4.2" stroke-dasharray="3 9" stroke-linecap="round"/>
+     <g id="mapMist"><ellipse rx="34" ry="31" fill="#734cb6" opacity=".49"/><g transform="translate(-43 -45)">${mistArt(86)}</g></g>
+   </g>`:'');
+   if(s.ghost)restingMist(s.ghost.who);
  }
- async function animatePath(ids,cpu=false){
+ async function animatePath(ids,cpu=false,tag=-1){
    if(!motion()||!ids||ids.length<2||cpu&&speed===0||skipSeq)return;
    const p=R.actor(s),b=R.board(s),team=p.id,who=$('engine'+team);if(!who)return;
    focusCam(ids[0],cam.scale,false);tracePath(ids,true);who.parentNode.appendChild(who);
    let facing=1,atSea=false;
+   let trailing=underCurse(team)?restingMist(team):null;
+   let lastFrame=performance.now();
    for(let i=1;i<ids.length;i++){
      if(skipSeq||cpu&&speed===0)break;
      const u=b.nodes[ids[i-1]],v=b.nodes[ids[i]],duration=cpu?175/speed:Math.max(80,178-ids.length*5);
@@ -6428,12 +6770,39 @@ const Express=(()=>{
        const start=performance.now();
        function frame(now){
          const t=Math.min(1,(now-start)/duration),h=Math.sin(t*Math.PI)*8;
-         who.setAttribute('transform',`translate(${u.x+(v.x-u.x)*t} ${u.y+(v.y-u.y)*t-12-h}) scale(1.15)`);
+         const x=u.x+(v.x-u.x)*t,y=u.y+(v.y-u.y)*t-12-h;
+         who.setAttribute('transform',`translate(${x} ${y}) scale(1.15)`);
+         if(trailing){
+           const dx=v.x-u.x,dy=v.y-u.y,len=Math.hypot(dx,dy)||1;
+           const alpha=1-Math.exp(-Math.max(1,now-lastFrame)/45);
+           const followX=x-(dx/len)*55-facing*12,followY=y-(dy/len)*54-40;
+           trailing.x+=(followX-trailing.x)*alpha;trailing.y+=(followY-trailing.y)*alpha;
+           placeMist(trailing.x,trailing.y,x-facing*27,y-9,-13*dx/len);
+           lastFrame=now;
+         }
          if(t<1&&!skipSeq)requestAnimationFrame(frame);else resolve();
        }
        requestAnimationFrame(frame);
      });
+     if(trailing&&tag>=0&&s.people[tag].pos===v.id&&!skipSeq){
+       const origin=trailing,dest=parkedMist(tag),duration=cpu?420/speed:440;
+       se('handoff');
+       await new Promise(resolve=>{
+         const then=performance.now();
+         function leap(now){
+           const t=Math.min(1,(now-then)/duration),r=t*t*(3-2*t);
+           placeMist(origin.x+(dest.x-origin.x)*r,origin.y+(dest.y-origin.y)*r-Math.sin(t*Math.PI)*65,dest.carX,dest.carY,Math.sin(2*Math.PI*t)*19);
+           if(t<1&&!skipSeq)requestAnimationFrame(leap);else resolve();
+         }
+         requestAnimationFrame(leap);
+       });
+       trailing=null;
+       const recipient=$('engine'+tag);
+       if(recipient)who.querySelectorAll('circle[cy="-12"][r="54"]').forEach(el=>recipient.appendChild(el));
+       boardToast(mistArt(40)+tr(name(tag)+'に乗り移った！','Mist jumped to '+name(tag)+'!'));
+     }
    }
+   if(!cpu)boardToast('');
  }
  function boardToast(html){
    const el=$('boardToast');if(!el)return;el.hidden=!html;el.innerHTML=html||'';
@@ -6448,8 +6817,11 @@ const Express=(()=>{
    switch(e.key){
      case 'card':return tr(cardName(a)+'を使った','Played '+cardName(a));
      case 'swap':return tr(name(a)+'と場所を交換','Swapped with '+name(a));
-     case 'send':return tr(name(a)+'にツケトリ卿が同行！','Sir Bill is following '+name(a));
-     case 'pass':return tr(name(a)+'にツケトリ卿をパス！','Passed Sir Bill to '+name(a)+'!');
+     case 'send':return tr(name(a)+'にミストを転送！','Sent Mist to '+name(a)+'!');
+     case 'haunt':return tr('ゴールから'+spaces(b)+'の'+name(a)+'にミストが取りついた！','Mist haunts '+name(a)+', '+spaces(b)+' away!');
+     case 'pass':return tr(name(a)+'にミストをなすりつけた！','Passed Mist to '+name(a)+'!');
+     case 'nap':return tr('ミストは居眠り中。何も起きなかった。','Mist snoozed. No prank this turn.');
+     case 'ward':case 'chew':case 'phantomFare':case 'booTea':case 'whistleLost':return mischief(e)[2];
      case 'payout':return tr('臨時配当','Extra dividend')+' '+good(a);
      case 'collect':return tr('他の家から集金','Collected from rivals')+' '+good(a);
      case 'move':return (b?spaces(b)+' → ':tr('気球で ','Balloon to '))+spot(a);
@@ -6458,7 +6830,7 @@ const Express=(()=>{
      case 'helper':return tr(city(a)+'を独占！ ','Monopoly in '+city(a)+'! ')+t(RAIL_HELPERS[b][1]);
      case 'sea':return tr('船の運賃','Ferry fares')+' '+good(a);
      case 'doubles':return tr('ゾロ目ボーナス！','Matching dice!')+' '+good(a);
-     case 'goal':return tr(city(a)+'に一番乗り！','First to '+city(a)+'!')+' '+good(b)+(c>1?tr(' · '+c+'連続！',' · Streak of '+c):'');
+     case 'goal':return tr(city(a)+'に一番乗り！','First to '+city(a)+'!')+' '+good(b)+(d?tr('（ボーナス'+money(d)+'込み）',' (incl. '+money(d)+' bonus)'):'')+(c>1?tr(' · '+c+'連続！',' · Streak of '+c):'');
      case 'stamp':return tr(city(a)+'のスタンプを獲得','New stamp from '+city(a))+' · '+b;
      case 'regionMedal':return tr('16都市の旅の勲章','16-town tour honour')+' '+good(a);
      case 'allTowns':return tr('全32都市制覇！ 旅の勲章','All 32 towns! Tour honour')+' '+good(a);
@@ -6478,17 +6850,16 @@ const Express=(()=>{
      case 'full':return tr('カードの代わりに','Instead of a card')+' '+good(a);
      case 'take':return tr(cardName(a)+'を入手！','Picked up '+cardName(a));
      case 'festival':return t(RAIL_FAIRS[s.region][a][0])+(b?tr('　出目 '+b,' · Roll '+b):'')+' '+(c?good(c):tr('惜しい！ 汽笛＋1','So close! +1 whistle'));
-     case 'bill':return tr((b===2?'最後の':'')+'ツケを支払った','Paid Sir Bill')+' '+good(-a);
-     case 'leave':return tr('ツケトリ卿は飛び去った！','Sir Bill flew away!');
-     case 'rescue':return name(a)+' '+tr('に応援の汽笛と'+(b?'£100':'特急券'),'receives a whistle and '+(b?'£100':'a Super Express'));
+     case 'bill':return tr('過去の請求','Previous fare')+' '+good(-a);
+     case 'leave':return tr('請求終了','Fare settled');
      default:return '';
    }
  }
  const headChip=(id,icon,label)=>btn(id,art(icon,18)+`<span>${label}</span>`,'headChip',`aria-label="${label}" title="${label}"`);
  function renderHead(){
-   const n=s.goal,p=R.actor(s);
+   const n=s.goal,p=R.actor(s),won=s.award?.final;
    $('railHead').innerHTML=`<div class="dateBox"><span class="seasonEmblem s${R.season(s)}">${['✿','☀','❦','❄'][R.season(s)]}</span><div><strong>${yearText(R.year(s))} <em>${season(R.season(s))}</em></strong><small>${tr('残り','Left')} ${R.remaining(s)} / ${s.years*4} ${tr('ターン','turns')}</small></div></div>
-    ${btn('goal',art('flag',26)+`<span class="flagLabel">${tr('目的地','Goal')}</span><strong>${city(n)}</strong><span class="steps">${tr('あと','')} ${spaces(R.distance(s,p.pos))}</span><span class="bonus">${art('coin',17)} ${money(s.prize)}</span>`,'headGoal')}
+    ${btn('goal',art('flag',26)+`<span class="flagLabel">${tr('目的地','Goal')}</span><strong>${city(n)}</strong><span class="steps">${won?tr('到着！','Arrived!'):tr('あと ','')+spaces(R.distance(s,p.pos))}</span><span class="bonus">${art('coin',17)} ${won?signed(s.award.amount):money(R.payout(s))}</span>`,'headGoal')}
     <div class="headTools">${headChip('history','log',tr('速報','News'))}${btn('speed',art('speed',15)+speedLabel(),'speed',`title="${tr('CPUの速さ','CPU speed')}" aria-label="${tr('CPUの速さ','CPU speed')} ${speedLabel()}"`)}${iconBtn('menu','menu',tr('メニュー','Menu'))}</div>`;
  }
  function renderSeats(){
@@ -6496,10 +6867,10 @@ const Express=(()=>{
    const ranks=R.ranking(s);
    $('railSeats').innerHTML=s.people.map(p=>{
      const r=ranks.find(v=>v.id===p.id);
-     return btn('profile/'+p.id,`<span class="rankMark r${r.rank}">${rank(r.rank)}</span>${avatar(p.id,44)}
+     return btn('profile/'+p.id,`<span class="rankMark r${r.rank}">${rank(r.rank)}</span>${avatar(p.id,44)}${underCurse(p.id)?`<span class="hauntedBadge" title="${booTitle()}">${mistArt(30)}</span>`:''}
      <span class="seatDetails"><strong>${name(p.id)} <small>${p.human?'P'+(p.id+1):'CPU'}</small></strong>
      <span class="worth">${tr('純資産 ','Net ')}<b>${money(r.total)}</b></span></span>
-     <span class="toGoal">${s.bill?.who===p.id?billArt(30):art('flag',15)}${spaces(R.distance(s,p.pos))}</span>`,'trainSeat '+(p.id===s.active?'active':''),`style="--team:${colours[p.id]};--dark:${ink[p.id]}"`);
+     <span class="toGoal">${art('flag',15)}${spaces(R.distance(s,p.pos))}</span>`,'trainSeat '+(underCurse(p.id)?'haunted ':'')+(p.id===s.active?'active':''),`style="--team:${colours[p.id]};--dark:${ink[p.id]}"`);
    }).join('');
  }
  function wallet(){
@@ -6515,24 +6886,23 @@ const Express=(()=>{
    return `<div class="statsLine">${btn('profile/'+p.id,`<span>${tr('物件','Plots')} <b>${R.holdings(s,p)}</b></span><span>${tr('年収','Income')} <b>${money(sum)}</b></span>`,'plainStats')}<span class="statusTags">${p.tea!==-1?art('tea',18):''}${p.shield?art('umbrella',17)+p.shield:''}${art('bell',17)}×${p.bells}</span></div>`;
  }
  function scare(){
-   const b=s.bill;
-   if(!b||b.who!==s.active)return '';
-   return btn('billInfo',billArt(44)+`<span>${tr('ツケトリ卿が同行中','Sir Bill aboard')} · ${money([60,110,180][b.age])}<small>${tr('他家を通過して押しつけよう！','Pass a rival to hand him over!')}</small></span>`,'billAlert');
+   if(!underCurse())return '';
+   return btn('billInfo',mistArt(44)+`<span>${tr('ミストが取りついた！','Mist is following you!')}<small>${tr('相手を通過してなすりつけよう！','Pass a rival to hand Mist over!')}</small></span>`+art('help',16),'billAlert');
  }
  function cardTip(p){
    const d=R.distance(s,p.pos),has=k=>R.playable(s,k);
    if(s.used)return ['',tr('使用済み','Card played')];
    if(d>0&&d<=6&&has('choose'))return ['choose',tr('指定席券の'+d+'で目的地へ！','Reserve a '+d+' to reach the goal!')];
-   if(s.bill?.who===s.active&&has('post'))return ['post',tr('転送届でツケトリ卿を送れる！','Forward Sir Bill to a rival!')];
+   if(underCurse()&&has('post'))return ['post',tr('転送届でなすりつけ！','Send Mist to a rival!')];
    if(d>=7&&has('super'))return ['super',tr('特急券ならサイコロ3個！','Roll 3 dice with Super Express!')];
    if(d>=6&&has('express'))return ['express',tr('急行券ならサイコロ2個！','Roll 2 dice with Express!')];
    if(R.remaining(s)===1&&has('pay'))return ['pay',tr('今のうちに配当をもらおう！','Claim a final dividend!')];
-   if(s.bill?.who===s.active&&has('cover'))return ['cover',tr('大きな傘で請求を防げる！','An umbrella can cover this bill!')];
+   if(underCurse()&&has('cover'))return ['cover',tr('大きな傘でいたずら対策！','Block a prank with an umbrella!')];
    if(has('bargain')&&p.cash>=550&&d<6)return ['bargain',tr('商談券で空き物件が2割引！','Save 20% on unsold properties!')];
    return ['',p.cards.length?tr('振る前に1枚使えます','One before rolling'):tr('黄色の駅で手に入る','Visit a ticket stop')];
  }
  function ticketTile(k,i,tip){
-   return btn('card/'+i,cardIcon(k,23)+`<span>${cardName(k)}</span>`,'ticketTile t'+(Object.keys(RAIL_CARDS).indexOf(k)%4)+(tip===k?' suggestCard':''),`title="${t(RAIL_CARDS[k][2])}" ${R.playable(s,k)?'':'disabled'}`);
+   return btn('card/'+i,cardIcon(k,23)+`<span>${k==='post'&&!underCurse()?tr('転送届（待機）','Slip (on hold)'):cardName(k)}</span>`,'ticketTile t'+(Object.keys(RAIL_CARDS).indexOf(k)%4)+(tip===k?' suggestCard':''),`title="${t(RAIL_CARDS[k][2])}" ${R.playable(s,k)?'':'disabled'}`);
  }
  function ready(){
    const p=R.actor(s),[tip,tipText]=cardTip(p),left=Math.min(3-p.visits.length%3,R.board(s).ids.length-p.visits.length);
@@ -6557,7 +6927,7 @@ const Express=(()=>{
    const p=R.actor(s),festival=s.events.find(e=>e.key==='festival'&&e.args[3]);
    if(festival)return art('star',17)+`<span>${tell(festival)}</span>`+art('arrow',16);
    if(!lastRecap.length)return art('tea',20)+`<span>${t(cfg().feature)}</span>`;
-   const pick=lastRecap.find(e=>e.key==='rent'&&e.args[1]?.[p.id]>0||e.key==='buyout'&&e.args[2]===p.id)||lastRecap.find(e=>e.key==='goal'||e.key==='helper'||e.key==='pass')||lastRecap.at(-1);
+   const pick=lastRecap.findLast(e=>e.key==='goal')||lastRecap.find(e=>e.key==='rent'&&e.args[1]?.[p.id]>0||e.key==='buyout'&&e.args[2]===p.id)||lastRecap.find(e=>e.key==='goal'||e.key==='helper'||e.key==='pass')||lastRecap.at(-1);
    return art('log',18)+`<span>${name(pick.id)}　${tell(pick)}</span>`+art('arrow',16);
  }
  function resetChoice(){
@@ -6598,20 +6968,20 @@ const Express=(()=>{
  function hintRoute(r){
    const n=R.board(s).nodes[r.at],p=R.actor(s),due=n.type==='C'?R.dues(s,r.at,p.id).reduce((a,v)=>a+v,0):0;
    const notes=[];
-   if(n.id===s.goal)notes.push(tr('一番乗り ','First! ')+money(s.prize));
-   if(r.tag>=0)notes.push(tr('卿をパス','Pass Bill'));
+   if(n.id===s.goal)notes.push(tr('一番乗り ','First! ')+money(R.payout(s)));
+   if(r.tag>=0)notes.push(tr(name(r.tag)+'になすりつけ','Pass Mist to '+name(r.tag)));
    if(r.fare)notes.push(tr('船','Ferry')+' +'+money(r.fare));
    if(due)notes.push(p.shield?tr('傘で家賃免除','Covered by umbrella'):tr('家賃','Rent')+' '+money(due));
    if(n.type==='C'){
      const prices=R.stock(s,r.at).map(k=>R.cost(s,r.at,k));
-     if(R.canTakeAll(s,r.at)&&prices.reduce((a,v)=>a+v,0)<=p.cash-(p.shield?0:due)+(s.goal===n.id?s.prize:0)+r.fare+(p.tea>=0&&p.tea!==n.id?180:0)+(!p.visits.includes(n.id)&&p.visits.length%3===2?250:0))notes.push(tr('独占可','Buy all'));
+     if(R.canTakeAll(s,r.at)&&prices.reduce((a,v)=>a+v,0)<=p.cash-(p.shield?0:due)+(s.goal===n.id?R.payout(s):0)+r.fare+(p.tea>=0&&p.tea!==n.id?180:0)+(!p.visits.includes(n.id)&&p.visits.length%3===2?250:0))notes.push(tr('独占可','Buy all'));
      else if(prices.length)notes.push(tr('物件 ','From ')+money(Math.min(...prices))+tr('〜',''));
      else if(R.whole(s,r.at,p.id))notes.push('+£160');
      else if(R.year(s)>1)notes.push(tr('買収可','Buyout'));
      if(p.tea>=0&&p.tea!==n.id)notes.push('+£180');
      else if(s.teaShops.includes(n.id))notes.push(tr('茶葉','Tea'));
      if(!p.visits.includes(n.id)&&p.visits.length%3===2)notes.push('+£250');
-     if(!p.visits.includes(n.id)&&p.visits.length===15)notes.push('+£500');
+     if(!p.visits.includes(n.id)&&p.visits.length===R.board(s).ids.length-1)notes.push('+£500');
    }else notes.push(({R:tr('出費','Expense'),B:tr('収入','Bonus'),Y:tr('3枚から選ぶ','Pick 1 of 3'),F:tr('大勝負','Test your luck'),M:tr('サプライズ','Surprise')})[n.type]);
    return notes.join(' · ');
  }
@@ -6624,12 +6994,12 @@ const Express=(()=>{
    const sel=list.find(r=>r.at===at);
    return `<div class="routeHeader"><span class="diceRow">${outcomeDice()}<b>${boost?`<small>${n}→</small>`:''}${spaces(n+boost)}</b></span>
     ${opt.length>1?`<div class="shiftRoll" aria-label="${tr('汽笛で出目を調整','Adjust roll with a whistle')}"><span>${art('bell',16)}${p.bells}</span>${[-1,0,1].filter(v=>opt.includes(v)).map(v=>btn('boost/'+v,v===0?tr('元','0'):v===1?'+1':'−1','',check(v===boost))).join('')}</div>`:''}</div>
-    <div class="choiceLine"><b>${tr('行き先を選ぶ','Choose a stop')} <small>${list.length}</small></b><span>${boost?tr('汽笛1つを消費','Uses 1 whistle'):tr('目的地まで','To goal')}</span></div>
+    <div class="choiceLine">${handoffButton()||`<b>${tr('行き先を選ぶ','Choose a stop')} <small>${list.length}</small></b>`}<span>${boost?tr('汽笛1つを消費','Uses 1 whistle'):tr('目的地まで','To goal')}</span></div>
     ${sorting(list)}<div class="routeList">${list.map((r,i)=>{
      const type=R.board(s).nodes[r.at].type;
-     return btn('at/'+r.at,`<span class="tileMini tile${type}">${({R:'−',B:'＋',Y:'★',F:'✦',M:'?',C:art('shop',17)})[type]}</span><span class="optionInfo"><b>${spot(r.at)}</b><small>${hintRoute(r)}</small></span><strong>${r.at===s.goal?art('trophy',23):spaces(R.distance(s,r.at))}</strong>`,'rOption '+(at===r.at?'chosen':'')+(s.goal===r.at?' jackpot':''),check(at===r.at))
+     return btn('at/'+r.at,`<span class="tileMini tile${type}">${({R:'−',B:'＋',Y:'★',F:'✦',M:'?',C:art('shop',17)})[type]}</span><span class="optionInfo"><b>${spot(r.at)}</b><small>${hintRoute(r)}</small></span><strong>${r.at===s.goal?art('trophy',23):spaces(R.distance(s,r.at))}</strong>`,'rOption '+(r.tag>=0?'withMist ':'')+(at===r.at?'chosen':'')+(s.goal===r.at?' jackpot':''),check(at===r.at))
     }).join('')}</div>
-    <div class="routeConfirm">${btn('move',`<span>${spot(at)}${tr('へ進む',' · Go')}</span>`+art('arrow',21),'primary wide')}</div>`;
+    <div class="routeConfirm">${btn('move',`<span>${sel.tag>=0?tr(name(sel.tag)+'になすりつけて進む','Pass Mist to '+name(sel.tag)):spot(at)+tr('へ進む',' · Go')}</span>`+art('arrow',21),'primary wide')}</div>`;
  }
  function numberDesk(){
    const d=R.distance(s,R.actor(s).pos);
@@ -6648,7 +7018,7 @@ const Express=(()=>{
      case 'goal':return tr('賞金','Prize')+good(b);
      case 'protected':return tr('傘で防御','Covered');
      case 'load':return tr('茶葉を積載','Tea loaded');
-     case 'pass':return tr('卿をパス','Passed Bill');
+     case 'pass':return tr('なすりつけ成功！','Passed Mist!');
      default:return tell(e);
    }
  }
@@ -6695,13 +7065,13 @@ const Express=(()=>{
    return `<div class="receipt"><div class="receiptTitle">${main?friend(k,66):k?building(k,57):evt?friend(RAIL_FAIRS[s.region][evt.args[0]][4],57):art(s.events.some(e=>e.key==='red')?'umbrella':'ticket',36)}
    <b>${main?tr(city(p.pos)+'を独占！','You own '+city(p.pos)+'!'):evt?t(RAIL_FAIRS[s.region][evt.args[0]][0]):spot(p.pos)}</b></div>
    <div class="receiptEvents">${items.length?items.map(e=>`<div>${e.key==='helper'?t(perk(k)[0])+' · '+t(perk(k)[1]):tell(e)}</div>`).join(''):tr('この街での買い物を見送りました。','No purchase this time.')}</div></div>
-   ${s.bill?.who===p.id?`<div class="billing">${billArt(32)}${p.shield?tr('傘で次の請求を防御','Umbrella covers this bill'):tr('終了時の請求 ','Bill due ')+money([60,110,180][s.bill.age])}</div>`:''}
+   ${underCurse(p.id)?`<div class="billing">${mistArt(34)}${p.shield?tr('大きな傘でいたずらを防げます','Umbrella ready'):tr('手番の最後に'+ghostRate+'でいたずら！',ghostRate+' chance of a prank at turn end!')}</div>`:''}
    ${btn('end',next+art('arrow',20),'primary wide')}`;
  }
  function renderDesk(reset=true){
    const el=$('railDesk'),p=R.actor(s),f=s.phase;
    const prev=el.querySelector('.routeList')?.scrollTop||0;
-   const loading=busy||!p.human||hold;el.dataset.room=p.cards.length<=2&&!s.used&&s.bill?.who!==p.id?'yes':'no';
+   const loading=busy||!p.human||hold;el.dataset.room=p.cards.length<=2&&!s.used&&!underCurse(p.id)?'yes':'no';
    const screen={ready,route:routeDesk,shop:shopDesk,number:numberDesk,ticket:ticketDesk,fair:fairDesk,end:turnDone};
    el.dataset.page=loading?'moving':f;el.style.setProperty('--team',colours[p.id]);
    const html=loading?`<div class="travelWait">${!p.human?avatar(p.id,88):art('train',58)}<h3>${busy?(p.human?tr('移動中…','Travelling…'):name(p.id)+tr('の番',' is playing')):tr('交代です','Pass the device')}</h3><div id="cpuReport">${s.events.slice(-3).map(tell).join('<br>')}</div>${!p.human?btn('skip',art('speed',17)+tr('自分の番までスキップ','Skip to my turn'),'soft'):''}</div>`:screen[f]?screen[f]():`<div class="travelWait">${btn('showResults',tr('決算を見る','See standings'),'primary')}</div>`;
@@ -6718,11 +7088,11 @@ const Express=(()=>{
    const key=R.town(s,s.goal),p=R.actor(s),a=s.award;
    const award=!first&&a;
    sheet(art(award?'trophy':'flag')+(award?tr('目的地に一番乗り！','First to the destination!'):tr('最初の目的地','Your first destination')),`
-    ${award?`<div class="bigWin">${avatar(a.id,57)}<span>${name(a.id)} · ${city(a.hit)}<b>${good(a.amount)} ${a.streak>1?tr(a.streak+'連続','Streak '+a.streak):''}</b></span></div>`:''}
-    ${!award||a.who>=0?`<div class="revealTicket"><small>${award?tr('次の目的地','Next destination'):t(cfg().title)}</small>
+    ${award?goalPanel(a)+hauntPanel(a):''}
+    ${!award||!a.final?`<div class="revealTicket"><small>${award?tr('次の目的地','Next destination'):t(cfg().title)}</small>
       <div class="townSeal">${building(key,86)}<span id="stationRoll">${label(key)}</span></div>
-      <div class="ticketPrize">${art('flag',18)} ${spaces(R.distance(s,p.pos))} <b>${art('trophy',19)} ${money(s.prize)}</b></div></div>`:''}
-    ${award&&a.who>=0?`<div class="helperNote">${billArt(54)}<span>${tr('一番遠かった'+name(a.who)+'にツケトリ卿がついた！','Sir Bill joins '+name(a.who)+', who was furthest away!')}</span></div>`:''}
+      <div class="ticketPrize">${art('flag',18)} ${spaces(R.distance(s,p.pos))} <b>${art('trophy',19)} ${money(R.payout(s))}</b></div>${first?`<div class="prizeLine">${tr('通常賞金 '+money(s.prize)+' ＋ ゴールボーナス '+money(R.GOAL_BONUS),'Prize '+money(s.prize)+' + goal bonus '+money(R.GOAL_BONUS))}</div>`:''}</div>`:''}
+    ${first?`<div class="mistIntroduction">${mistArt(50)}<span>${tr('ゴールから一番遠い家にミストが取りつきます。他の列車を通過するか、同じマスでなすりつけ！','Mist haunts the family farthest from each goal. Pass or land on a rival to hand the ghost over!')}</span></div>`:''}
     ${first?`<div class="howTo"><p><b>${tr('① ぴったり到着で賞金','1. Land exactly on the goal for the prize')}</b>${tr('　汽笛を1つ使うと、出目を1だけ増減できます。',' Spend one whistle to change your roll by one.')}</p>
       <p><b>${tr('② 物件を買って冬に決算','2. Buy properties for winter dividends')}</b>${tr('　3件集めて街を独占すると年収2倍！ 最後は純資産で勝負。',' Own all three to double town income. Highest net worth wins!')}</p>
       <p class="regional">${art('tea',20)} ${t(cfg().feature)}</p></div>`:''}
@@ -6742,16 +7112,22 @@ const Express=(()=>{
    if(!s||!R.actor(s).human)return;
    hold=true;renderDesk();
    const p=R.actor(s);
-   sheet(art('people')+tr('次の人に交代','Pass the device'),`<div class="passScreen">${avatar(p.id,90)}<h3>${name(p.id)}${tr('の番',' to play')}</h3><p>${dateLine()} · ${tr('目的地','Goal')}　${city(s.goal)}</p>${btn('pass',tr('準備OK！','I’m ready'),'primary wide')}</div>`,'passScreen',false);
+   sheet(art('people')+tr('次の人に交代','Pass the device'),`<div class="passScreen">${avatar(p.id,90)}<h3>${name(p.id)}${tr('の番',' to play')}</h3><p>${dateLine()} · ${tr('目的地','Goal')}　${city(s.goal)}</p>
+    ${s.ghost?`<div class="mistIntroduction">${mistArt(46)}<span>${underCurse(p.id)?tr('ミストがあなたに取りついた！ ほかの列車を通過するか同じマスに止まって移そう。','Mist is on your train! Pass or land on a rival to hand the ghost over.'):tr(name(s.ghost.who)+'にミストが取りついています。','Mist is following '+name(s.ghost.who)+'.')}</span></div>`:''}
+    ${btn('pass',tr('準備OK！','I’m ready'),'primary wide')}</div>`,'passScreen',false);
  }
  function showCard(k){
    const card=RAIL_CARDS[k];
    previewCard=k;
    const list=R.targets(s,k);
    const target=['fly','switch','post'].includes(k);
+   const flightOption=i=>{
+     const rival=underCurse()?s.people.find(q=>q.id!==s.active&&q.pos===i):null;
+     return building(R.town(s,i),42)+`<span>${city(i)} · ${spaces(R.distance(s,i))}${rival?`<br><small>${tr(name(rival.id)+'になすりつけ','Pass Mist to '+name(rival.id))}</small>`:''}</span>`;
+   };
    sheet(art('ticket')+tr('手札を使う','Play a card'),`<div class="bigCard">
     ${cardIcon(k,58)}<h3>${cardName(k)}</h3><p>${t(card[2])}</p></div>
-    ${!target?btn('play/'+k,tr('このカードを使う','Play this card'),'primary wide'):`<div class="choices">${list.map(i=>btn('play/'+k+'/'+i,k==='fly'?building(R.town(s,i),42)+city(i)+' · '+spaces(R.distance(s,i)):avatar(i,35)+name(i)+' · '+spaces(R.distance(s,s.people[i].pos)),'soft')).join('')}</div>`}
+    ${!target?btn('play/'+k,tr('このカードを使う','Play this card'),'primary wide'):`<div class="choices">${list.map(i=>btn('play/'+k+'/'+i,k==='fly'?flightOption(i):avatar(i,35)+name(i)+(k==='post'?' · '+spot(s.people[i].pos):' · '+spaces(R.distance(s,s.people[i].pos))),'soft')).join('')}</div>`}
     <p class="fine">${tr('使えるのは1手番に1枚です。','One card per turn.')}</p>`,'cardChoice');
  }
  function showHandReplace(k){
@@ -6770,6 +7146,8 @@ const Express=(()=>{
  function profile(id){
    const p=s.people[id],stats=R.ranking(s).find(r=>r.id===id),plots=R.board(s).ids.filter(n=>s.owners[n].includes(id));
    sheet(art('trophy')+tr('資産と物件','Portfolio'),`<div class="bigWin">${avatar(id,60)}<span>${rank(stats.rank)}　${name(id)}${p.name?' · '+defaultName(id):''}<b>${tr('純資産','Net worth')} ${money(stats.total)}</b></span></div>
+    ${underCurse(id)?btn('billInfo',mistArt(36)+booTitle()+tr('が同行中',' is following')+art('help',17),'soft wide'):''}
+    ${p.goalBonuses?`<div class="bonusTotal">${prizeCup(34)} ${tr('ゴールボーナス累計','Goal bonuses received')} ${good(p.goalBonuses)}</div>`:''}
     <div class="statGrid">${[[tr('所持金','Cash'),money(p.cash)],[tr('不動産','Property'),money(stats.assets)],[tr('年収','Income'),money(stats.income)],[tr('一番乗り','Wins'),p.goals],[tr('訪問都市','Towns'),p.visits.length],[tr('独占','Sets'),stats.sets]].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('')}</div>
     <p class="helperNote">${art('star',20)} ${tr('今年は「'+activity(s.specialty)+'」の収入が1.5倍！','This year '+activity(s.specialty).toLowerCase()+' earn 1.5×!')}</p>
     ${trendSheet()}
@@ -6802,18 +7180,17 @@ const Express=(()=>{
    const r=s?.region||settings.region;
    const notes=[
      [tr('最初のサイコロ','First roll'),tr('出た目で担当キャラが決まります。人は1人ずつ振り、CPUは自動で抽選。すでに出た目は自動で振り直します。全員が急行券とキャラ固有のカード1枚を持って、ロンドンから出発します。','Roll for your character. Players take turns and the CPU rolls automatically. Duplicates are re-rolled. Everyone leaves London with an Express ticket and a character card.')],
-     [tr('ゴールと純資産','Winning the race'),tr('目的地にぴったり止まると賞金。最終年は賞金が£120アップ。連続なら最大£200を上乗せ。1人1回ずつ動くと季節が変わり、先頭の家も順に交代。春・夏・秋・冬で1年です。最後の冬の決算後に、現金と物件評価額の合計で順位が決まります。同額なら同順位。','Land exactly on the goal to win. Final-year prizes rise by £120. A streak adds up to £200. Everyone plays once per season. The starting family rotates. Cash plus property after the last winter determines the winner. Ties share the rank.')],
+     [tr('ゴールと純資産','Winning the race'),tr('目的地にぴったり止まると通常賞金に加え、毎回ゴールボーナス£200！ 表示される金額はボーナス込みです。最終年は賞金が£120アップ。連続なら最大£200を上乗せ。1人1回ずつ動くと季節が変わり、先頭の家も順に交代。春・夏・秋・冬で1年です。最後の冬の決算後に、現金と物件評価額の合計で順位が決まります。同額なら同順位。','Land exactly on the goal to get the normal prize plus £200 every time. The display includes this bonus. Final-year prizes rise by £120. A streak adds up to £200. Everyone plays once per season. The starting family rotates. Cash plus property after the last winter determines the winner. Ties share the rank.')],
      [tr('サイコロと汽笛','Rolling and whistles'),tr('白く光るマスか一覧を選び、進むボタンで確定。線路上での折り返しはできません。汽笛1つで出目を±1できます。毎春、手持ちが4つ未満なら1つ補充。カードは振る前に1枚まで。夏は全員にご当地イベントの招待が届きます。','Choose a glowing square or an item in the list, then go. No immediate U-turns. One whistle adjusts the total by one. Receive one each spring if you have fewer than four. Play up to one card before rolling. Everyone is invited to a local event each summer.')],
      [tr('物件と独占','Property and monopolies'),tr('3件で街を独占。年収が2倍になり、最初の独占時に仲間の助けを受けられます。今年の人気業種★は収入1.5倍。相手の物件に止まるとその年収の半分を支払います。2年目以降、訪問ごとに1件だけ相手から評価額の1.5倍で買い取れます。','All three properties double town income and earn a first-time helper. A starred sector earns 1.5× this year. A visitor pays half the annual yield to rival owners. From year two, one rival plot per visit can be bought at 150% of value.')],
-     [tr('お助けと逆転','Catch up'),tr('一番乗りが出ると、その街から最も遠い家にツケトリ卿が出現。手番の終わりに£60、£110、£180と最大3回請求します。他の列車を通過するか、同じマスに着くと押しつけられます。現金がマイナスでも続行可能。決算で首位から£250以上離れた最下位の1家には特急券と汽笛を支給します。','Sir Bill follows the family furthest from each won goal. His three end-of-turn bills are £60, £110 and £180. Pass or stop on another train to hand him over. Negative cash is allowed. At year-end, a trailing family at least £250 behind first gets a Super Express and a whistle.')],
+     [booTitle(),tr('ゴールのたびに、その街から最も遠い家にミストが取りつきます。同距離なら抽選です。手番の終わりに40％の確率で運賃を取る、カードを食べる、汽笛を隠す、ほかの家にお茶をおごる、のどれかをします。大きな傘で1回防げます。','Mist haunts the family farthest from the town just reached. Ties are drawn at random. At turn end there is a 40% chance of a fare, a card eaten, a whistle hidden or tea for your rivals. An umbrella blocks one prank.')],
+     [tr('なすりつけと逆転','Pass the ghost'),tr('相手を通過するか同じマスに止まると、最初に出会った相手に移ります。行き先の「なすりつけ」で候補を確認。転送届なら距離を問わず移せます。ゴールしたら距離で決め直します。現金がマイナスでも続行可能。決算で首位から£250以上離れた最下位の1家には特急券と汽笛を支給します。','Pass or land on a train to haunt the first rival you meet. Use “Pass Mist” to preview routes or play a Forwarding slip to reach anyone. Goals override contact. You can play with negative cash. At year-end, the last family gets a Super Express and a whistle if £250 or more behind first.')],
      [t(RAIL_MAPS[r].title),t(RAIL_MAPS[r].feature)+tr('。','. ')+tr('初めて止まる街のスタンプを3つ集めるごとに、£250と汽笛1つ。同じ対戦中に全32都市をすべて回ればさらに£500。金色の道は最短ルートの一例。地図ボタンで英国全体を表示し、見たい場所をタップすると拡大します。路線図や商いはゲーム用です。','Every three new town stamps earn £250 and a whistle. Visit all 32 in one match for £500. Gold indicates one shortest route. Open the full map and tap anywhere to zoom in. Routes and businesses are fictionalised.')]];
    sheet(art('help')+tr('特急対決の遊び方','How to play Express'),content+`<div class="guideNotes">${notes.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>${btn('close',tr('わかった！','Got it'),'primary wide')}`,'rules');
  }
- function billInfo(){
-   sheet(billName(),`<div class="bigCard">${billArt(106)}<p>${tr('手番の終わりに £60 → £110 → £180 の順で取り立てられます。3回の請求で飛び去ります。','The bills rise from £60 to £110 to £180. He leaves after the third.')}</p><b>${tr('別の列車を通過するか、同じマスに止まろう！','Pass or land on another train to hand him over!')}</b></div>${btn('close','OK','primary wide')}`,'billInfo');
- }
  function gameMenu(){
    sheet(art('menu')+tr('旅のメニュー','Menu'),`<div class="menuList">
+    ${btn('billInfo',mistArt(37)+booTitle()+art('arrow',16),'soft ghostLink')}
     ${btn('rules',art('help')+tr('遊び方','How to play'),'soft')}${btn('album',art('album')+tr('旅のアルバム','Travel album'),'soft')}
     ${btn('music',art('music')+' BGM '+(RailMusic.enabled?'ON':'OFF'),'soft',check(RailMusic.enabled))}${btn('history',art('log')+tr('旅の速報','Travel news'),'soft')}${btn('sound',art(sounds?'sound':'mute')+tr('効果音 ','Sound ')+(sounds?'ON':'OFF'),'soft')}
     ${btn('speed',art('speed')+tr('CPUの速さ ','CPU speed ')+speedLabel(),'soft')}
@@ -6881,6 +7258,9 @@ const Express=(()=>{
  function arrived(){
    busy=false;collect();syncTurn();
    if(s.award){confetti();se('arrival');destination(false)}
+   else if(s.events.some(e=>e.key==='pass')){
+     se('handoff');showNotice(hauntedToast(s.events.find(e=>e.key==='pass')),2400);
+   }
    else if(s.phase==='ticket')se('card');
    else if(s.events.some(e=>e.key==='red'))se('bill');
    else se('stop');
@@ -6899,7 +7279,7 @@ const Express=(()=>{
    const path=currentRoutes().find(r=>r.at===at);
    if(!path)return;
    busy=true;renderDesk();
-   await animatePath(path.path);
+   await animatePath(path.path,false,path.tag);
    if(!R.move(s,path.at,boost)){busy=false;return drawScreen()}
    arrived();
  }
@@ -6910,6 +7290,7 @@ const Express=(()=>{
    if(s.phase==='route')return revealRoll();
    if(k==='fly')return arrived();
    syncTurn();
+   if(k==='post'){se('handoff');return showNotice(hauntedToast(s.events.at(-1)),2200)}
    if(s.phase==='ready')showNotice(cardName(k)+' · '+t(RAIL_CARDS[k][2]),1800);
  }
  async function humanFair(risk){
@@ -6930,18 +7311,26 @@ const Express=(()=>{
    else{
      const fees=lastRecap.reduce((sum,e)=>sum+(e.key==='rent'?e.args[1][s.active]||0:0)+(e.key==='buyout'&&e.args[2]===s.active?e.args[3]:0),0);
      const message=s.events.find(e=>e.key==='rescue');
-     if(fees)showNotice(tr('家賃・物件売却の収入 ','Rent and sale income ')+good(fees));
+     const goal=lastRecap.findLast(e=>e.key==='goal');
+     const received=lastRecap.findLast(e=>['pass','send','haunt'].includes(e.key)&&e.args[0]===s.active);
+     if(underCurse()&&received)showNotice(hauntedToast(received,true),2900);
+     else if(goal)showNotice(name(goal.id)+' · '+tell(goal),2500);
+     else if(fees)showNotice(tr('家賃・物件売却の収入 ','Rent and sale income ')+good(fees));
      else if(message)showNotice(tell(message));
-     else if(R.actor(s).id===s.bill?.who)showNotice(billName()+tr('にご注意！',' is aboard!'));
+     else if(underCurse())showNotice(booTitle()+tr('にご注意！',' is aboard!'));
    }
  }
  async function finishHuman(){
    if(s.phase!=='end')return;
    busy=true;
-   const prev=s.active,recap=R.finishTurn(s);
+   const recap=R.finishTurn(s);
    storeRace();lastRecap=[];
-   const tail=recap.find(e=>e.key==='bill');
-   if(tail){se('bill');showNotice(name(prev)+' '+tell(tail),1450);await wait(480)}
+   const tail=recap.find(incident);
+   if(tail){
+     busy=false;renderSeats();return prankSheet(tail);
+   }
+   const nap=recap.find(e=>e.key==='nap');
+   if(nap&&motion()){boardToast(hauntedToast(nap));await wait(830);boardToast('')}
    sendNext();
  }
  async function driveCPU(){
@@ -6960,20 +7349,25 @@ const Express=(()=>{
        const txt=`<span>${name(p.id)}${play}</span><span class="diceRow">${outcomeDice()} <b>${spaces(R.total(s))}</b></span>`;
        boardToast(txt);if(!skipSeq&&speed!==0)se('tick');
        renderDesk();pieces();await wait(880,true);
-       const plan=R.aiAct(s);if(!plan)throw Error('No route');
-       await animatePath(plan.path,true);
+       const plan=R.aiRoute(s);if(!plan)throw Error('No route');
+       await animatePath(plan.path,true,plan.tag);
+       if(!R.move(s,plan.at,plan.boost))throw Error('CPU move failed');
      }
      if(epoch!==e)return;
      if(['shop','ticket','fair'].includes(s.phase))R.aiAct(s);
      if(s.phase!=='end')throw Error('Unexpected CPU state '+s.phase);
      const head=name(p.id)+' → '+spot(p.pos);
-     const msg=s.events.find(e=>e.key==='goal')||s.events.find(e=>e.key==='helper')||s.events.at(-1);
-     const sub=s.award&&s.award.who>=0?tr('次は ','Next ')+city(s.goal)+' · '+money(s.prize):'';
-     if(s.award&&speed!==0&&!skipSeq){confetti();se('stop')}
-     boardToast(`<b>${head}</b><span>${tell(msg)}</span>${sub?`<small>${sub}</small>`:''}`);
+     const msg=s.events.find(e=>e.key==='goal')||s.events.find(e=>e.key==='pass'||e.key==='send')||s.events.find(e=>e.key==='helper')||s.events.at(-1);
+     const sub=s.award?name(s.award.who)+tr('にミスト！',' is haunted!')+(s.award.final?'':tr('　次は ',' · Next ')+city(s.goal)):'';
+     if(s.award&&speed!==0&&!skipSeq){confetti();se('arrival')}
+     boardToast(`<b>${head}</b><span>${tell(msg)}</span>${sub?`<small>${mistArt(33)} ${sub}</small>`:''}`);
      drawScreen();focusCam(p.pos);
      await wait(s.award?2500:1350,true);
      const events=R.finishTurn(s);lastRecap.push(...events);storeRace();
+     const tail=events.find(incident);
+     if(tail&&!skipSeq&&speed!==0&&motion()){
+       boardToast(hauntedToast(tail));se(tail.key==='ward'?'card':'haunt');renderSeats();await wait(1750,true);
+     }
    }
    if(e!==epoch)return;
    boardToast('');sendNext();
@@ -7076,7 +7470,10 @@ const Express=(()=>{
    if(action==='motion'){quiet=!quiet;write('quiet',quiet);document.body.classList.toggle('quiet',quiet);return gameMenu()}
    if(action==='history')return history();
    if(action==='profile')return profile(n);
-   if(action==='billInfo')return billInfo();
+   if(action==='billInfo')return hauntInfo();
+   if(action==='afterPrank'&&menu==='trick'){closeSheet();return sendNext()}
+   if(action==='tagList')return handoffSheet();
+   if(action==='tagPick'&&menu==='tagPicker')return selectHandoff(n);
    if(action==='town')return townSheet(n);
    if(action==='showResults')return settlement();
    if(action==='continue'){
