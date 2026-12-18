@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="theme-color" content="#102f4d"><meta name="description" content="英国を駆ける鉄道すごろく。家族や友達、CPUと特急対決。物件を集める旅と、1770年から始まる大家の物語。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国すごろく 代々大家！ — v3.2</title>
+<title>英国すごろく 代々大家！ — v3.3</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -1186,6 +1186,140 @@ body[data-mode=dynasty] header{gap:3px 7px}body[data-mode=dynasty] header .stat,
  .mistTicket{margin:5px 0}
 }
 
+/* Illustrated family register. Keep the main board readable on small phones. */
+.heirPin{pointer-events:none;display:inline-block;vertical-align:middle;flex:none;filter:drop-shadow(0 1px 0 #1d35551c)}
+#express .kinShortcut,#railSheet .kinLink{display:flex;align-items:center;justify-content:flex-start;gap:9px;background:linear-gradient(110deg,#daf4e7,#eff7e4);color:#174f46;border:1px solid #88bcac;border-radius:11px;padding:4px 10px;min-height:36px;text-align:left;font-size:13px;line-height:1.35}
+#railSheet .kinLink{grid-column:1/-1;justify-content:center}
+#express .kinShortcut>span{flex:1;overflow-wrap:anywhere}
+#express .kinShortcut.urgent{color:#822b22;border-color:#d17958;background:#ffecdb}
+#express .trainSeat.expired{background:#dfded6;color:#566577;filter:grayscale(.85);font-size:12px}
+.kinCast,.profileKin,.kinTriptych,.kinTriptych>div,.kinHeader>div:first-child,.kinMeters>div>span,.kinChoices,.kinBook>div,.winterCash,.kinTotal,.takeOver,.takeOver>div,.kinWinterCaps>div{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.kinCast,.profileKin{background:#e8f4e1;border-radius:12px;color:#1e5647;font-size:13px;line-height:1.5;padding:6px 11px;margin-bottom:10px}
+.kinCast span{flex:1;text-align:right;font-size:12px}
+#railSheet:is(.kinSheet,.kinAdoptSheet,.kinEmergency,.winterWill,.kinEnd,.kinGameOver) .sheetTop{background:linear-gradient(105deg,#123c48,#235a56);border-bottom:2px solid #e3bb76}
+#railSheet:is(.kinSheet,.winterWill) .sheetIn{padding:14px 17px 16px}
+.kinHeader{border:1.5px solid #77a393;background:radial-gradient(ellipse at 52% 70%,#fffdeb60,#fffae100 70%),linear-gradient(170deg,#e9f7e5,#c5e7d9);border-radius:15px;padding:7px 14px 12px;box-shadow:inset 0 0 0 3px #fff9;position:relative;color:#164d47;line-height:1.35}
+.kinHeader>div:first-child,.winterCash,.kinTotal{justify-content:space-between}
+.kinHeader>div:first-child{font-size:14px;padding:2px 0 7px;border-bottom:1px dashed #72a090}
+.kinHeader>div:first-child>span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.kinTriptych{margin-top:12px;justify-content:space-around;gap:4px;text-align:center}
+.kinTriptych>div{flex:1;min-width:0;flex-direction:column;gap:0}
+.kinPhoto,.heirSpace{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--kin,64px);height:var(--kin,64px);border-radius:50%;overflow:hidden;background:#fff6d4;border:2px solid #fff3cb;box-shadow:0 0 0 1px #947039,0 2px 6px #122b3b2e}
+.kinPhoto img.portrait{margin:0;width:100%;height:100%;object-fit:cover;box-shadow:none;border:0}
+.heirSpace{border:2px dashed #93ae98;background:#fbfff2bd;box-shadow:none}
+.heirSpace:not(.welcomed) svg{opacity:.52;filter:grayscale(.5)}
+.heirSpace.welcomed{border:2px solid #d39538;background:#fff2bc}
+.kinTriptych small,.takeOver small{color:#3c6662;font-size:11.5px;display:block;margin-top:6px}
+.kinTriptych b,.takeOver b{font-size:15px;color:#123c49}
+.kinMeters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:11px 0 0}
+.kinMeters>div{border-radius:12px;background:#ffeddc;padding:7px 10px 9px;box-shadow:inset 0 0 0 1px #edc4a6;color:#944046}
+.kinMeters>div+div{background:#edf4dc;color:#225952;box-shadow:inset 0 0 0 1px #c9d7b1}
+.kinMeters>div>span{font-size:14px;gap:4px;line-height:1.2}.kinMeters b{font-size:19px;margin-left:auto}
+.kinMeters i{display:block;background:#522c3918;height:6px;border-radius:5px;margin:6px 0 8px;overflow:hidden}
+.kinMeters i>i{background:linear-gradient(90deg,#eb9c61,#d64856);margin:0}.kinMeters>div+div i>i{background:linear-gradient(90deg,#79c167,#2c957b)}
+#railSheet .kinSmall{background:#fffef5;color:#163e4a;box-shadow:0 2px #364c5733;border:1px solid #b6c0ba;border-radius:8px;font-size:13px;width:100%;min-height:32px;padding:5px 7px}
+.kinHint,.kinFine{font-size:12px;line-height:1.55;color:#536370;margin:7px 2px 9px}
+.kinFine{font-weight:700;color:#745135}.kinNews,.kinOutlook{font-size:14px;line-height:1.5;font-weight:800;padding:8px 10px;border-radius:10px;text-align:center;background:#ffefc5;color:#784311;overflow-wrap:anywhere;margin:9px 0}
+.kinNews,.kinOutlook.safe{color:#145144;background:#e1f5df}
+.kinOutlook.urgent{color:#862f27;background:#ffe1ce}
+.kinChoices{gap:10px;align-items:stretch}
+#railSheet .kinChoices button{border-radius:12px;font-size:15px;flex:1;min-width:0;min-height:47px;padding:6px 8px;gap:7px;line-height:1.3}
+#railSheet .kinMarry{color:white;background:linear-gradient(#dc6550,#b23331);border:1px solid #ad473a;box-shadow:0 3px #862c29}
+#railSheet .kinAdopt{color:#174e46;background:linear-gradient(#f5fff6,#d4f0df);border:1px solid #559785;box-shadow:0 3px #4d8978}
+#railSheet .kinChoices button:disabled,#railSheet .kinSmall:disabled{opacity:.55;filter:saturate(.52);box-shadow:none}
+#railSheet .kinBack{margin-top:8px;min-height:42px;font-size:14px}
+.kinBook{border:1px solid #d3c7ad;border-radius:10px;font-size:13px;line-height:1.45;background:#fffdf4;color:#254b52;margin:9px 0}
+.kinBook summary{cursor:pointer;padding:9px 12px;font-weight:800}
+.kinBook>div,.kinWinterCaps>div{border-top:1px dashed #c7c9b8;gap:13px;padding:8px 12px}
+.kinBook small{display:block;font-size:12px}.kinBirth{text-align:center;padding:6px 5px 17px;font-size:15px}
+.kinBirth>.face{margin:0 auto 14px}.kinBirth>svg{margin:0 auto 7px}
+#railSheet .kinBirth h3{font-size:23px;color:#1a5d55;line-height:1.45;margin:3px 0}
+#railSheet .kinBirth p{margin:10px 0;line-height:1.68;font-size:15px}
+.kinCash,.winterCash{background:#fff0c6;color:#604021;padding:6px 11px;border-radius:9px;font-size:14px;font-variant-numeric:tabular-nums}
+.winterCash{margin-bottom:7px}.takeOver{justify-content:space-evenly;margin-bottom:12px}
+.takeOver>div{gap:11px;line-height:1.39}.takeOver small{margin:0 0 2px}.takeOver>div:last-child .kinPhoto{box-shadow:0 0 0 2px #d09a35,0 0 0 5px #fce4a3}
+.willPrompt{text-align:center;line-height:1.4;padding:5px 0 10px}
+.willPrompt b{display:block;color:#164e4d;font-size:18px}.willPrompt small{font-size:13px}
+.willGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#railSheet .willChoice{flex-direction:column;align-items:stretch;border:1.5px solid #c3cbbd;background:#fffef9;gap:4px;line-height:1.3;border-radius:12px;color:#314953;padding:8px 11px;box-shadow:0 2px 0 #cbcac5;min-height:58px}
+#railSheet .willChoice>span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.willChoice>span i{margin-left:auto;font-style:normal;font-size:12px;border-radius:8px;background:#e2e9e7;padding:1px 6px;color:#405761}
+.willChoice>b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+#railSheet .willChoice[aria-pressed=true]{background:linear-gradient(155deg,#fff4c7,#ffe19b);box-shadow:0 2px 0 #bd8036,inset 0 0 0 1px #d18d33;border-color:#cd8423;color:#75350c}
+#railSheet .willChoice[aria-pressed=true] i{background:#9d4216;color:white}
+#railSheet .kinInventory p{padding:3px 12px 6px;margin:0;font-size:12px}
+.willBottom{position:sticky;bottom:-16px;padding:4px 0 3px;background:#fffaeb;box-shadow:0 -4px 7px #fffaeb}
+.kinTotal{font-size:14px;margin:0 4px 6px}.kinTotal strong{font-size:21px;color:#953e15;line-height:1.3}
+.kinWinterCaps{font-size:12px;line-height:1.4;background:#f2f5e1;border-radius:12px;color:#234f46;margin:9px 0}
+.kinWinterCaps>div{gap:9px;padding:7px 11px}.kinWinterCaps>div:first-child{border-top:none}
+.kinWinterCaps strong{white-space:nowrap;font-size:11.5px;margin-left:auto}
+#railSheet .lastStop h3{color:#a1372c}
+@media (prefers-reduced-motion:no-preference){
+ body:not(.quiet) .kinBirth>.heirPin,body:not(.quiet) .kinNews{animation:rrPop .4s ease-out}
+}
+@media(max-width:510px),(max-height:665px){
+ #railSheet:is(.kinSheet,.winterWill) .sheetIn{padding:10px 12px 13px}
+ .kinHeader{padding:6px 8px 9px}.kinTriptych{margin-top:9px}.kinHeader>div:first-child{font-size:12px;padding-bottom:5px}
+ .kinTriptych .kinPhoto,.heirSpace{width:50px;height:50px}.heirSpace .heirPin{width:38px;height:38px}
+ .kinTriptych small,.takeOver small{font-size:10px;margin-top:4px}.kinTriptych b,.takeOver b{font-size:12px}
+ .kinMeters{gap:8px;margin-top:8px}.kinMeters>div{padding:5px 8px 7px}.kinMeters b{font-size:16px}
+ .kinHint,.kinFine{font-size:11.5px;line-height:1.45}.kinOutlook,.kinNews{font-size:13px;padding:6px 7px}
+ #railSheet .kinChoices button{font-size:13px;gap:4px;padding:5px 4px}
+ #express .kinShortcut{min-height:33px;padding:3px 7px;font-size:12px;gap:5px}
+ #express .kinShortcut svg.heirPin{width:24px;height:24px}
+ .kinChoices .heirPin{width:24px;height:24px}
+ .kinCast{font-size:11.5px;gap:6px;padding:4px 7px}.kinCast span{font-size:11px}
+ .takeOver>div{gap:6px}.takeOver .kinPhoto{width:41px;height:41px}.takeOver{margin:1px 0 9px;gap:3px}
+ .winterCash{font-size:12px;padding:5px 8px}.willPrompt{padding:2px 0 7px}.willPrompt b{font-size:16px}.willPrompt small{font-size:12px}
+ #railSheet .willChoice{padding:5px 7px;min-height:52px;gap:3px}.willChoice>b{font-size:clamp(12px,3.5vw,15px);white-space:normal}
+ #railSheet .willChoice>span{font-size:12px;gap:4px}.willChoice>span i{font-size:11px;padding:1px 4px}
+ .willBottom{bottom:-13px}.kinWinterCaps>div{gap:6px;padding:5px 7px;font-size:11px}
+}
+@media(max-height:490px){.willBottom{position:static}}
+
+/* Story mode uses the same pins, beside the original property controls. */
+.storyCharm{color:#96394b;background:#fff1e6;border:1px solid #ebce8f;border-radius:20px;padding:2px 7px;white-space:nowrap}
+#familyStrip #adoptChild:enabled{background:#174d71;border-color:#12344f}
+#familyStrip #styleUp:enabled{background:#943854;border-color:#73223e}
+#familyStrip button:disabled{color:#5f6364;opacity:1;background:#e5e2d9;border-color:#c7c2b9}
+.inheritHeading{display:flex;gap:9px;align-items:center}
+.inheritHeading .heirPin{flex:none}
+.storyShares,.modal:has(.storyPick) #mbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.storyShares>div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;border:1px solid #ded5bd;border-radius:8px;background:#fffefb;font-size:13px;color:#35484c;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.storyShares .whole{color:#623605;background:#ffedb6;border-color:#c39027}
+.modal:has(.storyPick) #mbtns button{min-height:42px;white-space:normal;padding:8px 6px;font-size:13px}
+.modal:has(.storyPick) #mbtns button:not(:hover,:focus-visible){color:#134f4a;background:#eef6ec;box-shadow:0 2px #a3bbad;border:1px solid #aac8b9}
+.storyChronicle{margin:8px 0;border-radius:8px;border:1px solid #dbcfb7;padding:7px 10px;color:#1d4943;background:#fff9eb;font-size:13px}
+.storyChronicle summary{font-weight:bold;cursor:pointer}
+.storyChronicle p{margin:5px 0}
+@media(max-height:760px) and (min-width:511px){
+ #railSheet.winterWill .sheetIn{padding:9px 14px 10px}
+ #railSheet.winterWill .willChoice{min-height:51px;padding:5px 10px;gap:1px}
+ .willGrid{gap:6px}
+ .winterWill .willPrompt{margin:6px 0}
+}
+@media(max-width:490px){
+ .modal:has(.storyPick) #mbtns button{font-size:12px;line-height:1.4;padding:7px 4px}
+ .storyShares>div{flex-direction:column;align-items:start;gap:2px;padding:5px 7px}
+ .storyShares>div b{font-size:12px}
+}
+#mbtns button small{display:block;font-weight:500;font-size:12px;line-height:1.2;margin-top:3px}
+.modal:has(.storyPick) #mbtns button{line-height:1.3;padding:6px 5px}
+@media(max-width:510px),(max-height:660px){
+ .modal:has(.storyPick,.storyReview){padding:12px 11px;border-width:2px}
+ .modal :is(.storyPick,.storyReview){font-size:18px;margin:0 0 6px}
+ .modal :is(.storyPick,.storyReview) .heirPin{width:34px;height:34px}
+ .modal:has(.storyPick,.storyReview) p{font-size:13px;line-height:1.4;margin:6px 0}
+ .modal:has(.storyPick,.storyReview) .hint{font-size:12px;line-height:1.35}
+ .modal:has(.storyReview) #mbtns{position:sticky;bottom:-12px;z-index:1;background:var(--paper);box-shadow:0 -4px 6px #3c291511;margin:6px -4px -6px;padding:7px 2px;gap:6px}
+ .modal:has(.storyReview) #mbtns button{font-size:13px;min-height:40px;padding:7px 10px}
+ .storyShares{gap:4px}
+ .storyShares>div{gap:1px;padding:4px 7px;line-height:1.32}
+ .modal:has(.storyPick) #mbtns button{min-height:44px;font-size:13px}
+ .modal:has(.storyPick) #mbtns button small{font-size:11px}
+}
+@media(max-height:380px){.modal:has(.storyReview) #mbtns{position:static}}
+
 </style>
 </head>
 <body data-mode="home">
@@ -1234,7 +1368,7 @@ body[data-mode=dynasty] header{gap:3px 7px}body[data-mode=dynasty] header .stat,
     </div>
   </section>
 </main>
-<footer><span data-ui="英国すごろく 代々大家！ · v3.2 · jtecpc.co.uk" data-en="Landlords & Legacies · v3.2 · jtecpc.co.uk">英国すごろく 代々大家！ · v3.2 · jtecpc.co.uk</span> </footer>
+<footer><span data-ui="英国すごろく 代々大家！ · v3.3 · jtecpc.co.uk" data-en="Landlords & Legacies · v3.3 · jtecpc.co.uk">英国すごろく 代々大家！ · v3.3 · jtecpc.co.uk</span> </footer>
 <dialog id="toss" aria-label="サイコロ"></dialog>
 <div id="marketLayer" hidden>
   <div class="storeWindow" role="dialog" aria-modal="true" aria-labelledby="marketTitle">
@@ -1619,7 +1753,7 @@ const englishText={
  "駅": "Station",
  "地主貴族": "Landed gentry",
  "ハートウェル家": "Hartwell",
- "ロンドンにタウンハウス2軒と地方の農地を持つ。現金は少なめ。家訓（限嗣相続）で、土地は代替わりしても減らない。": "Two London townhouses and farmland, but little cash. An entail keeps your land intact when a new generation takes over.",
+ "ロンドンにタウンハウス2軒と地方の農地を持つ。現金は少なめ。物件を継承に選べば、すべての土地を残せる。": "Two London townhouses and farmland, but little cash. Choose Property at succession to preserve every plot.",
  "中産階級（商人）": "Merchant family",
  "ブレイク家": "Blake",
  "土地はないが現金と信用がある。商才が高い。一番バランスが良い。": "No land yet, but plenty of cash, good credit and a head for business. A balanced start.",
@@ -1631,7 +1765,7 @@ const englishText={
  "フランスから逃れてきた家系。信用履歴がなく借りにくいが、目利きで、絹織物の商いで毎年少し稼げる。世代を重ねると信用が上がる。": "Your family fled France. Borrowing is hard at first, but you have a keen eye for value. Silk brings in a yearly income and credit improves each generation.",
  "王家（ハノーヴァー家、のちのウィンザー家）": "Royal family",
  "ハノーヴァー家": "Hanover",
- "チートな家。何代替わっても、お金だけは必ず100%受け継げる。毎年、王室費（シビル・リスト）が入り、ロンドンとウィンザーの王室の土地を持つ。ただし不倫などの醜聞が3回起きると、王家の威信を失って没落する。※ゲームの当主は架空の人物です。": "Keep all your cash at succession. Start with Crown land in London and Windsor and a yearly Civil List payment. Three scandals cost you your privileges. Your character is fictional.",
+ "王室費で豊かな暮らしができる家。毎年、王室費（シビル・リスト）が入り、ロンドンとウィンザーの王室の土地を持つ。ただし不倫などの醜聞が3回起きると、王家の威信を失って没落する。※ゲームの当主は架空の人物です。": "Start with Crown land in London and Windsor and a yearly Civil List payment. Three scandals cost you your privileges. Your character is fictional.",
  "意志力": "Willpower",
  "醜聞・浪費を防ぎ、赤マスの損を軽くする": "Resist scandals and waste. Lose less on red spaces.",
  "魅力": "Charm",
@@ -2608,6 +2742,30 @@ function incomePreview(p,type){
   return EN?`Est. ${fmt(cash)}/year · ${fmt(visit)} per stop`:`年収目安 ${fmt(cash)}　停車家賃 ${fmt(visit)}`;
 }
 
+// Small hand-drawn pins used by both game modes. No external assets.
+function heirArt(key,size=48){
+ const star=(x,y)=>`<path transform="translate(${x} ${y})" fill="#ffc84c" stroke="#9b552c" stroke-width="1.4" d="M0-7 2-2 6 0 2 2 0 7-2 2-6 0-2-2Z"/>`;
+ const heart='<path d="M32 52 C30 47 6 35 8 21 C9 8 25 6 32 18 C39 6 55 8 56 21 C58 35 34 47 32 52Z" fill="#de5368" stroke="#783040"/><path fill="#ffa0a6" stroke="none" d="M12 21C14 11 26 11 29 18C21 15 16 20 15 26Z"/>';
+ const leaf='<path fill="#53ac7b" d="M30 42Q7 45 6 21Q29 18 30 42ZM34 36Q33 10 58 10Q60 35 34 36Z"/><path d="M33 55Q34 38 17 31M32 47Q32 31 46 22" stroke="#165545" stroke-width="4" fill="none"/>';
+ const rings=`<g stroke="#844525" stroke-width="9" fill="none"><circle cx="23" cy="36" r="15"/><circle cx="42" cy="36" r="15"/></g>
+   <g stroke="#fbb831" stroke-width="5" fill="none"><circle cx="23" cy="36" r="15"/><circle cx="42" cy="36" r="15"/></g>
+   <g stroke="#ffeda3" stroke-width="2.5" fill="none"><path d="M9 31Q11 22 22 21M29 28Q34 19 45 22M50 49Q55 46 57 40M12 46Q15 50 22 51"/></g>
+   <path d="M31 9 36 4H48L53 9 42 21Z" stroke="#714B39" fill="#70dce9"/><path d="M36 5 40 15 46 5" fill="white" stroke="none"/>${star(12,12)}`;
+ const crib=`<g stroke="#234966" stroke-width="3.3">
+    <path d="M14 28Q17 8 37 9L32 30Z" fill="#5fb6a7"/><path d="M34 10Q23 16 23 29M51 29L56 19H61M22 48L43 38M43 50L20 36" fill="none"/>
+    <path d="M8 27H54C52 49 14 50 8 27Z" fill="#e6a640"/><path d="M10 30H52" stroke="#ffe69a"/>
+    <circle cx="21" cy="53" r="6" fill="#fff4cf"/><circle cx="43" cy="53" r="6" fill="#fff4cf"/></g><g transform="translate(35 6) scale(.36)" stroke-width="5">${heart}</g>${star(9,15)}`;
+ const deed=`<path d="M12 17V10Q12 6 17 6H51C59 6 59 15 54 17H47V51Q47 56 42 56H11C3 56 3 45 10 45H15V16Z" fill="#ffdf8c" stroke="#844525"/>
+   <path d="M16 45V12Q17 7 12 7H46C53 7 48 14 48 16V49H16Z" fill="#fffbda" stroke="#844525"/>
+   <path d="M8 45H37Q32 50 40 56H11Q4 54 8 45Z" fill="#ffbd4e" stroke="#844525"/>
+   <path d="M23 17H40M23 24H36M23 31H32" fill="none" stroke="#a67750" stroke-width="3"/>
+   <path d="M41 42L37 60 45 55 50 60 54 42" fill="#ce334a" stroke="#8a3434"/><circle cx="47" cy="39" r="10" fill="#dc4761" stroke="#842a38"/><circle cx="47" cy="39" r="5" stroke="#ffdf75" fill="none"/>${star(8,20)}`;
+ const tree=`<path d="M9 55H55" stroke="#9d6740" stroke-width="4"/><path d="M29 54V40L17 29 21 26 30 33 33 14 37 14 36 34 46 24 50 28 36 43 37 54Z" fill="#d69849" stroke="#79472b"/>
+  ${[ [14,23,'#62b58b'],[34,12,'#77c599'],[51,22,'#46a67e'] ].map(([x,y,color])=>`<circle cx="${x}" cy="${y}" r="10" fill="${color}"/><circle cx="${x-3}" cy="${y-3}" r="2.8" fill="#d7f8ac" stroke="none"/>`).join('')}
+   <g transform="translate(17 24) scale(.47)" stroke-width="4">${heart}</g>`;
+ return `<svg class="heirPin ${key}" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" stroke="#155349" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">${{heart,leaf,rings,crib,deed,tree}[key]||tree}</svg>`;
+}
+
 // Original artwork for Mist, the ghost conductor. Every instance has its own
 // paint servers, so dialogs, the route map and the standings can coexist.
 let mistPaint=0;
@@ -2941,7 +3099,7 @@ const BTYPES={
 const BACKGROUNDS=[
   {id:"aristo",skills:["society"],name:"地主貴族",family:"ハートウェル家",stars:1,cash:1500,ltv:.6,buildMult:1.1,estate:150,city:"london",
     params:{biz:25,dex:10,know:40,eye:30,cred:60,charm:60,health:55,will:45},
-    desc:"ロンドンにタウンハウス2軒と地方の農地を持つ。現金は少なめ。家訓（限嗣相続）で、土地は代替わりしても減らない。"},
+    desc:"ロンドンにタウンハウス2軒と地方の農地を持つ。現金は少なめ。物件を継承に選べば、すべての土地を残せる。"},
   {id:"middle",skills:["nego"],name:"中産階級（商人）",family:"ブレイク家",stars:2,cash:2500,ltv:.6,buildMult:1.0,estate:0,city:"london",
     params:{biz:60,dex:15,know:40,eye:40,cred:50,charm:45,health:50,will:55},
     desc:"土地はないが現金と信用がある。商才が高い。一番バランスが良い。"},
@@ -2953,7 +3111,7 @@ const BACKGROUNDS=[
     desc:"フランスから逃れてきた家系。信用履歴がなく借りにくいが、目利きで、絹織物の商いで毎年少し稼げる。世代を重ねると信用が上がる。"},
   {id:"royal",skills:["society"],name:"王家（ハノーヴァー家、のちのウィンザー家）",family:"ハノーヴァー家",stars:0,cash:3000,ltv:.8,buildMult:1.2,estate:0,civil:400,city:"london",
     params:{biz:20,dex:5,know:45,eye:25,cred:80,charm:65,health:50,will:35},
-    desc:"チートな家。何代替わっても、お金だけは必ず100%受け継げる。毎年、王室費（シビル・リスト）が入り、ロンドンとウィンザーの王室の土地を持つ。ただし不倫などの醜聞が3回起きると、王家の威信を失って没落する。※ゲームの当主は架空の人物です。"},
+    desc:"王室費で豊かな暮らしができる家。毎年、王室費（シビル・リスト）が入り、ロンドンとウィンザーの王室の土地を持つ。ただし不倫などの醜聞が3回起きると、王家の威信を失って没落する。※ゲームの当主は架空の人物です。"},
 ];
 // 人物のパラメータ（0〜100）
 const PARAMS=[["will","意志力","醜聞・浪費を防ぎ、赤マスの損を軽くする"],["charm","魅力","子どもに恵まれやすく、縁談の持参金も増える"],["health","健康","長生きしやすく、病気に強い"],
@@ -3000,7 +3158,7 @@ function learnSkill(person){const nt=Object.keys(SKILLS).filter(s=>!person.skill
 // Family life advances once per quarter. People keep their own branches at succession.
 const MARRY_AGE=18, CARE_COST=100, CARE_GAIN=10;
 const quarter=()=>G.year*4+G.month/3;
-function marriageable(p){return !p.spouse&&ageOf(p)>=MARRY_AGE}
+function marriageable(p){return !p.spouse&&ageOf(p)>=MARRY_AGE&&p.params.charm>=MATCH_CHARM}
 function matchFor(p){
   const names=p.female?FIRST:FEMALE;
   return pick(names);
@@ -3132,7 +3290,7 @@ async function marriageOffer(){
   const html=`<h3>💍 ${EN?"A marriage proposal":"当主に縁談が届きました"}</h3>
     <div class="suitor">${personFace(p,68)}<div><b>${p.name} ${EN?`(${ageOf(p)})`:`（${ageOf(p)}歳）`}</b><br>${h.name} · ${fmt(h.cash)}</div></div>
     ${options.map(o=>`<div class="ev"><b>${localName(o.name)}</b>　${describe(o)}${h.cash+o.amount<0?(EN?" (not enough cash)":"（所持金不足）"):""}</div>`).join("")}
-    <p>${EN?"Children may arrive from one year after marriage, up to age 46. If you die unmarried or without a living child, your line ends.":"結婚から1年後以降、46歳までは子どもが生まれる可能性があります。当主が未婚のまま、または跡継ぎの子がいないまま亡くなると一家断絶です。"}</p>
+    <p>${EN?"Children may arrive from one year after marriage, up to age 46. You need Charm 40 to marry. With no living child, your line ends at death. You may also adopt for £300, even if single.":"結婚から1年後以降、46歳までは子どもが生まれる可能性があります。結婚には魅力40以上が必要です。子どもがいないまま当主が亡くなると一家断絶。未婚でも£300で養子を迎えられます。"}</p>
     <p class="hint">${EN?"View proposals again on the board. New matches each January.":"「縁談を見る」からいつでも再検討できます。お相手は毎年1月に変わります。"}</p>`;
   const result=await modal(html,[...options.filter(o=>h.cash+o.amount>=0).map(o=>({label:EN?`Marry ${localName(o.name)}`:`${o.name}と結婚する`,v:o})),{label:EN?"Decide later":"今は見送る",ghost:true,v:null}]);
   if(p!==h.head||!acceptMatch(h,result))return;
@@ -3443,7 +3601,7 @@ function modal(html,buttons){
     root.innerHTML=`<div class="modal-bg"><div class="modal">${html}<div class="row" id="mbtns"></div></div></div>`;
     const box=$("mbtns");
     (buttons||[{label:"OK",v:true}]).forEach(b=>{
-      const el=document.createElement("button");el.textContent=b.label;if(b.face)el.insertAdjacentHTML("afterbegin",b.face);if(b.ghost)el.className="ghost";
+      const el=document.createElement("button");el.textContent=b.label;if(b.halfNote){const sub=document.createElement("small");sub.textContent=b.halfNote;el.appendChild(sub)}if(b.face)el.insertAdjacentHTML("afterbegin",b.face);if(b.ghost)el.className="ghost";
       el.onclick=()=>{root.innerHTML="";if(marketOpen)$("marketLayer").inert=false;res(b.v);};box.appendChild(el);
     });
   });
@@ -3941,6 +4099,7 @@ async function yearlyProcess(fr=1){
   }
   for(let hi=0;hi<G.houses.length;hi++){
     const h=G.houses[hi];if(!h.alive)continue;
+    storyStudy(h);
     let i=inc[hi];
     i*=1+P(h,"biz")/250;
     i+=h.estate*G.mods.estate+h.trade+h.civil;
@@ -3967,6 +4126,7 @@ async function yearlyProcess(fr=1){
     if(!h.alive)continue;
     if(h.cpu&&P(h,"health")<40&&h.cash>250)recoverHealth(h);
     growBranch(h,h.head);
+    planStoryFamily(h);
   }
   if(!me().alive)return;
   if(Math.random()<.03*fr)fireEvent();
@@ -3993,74 +4153,180 @@ async function scandal(hi){
     h.scandals++;h.civil=Math.max(0,h.civil-100);
     sections.push(()=>(EN?`<br>Public outrage led Parliament to cut the Civil List. Scandals: ${h.scandals}/3.`:`王家の醜聞に国民は怒り、議会は王室費を減らした（醜聞${h.scandals}回目）。`));
     if(h.scandals>=3&&!h.fallen){h.fallen=true;h.civil=0;hd.params.cred=clampP(hd.params.cred-30);
-      sections.push(()=>(EN?"<br><b>Royal privileges lost! No more Civil List payments or full cash inheritance.</b>":`<br><b>王家の威信は地に落ちた。王室費は打ち切られ、お金を100%受け継ぐ特権も失った……。</b>`));}
+      sections.push(()=>(EN?"<br><b>Royal privileges lost! No more Civil List payments.</b>":`<br><b>王家の威信は地に落ちた。王室費は打ち切られた……。</b>`));}
   }
   addLog(()=>(EN?`Scandal · ${h.name}: ${txt().replace(/<[^>]+>/g,"")}`:`【醜聞】${h.name}：${txt().replace(/<[^>]+>/g,"")}`));
   if(hi===0)await modal((EN?`<h3>💔 Scandal · ${G.year}</h3><p>${txt()}</p><p class="hint">High charm with low willpower increases the risk of scandal.</p>`:`<h3>💔 醜聞（${G.year}年）</h3><p>${txt()}</p><p class="hint">魅力が高く意志力が低いほど、醜聞は起きやすくなります。</p>`));
 }
+// Long game: children grow up in their own branch, and can inherit as minors.
+const MATCH_CHARM=40,ADOPT_FEE=300,STYLE_COST=100,STYLE_GAIN=20;
+function canStartAdoption(h){
+ return !!h?.alive&&!G.over&&ageOf(h.head)>=MARRY_AGE&&!h.kids.length&&h.cash>=ADOPT_FEE;
+}
+function adoptStory(h){
+ if(!canStartAdoption(h))return false;
+ const p=h.head,child=newChild(p);child.adopted=true;h.cash-=ADOPT_FEE;
+ addLog(()=>EN?`${h.name} · ${p.name} adopted ${child.name} for £300. The child can inherit immediately.`:`${h.name}の${p.name}が£300で${child.name}を養子に迎えた。今日から跡継ぎの候補だ。`);
+ return child;
+}
+function canStyle(h){
+ return !!h?.alive&&!G.over&&h.head.styleYear!==G.year&&P(h,"charm")<100&&h.cash>=STYLE_COST;
+}
+function styleStory(h){
+ if(!canStyle(h))return false;
+ const p=h.head,prev=p.params.charm;
+ h.cash-=STYLE_COST;p.styleYear=G.year;p.params.charm=clampP(prev+STYLE_GAIN);
+ const next=p.params.charm;
+ if(!h.cpu)addLog(()=>EN?`${p.name} spent £100 improving Charm from ${prev} to ${next}.`:`${p.name}が£100で魅力を磨いた。魅力 ${prev} → ${next}。`);
+ return true;
+}
+function planStoryFamily(h){
+ if(!h.cpu||!h.alive||h.kids.length||ageOf(h.head)<18)return;
+ const p=h.head;
+ if(ageOf(p)>=35&&canStartAdoption(h))adoptStory(h);
+ else if(!p.spouse&&p.params.charm<MATCH_CHARM&&h.cash>=150)styleStory(h);
+}
+function familyTools(h){
+ const p=h.head,fee=fmt(ADOPT_FEE);
+ const style=p.styleYear===G.year?(EN?"Trained":"魅力アップ済み"):(EN?"Charm +20 · £100":"魅力を磨く £100");
+ const title=EN?"Adopt from age 18 without a marriage or a Charm requirement.":"18歳から、未婚でも魅力に関係なく養子を迎えられます。";
+ return `${!h.kids.length?`<button id="adoptChild" title="${title}" ${canStartAdoption(h)?"":"disabled"}>${EN?"Adopt":"養子縁組"} ${fee}</button>`:""}
+ <button id="styleUp" title="${EN?"Improve Charm by up to 20 once a year":"年に1回、魅力が最大20アップ"}" ${canStyle(h)?"":"disabled"}>${style}</button>`;
+}
+function bindStoryFamily(h,canAct){
+ const p=h.head,prev=p.params.charm,next=clampP(prev+STYLE_GAIN);
+ $("styleUp").onclick=async()=>{
+   if(!canAct()||!canStyle(h))return;
+   const yes=await modal(`<h3 class="inheritHeading">${heirArt('rings',44)}${EN?"Improve your charm":"魅力を磨く"}</h3>
+   <p>${EN?`Spend £100 on etiquette lessons? Charm will rise from ${prev} to <b>${next}</b>.`:`£100で社交の作法を学びますか？　魅力 ${prev} → <b>${next}</b>`}</p>
+   <p class="hint">${EN?"Once a year. Marriage requires age 18 and Charm 40.":"年に1回まで。18歳以上で魅力が40以上になると、縁談を受けられます。"}</p>`,
+   [{label:EN?"Spend £100":"£100で学ぶ",v:true},{label:EN?"Back":"戻る",ghost:true,v:false}]);
+   if(yes&&h.head===p&&styleStory(h)){se('card');render()}
+ };
+ if(!$("adoptChild"))return;
+ $("adoptChild").onclick=async()=>{
+   if(!canAct()||!canStartAdoption(h))return;
+   const yes=await modal(`<h3 class="inheritHeading">${heirArt('crib',46)}${EN?"Adoption":"養子縁組"}</h3>
+   <p>${EN?"Adopt a child for £300? No marriage or Charm requirement. A guardian will help if your child inherits before 18.":"£300で子どもを養子に迎えますか？　未婚でも、魅力が低くても、すぐに跡継ぎができます。18歳未満で家を継ぐときは後見人がつきます。"}</p>
+   <p>${EN?"Cash":"手持ちのお金"}　${fmt(h.cash)} → <b>${fmt(h.cash-ADOPT_FEE)}</b></p>`,
+   [{label:EN?"Adopt · £300":"£300で養子を迎える",v:true},{label:EN?"Back":"戻る",ghost:true,v:false}]);
+   if(!yes||h.head!==p)return;
+   const c=adoptStory(h);if(!c)return;
+   se('arrival');render();
+   await modal(`<h3 class="inheritHeading">${heirArt("crib",50)}${EN?"Welcome to the family!":"家族が増えました！"}</h3><p>${EN?`<b>${c.name}</b> has joined the ${h.name} family and can now inherit.`:`<b>${c.name}</b>が${h.name}の一員に。今日から家を継げるようになりました。`}</p>`);
+ };
+}
+const STORY_KEEPS=["cash","charm","health","cards","plots",...PK.filter(k=>!["charm","health"].includes(k)),"skills"];
+function storyLabel(k){
+ return PN[k]||({cash:EN?'Cash':'お金',cards:EN?'Cards':'カード',plots:EN?'Property':'物件',skills:EN?'Skills':'スキル'})[k];
+}
+function storyQty(k,n){
+ if(k==="cash")return fmt(n);
+ if(EN)return String(n);
+ return n+({cards:"枚",plots:"件",skills:"個"}[k]||"");
+}
+// Compare the very same snapshot that will be committed. No random losses.
+function storyEstate(hi,heir,keep){
+ const h=G.houses[hi],head=h.head;
+ if(!h.alive||!h.kids.includes(heir)||!STORY_KEEPS.includes(keep))return null;
+ const plots=G.plots.filter(p=>p.free===hi||p.lessee===hi).sort((a,b)=>valueFor(b,hi)-valueFor(a,hi)||a.id-b.id);
+ const before={cash:h.cash,cards:h.cards.length,plots:plots.length,skills:head.skills.length,...head.params};
+ const after=Object.fromEntries(STORY_KEEPS.map(k=>[k,k===keep?before[k]:Math.floor(before[k]/2)]));
+ const kept=plots.slice(0,after.plots),released=plots.slice(after.plots);
+ const tx=deathTax(G.year),gift=heir.gift||0;
+ const taxableGift=gift&&G.year-heir.giftYear<tx.gift?gift:0;
+ const taxableLand=kept.filter(p=>!p.trust).reduce((v,p)=>v+valueFor(p,hi),0);
+ // Treat duty as a separate liability so the exact amount chosen is passed on.
+ const duty=Math.round(Math.max(0,after.cash+taxableGift)*tx.money+taxableLand*tx.land);
+ return {hi,heir,keep,before,after,kept,released,duty,gift,taxableGift,tx};
+}
+function storyFreePlot(p,hi){
+ if(p.lessee===hi){
+   p.lessee=p.free==null||p.free===hi?null:"tenant";
+   if(p.lessee==null){p.leaseEnd=null;p.groundRent=0}
+   if(typeof p.free!=="number"||p.free===hi)p.trust=false;
+ }
+ if(p.free===hi){p.free=p.lessee!=null?"estate":null;p.trust=false}
+}
+function passStoryEstate(plan){
+ if(!plan)return false;
+ const {hi,heir,keep,after,released,duty,gift}=plan;
+ const h=G.houses[hi],old=h.head;
+ if(!h.alive||!h.kids.includes(heir))return false;
+ for(const k of PK)heir.params[k]=after[k];
+ heir.skills=old.skills.slice(0,after.skills);
+ h.cards=h.cards.slice(0,after.cards);
+ for(const p of released)storyFreePlot(p,hi);
+ h.cash=after.cash+gift;heir.gift=0;h.debt+=duty;
+ if(heir.edu)heir.studyDue=quarter()+1;
+ if(!heir.spouse)heir.offers=null;
+ h.head=heir;h.gen++;
+ if(h.bg==="immig")h.ltv=Math.min(.6,h.ltv+.12);
+ (h.historyLine??=[]).push({year:G.year,from:old.given,to:heir.given,gen:h.gen,adopted:!!heir.adopted,keep,amount:after[keep],duty});
+ const generation=h.gen;
+ addLog(()=>EN?`${heir.name} takes over as generation ${generation}. Kept all ${storyLabel(keep)} (${storyQty(keep,after[keep])}). Other categories halved. Duty of ${fmt(duty)} added to debt.`:`${heir.name}が${generation}代目に。${storyLabel(keep)}（${storyQty(keep,after[keep])}）をすべて継承。ほかは半分に。相続税など${fmt(duty)}を借金に計上。`);
+ return true;
+}
+function storyStudy(h){
+ const p=h.head;if(p.studyDue==null||quarter()<p.studyDue)return;
+ delete p.studyDue;p.params.know=clampP(p.params.know+15);p.params.will=clampP(p.params.will+10);
+ if(!h.cpu)addLog(()=>EN?`${p.name} put their schooling to use. Knowledge +15, Willpower +10 (max 100).`:`${p.name}が学んだことを活かした。知識＋15、意志力＋10（上限100）。`);
+}
+function storyRecord(h){
+ if(!h.historyLine?.length)return '';
+ return `<details class="storyChronicle"><summary>${EN?"Family history":"家系図"} · ${EN?`Generation ${h.gen}`:`${h.gen}代目`}</summary>${h.historyLine.map(r=>`<p>${r.year}　${localName(r.from)} → <b>${localName(r.to)}</b>${r.adopted?(EN?" (adopted)":"（養子）"):""}　${storyLabel(r.keep)} ${storyQty(r.keep,r.amount)}</p>`).join("")}</details>`;
+}
+function storyReview(plan){
+ const {hi,heir,keep,before,after,tx,gift,taxableGift,duty}=plan,h=G.houses[hi];
+ const message=EN?`${heir.name} keeps <b>all ${storyLabel(keep)}</b>. Other categories are halved, rounded down.`:`${heir.name}に<b>「${storyLabel(keep)}」をすべて</b>残します。ほかは半分で、端数は切り捨てます。`;
+ const fields=STORY_KEEPS.filter(k=>before[k]||k===keep);
+ const rows=fields.map(k=>`<div class="${k===keep?"whole":""}"><span>${storyLabel(k)}</span><b>${storyQty(k,before[k])} → ${storyQty(k,after[k])}</b></div>`).join('');
+ const giftNote=gift?(EN?`Lifetime gift returned separately: ${fmt(gift)} (${taxableGift?"taxable":"exempt"}). `:`生前贈与の${fmt(gift)}（${taxableGift?"課税":"非課税"}）を別に受け取ります。`):"";
+ const taxes=EN?`Duty of <b>${fmt(duty)}</b> is financed as debt (${fmt(h.debt)} → ${fmt(h.debt+duty)}). Repay from your family panel.`:`相続税などの<b>${fmt(duty)}</b>は借金に加算（${fmt(h.debt)} → ${fmt(h.debt+duty)}）。家の情報から返済できます。`;
+ const child=ageOf(heir)<18?(EN?"A guardian will help until age 18. ":"18歳までは後見人がつきます。"):"";
+ const study=heir.edu?(EN?"Schooling will raise Knowledge and Willpower next quarter.":"教育の効果は次の手番の決算で加わります。"):"";
+ return `<h3 class="inheritHeading storyReview">${heirArt('tree',44)}${EN?"Confirm succession":"継承内容の確認"}</h3><p>${message}</p><div class="storyShares">${rows}</div>
+ <p>${giftNote}${taxes}</p><p class="hint">${tx.law}${EN?" ":"。"}${child}${study}</p>`;
+}
 async function succession(hi){
-  const h=G.houses[hi];const old=h.head;const kids=h.kids;const age=ageOf(old);
-  addLog(()=>(EN?`${old.name}, head of the ${h.name} family, died aged ${age}.`:`${h.name}の当主${old.name}が${age}歳で亡くなった。`));
-  if(!old.spouse||!kids.length){
-    eliminate(hi,"断絶");
-    addLog(()=>EN?`${h.name} ended ${old.spouse?"without a surviving heir":"because its head never married"}.`:`${h.name}は${old.spouse?"子どもがいなかった":"当主が未婚だった"}ため、一家断絶となった。`);
-    return;
-  }
-  const n=kids.length,keepLandRule=h.bg==="aristo",royalPriv=h.bg==="royal"&&!h.fallen;
-  let heirIdx=0,choice=null;
-  const short=p=>PK.map(k=>(EN?PN[k].slice(0,3)+" ":PN[k].slice(0,1))+p.params[k]).join(" ");
-  const kidDesc=c=>(EN?`${c.name} (${c.female?"daughter":"son"}, ${ageOf(c)}) ${short(c)}${c.edu?" 🎓":""}${c.skills.length?" ✨"+c.skills.map(s=>SKILLS[s].name).join(" · "):""}`:`${c.name}（${ageOf(c)}歳・${c.female?"娘":"息子"}）${short(c)}${c.edu?" 🎓":""}${c.skills.length?" ✨"+c.skills.map(s=>SKILLS[s].name).join("・"):""}`);
-  const buildOpts=heirC=>{
-    const opts=[];
-    for(const k of PK)if(old.params[k]>heirC.params[k])opts.push({label:(EN?`Keep full ${PN[k]} (previous ${old.params[k]}, heir ${heirC.params[k]}, otherwise ${Math.max(heirC.params[k],Math.round(old.params[k]/2))})`:`${PN[k]}を100%（先代${old.params[k]}／跡継ぎ${heirC.params[k]}→半分なら${Math.max(heirC.params[k],Math.round(old.params[k]/2))}）`),v:{type:"param",k}});
-    for(const s of old.skills)if(!heirC.skills.includes(s))opts.push({label:(EN?`✨ Keep ${SKILLS[s].name} · ${SKILLS[s].desc}`:`✨スキル「${SKILLS[s].name}」をそのまま受け継ぐ（${SKILLS[s].desc}）`),v:{type:"skill",s}});
-    return opts;};
-  kids.sort((a,b)=>a.birth-b.birth);
-  if(hi===0){
-    heirIdx=await modal((EN?`<h3>Succession · ${G.year}</h3><p><b>${old.name}</b> died aged ${age}.</p><p class="hint">Previous traits: ${short(old)}${old.skills.length?`<br>Skills: ${old.skills.map(s=>SKILLS[s].name).join(" · ")}`:""}</p><p>Children: ${n}. Who will inherit?</p>`:`<h3>当主の死去（${G.year}年）</h3><p>当主<b>${old.name}</b>が${age}歳で亡くなりました。</p>
-      <p class="hint">先代：${short(old)}${old.skills.length?`<br>スキル：${old.skills.map(s=>SKILLS[s].name).join("・")}`:""}</p>
-      <p>子どもは${n}人。誰に家を継がせますか？</p>`),kids.map((c,i)=>({label:kidDesc(c)+" · "+heirStatus(c),face:ageOf(c)>=18?personFace(c,48):"",v:i})));
-
-    const opts=buildOpts(kids[heirIdx]);
-    choice=await modal((EN?`<h3>What should your heir keep?</h3><p>Traits are halved and special skills lost. Preserve <b>one full trait or one skill</b>.</p><p class="hint">Division and expenses normally halve both cash and land. ${royalPriv?"Your royal privilege keeps all cash in the family. ":""}${keepLandRule?"Your entail preserves all land. ":""}Plots in trust stay in the family.</p>`:`<h3>何をそのまま受け継がせますか？</h3><p>代替わりすると、先代のパラメータは<b>すべて半分</b>になり、特別なスキルは消えてしまいます。<b>パラメータ一つ、または特別なスキル一つだけ</b>を、そのまま受け継がせることができます。</p>
-      <p class="hint">お金と土地も半分になります（兄弟への分け前や代替わりの出費）。${royalPriv?"ただし王家の特権で、お金は100%受け継ぎます。":""}${keepLandRule?"ただし地主貴族の家訓（限嗣相続）で、土地は減りません。":""}トラストに入れた区画は減りません。</p>`),opts.length?opts:[{label:(EN?"Nothing to pass on":"（受け継げるものがない）"),v:null}]);
-
-  }else{
-    // Prefer a secure line, then a healthy heir with time to start a family.
-    const fit=c=>(c.kids.length?300:0)+(c.spouse?30:0)+c.params.health-Math.max(0,ageOf(c)-35)*10;
-    heirIdx=kids.reduce((best,c,i)=>fit(c)>fit(kids[best])?i:best,0);
-    const land=G.plots.filter(p=>(p.free===hi||p.lessee===hi)&&!p.trust).reduce((s,p)=>s+valueFor(p,hi),0);
-    const o=buildOpts(kids[heirIdx]);
-    const sk=o.filter(x=>x.v.type==="skill");
-    if(sk.length&&Math.random()<.5)choice=pick(sk).v;
-    else{const k=PK.reduce((a,b)=>old.params[a]-kids[heirIdx].params[a]>=old.params[b]-kids[heirIdx].params[b]?a:b);choice={type:"param",k};}
-  }
-  const heir=kids[heirIdx];
-  for(const k of PK)heir.params[k]=Math.max(heir.params[k],choice?.type==="param"&&choice.k===k?old.params[k]:Math.round(old.params[k]/2));
-  if(choice?.type==="skill"&&!heir.skills.includes(choice.s))heir.skills.push(choice.s);
-  const keepMoney=royalPriv;
-  const keepLand=keepLandRule;
-  let lost=0;
-  if(!keepMoney)h.cash=h.cash/2;
-  if(!keepLand)for(const p of G.plots.filter(p=>(p.free===hi||p.lessee===hi)&&!p.trust)){
-    if(Math.random()<.5){lost++;if(p.lessee===hi)p.lessee="tenant";else p.free=null;}
-  }
-  const note=()=>choice?.type==="param"?(EN?`Kept full ${PN[choice.k]}`:`${PN[choice.k]}をそのまま受け継いだ`):choice?.type==="skill"?(EN?`Inherited ${SKILLS[choice.s].name}`:`スキル「${SKILLS[choice.s].name}」を受け継いだ`):(EN?"No traits or skills were preserved":"受け継げるものはなかった");
-  // 相続税
-  const tx=deathTax(G.year);
-  const landBase=G.plots.filter(p=>(p.free===hi||p.lessee===hi)&&!p.trust).reduce((s,p)=>s+valueFor(p,hi),0);
-  const trustN=G.plots.filter(p=>(p.free===hi||p.lessee===hi)&&p.trust).length;
-  let giftFree=0,giftTaxed=0;
-  if(heir.gift){if(G.year-heir.giftYear>=tx.gift)giftFree=heir.gift;else giftTaxed=heir.gift;heir.gift=0;}
-  h.cash+=giftTaxed;
-  const tax=Math.max(0,h.cash)*tx.money+landBase*tx.land;
-  h.cash-=tax;h.cash+=giftFree;
-  const taxNote=()=>(EN?`Duties paid: ${fmt(tax)} (${deathTax(G.year).law}). ${giftFree?`Gift of ${fmt(giftFree)} was tax-free. `:""}${giftTaxed?`Gift of ${fmt(giftTaxed)} was taxed because it was too recent. `:""}${trustN?`Plots protected from tax and division by a trust: ${trustN}. `:""}`:`相続税など${fmt(tax)}を納めた（${deathTax(G.year).law}）。${giftFree?`生前贈与の${fmt(giftFree)}は非課税で受け取った。`:""}${giftTaxed?`生前贈与${fmt(giftTaxed)}は期間が足りず課税された。`:""}${trustN?`トラストに入れた区画${trustN}つは、税も分割も免れた。`:""}`);
-  if(hi===0)await modal((EN?`<h3>Inheritance · ${G.year}</h3><p>${taxNote()}</p>`:`<h3>相続税（${G.year}年）</h3><p>${taxNote()}</p>`));
-  h.head=heir;h.gen++;
-  if(h.bg==="immig")h.ltv=Math.min(.6,h.ltv+.12);
-
-  addLog(()=>(EN?`${heir.name}, aged ${ageOf(heir)}, takes over (generation ${h.gen}). ${heirStatus(heir)}. ${note()}. ${keepMoney?"":"Cash was halved. "}${keepLand?"":`Plots lost: ${lost}. `}${ageOf(heir)<18?"A guardian will assist the young heir. ":""}${taxNote()}`:`${heir.name}（${ageOf(heir)}歳）が${h.gen}代目の当主になった。${heirStatus(heir)}。${note()}。${keepMoney?"":"お金は半分になった。"}${keepLand?"":`区画${lost}つを手放した。`}${ageOf(heir)<18?"まだ若いので後見人がつく。":""}${taxNote()}`));
+ const h=G.houses[hi];if(!h.alive)return;
+ const old=h.head,age=ageOf(old);
+ const kids=h.kids.filter(c=>old.spouse||c.adopted).sort((a,b)=>a.birth-b.birth);
+ addLog(()=>EN?`${old.name}, head of the ${h.name} family, died aged ${age}.`:`${h.name}の当主${old.name}が${age}歳で亡くなった。`);
+ if(!kids.length){
+   eliminate(hi,"断絶");
+   addLog(()=>EN?`The ${h.name} family ended without an heir.`:`${h.name}は跡継ぎがいなかったため、一家断絶となった。`);
+   return;
+ }
+ let heir,plan;
+ if(hi===0){
+   const heading=EN?`${old.name} died aged ${age}. Choose the next head of the family.`:`当主の${old.name}が${age}歳で亡くなりました。${h.gen+1}代目を選んでください。`;
+   const opts=kids.map((c,i)=>({
+     label:`${c.name}${c.adopted?(EN?" (adopted)":"（養子）"):""} · ${ageOf(c)}${EN?"":"歳"} · ${heirStatus(c)}${c.edu?" 🎓":""}${c.gift?"　🎁 "+fmt(c.gift):""}`,
+     face:ageOf(c)>=18?personFace(c,44):heirArt('crib',35),v:i
+   }));
+   const heirIndex=await modal(`<h3 class="inheritHeading">${heirArt('tree',44)}${EN?"Succession":"家を継ぐのは誰？"}　${G.year}</h3><p>${heading}</p><p class="hint">${EN?"Children keep their own family. A guardian will help a minor.":"結婚した子は配偶者や子どもと一緒に家を継ぎます。未成年なら後見人がつきます。"}</p>`,opts);
+   heir=kids[heirIndex]||kids[0];
+   const {before}=storyEstate(hi,heir,"cash");
+   const entries=STORY_KEEPS.filter(k=>before[k]>0||k==="cash");
+   const controls=entries.map(k=>({v:k,label:storyLabel(k)+"　"+storyQty(k,before[k]),halfNote:(EN?"Half · ":"半分なら ")+storyQty(k,Math.floor(before[k]/2))}));
+   const lead=EN?`Choose <b>one category to keep in full</b> for ${heir.name}. The rest are halved and rounded down. Review before confirming.`:`${heir.name}に<b>そのまま残すものを一つ</b>選んでください。ほかは半分にし、端数は切り捨てます。次の画面で選び直せます。`;
+   const note=EN?"Keep the most valuable plots first. Cards and skills stay in order from the left.":"物件は評価額の高い順、カードとスキルは左から順に残ります。";
+   let yes=false;
+   while(!yes){
+     const keep=await modal(`<h3 class="inheritHeading storyPick">${heirArt('deed',40)}${EN?"Keep one in full":"一つだけ100％継承"}</h3><p>${lead}</p><p class="hint">${note}</p>`,controls);
+     plan=storyEstate(hi,heir,keep);
+     if(!plan)return;
+     yes=await modal(storyReview(plan),[{label:EN?`Keep all ${storyLabel(keep)}`:`「${storyLabel(keep)}」を継承する`,v:true},{label:EN?"Choose again":"選び直す",ghost:true,v:false}]);
+   }
+ }else{
+   const fit=c=>(c.kids.length?300:0)+(c.spouse?30:0)+c.params.health-Math.max(0,ageOf(c)-35)*10;
+   heir=kids.reduce((best,c)=>fit(c)>fit(best)?c:best,kids[0]);
+   const cashPlan=storyEstate(hi,heir,"cash"),lost=cashPlan.released.reduce((sum,p)=>sum+valueFor(p,hi),0);
+   const choice=!heir.kids.length&&ageOf(heir)>33&&old.params.health>=40&&ageOf(heir)>=deathAgeOf(heir)-12?"health":lost>h.cash/2?"plots":!heir.spouse&&!heir.kids.length&&old.params.charm>=MATCH_CHARM&&h.cash<350?"charm":"cash";
+   plan=choice==="cash"?cashPlan:storyEstate(hi,heir,choice);
+ }
+ if(passStoryEstate(plan)&&!hi)se("arrival");
 }
 
 // ================= 終了 =================
@@ -4088,7 +4354,7 @@ function finish(){
   let recap;
   if(!h.alive){
     recap=h.end==="断絶"?
-      (EN?`${h.head.name} died aged ${ageOf(h.head)} ${h.head.spouse?"without a surviving child":"without marrying"}. The ${h.name} family line ends here.`:`当主${h.head.name}が${ageOf(h.head)}歳で亡くなりました。${h.head.spouse?"跡を継ぐ子どもがいなかった":"結婚していなかった"}ため、${h.name}の歴史は${h.gen}代で幕を閉じました。`):
+      (EN?`${h.head.name} died aged ${ageOf(h.head)} without a surviving child. The ${h.name} family line ends here. You can adopt for £300 from age 18, even if single.`:`当主${h.head.name}が${ageOf(h.head)}歳で亡くなりました。跡継ぎがいなかったため、${h.name}の歴史は${h.gen}代で幕を閉じました。18歳からは、未婚でも£300で養子を迎えられます。`):
       (EN?`The ${h.name} family could no longer pay its debts.`:`${h.name}は借金を返せず、破産しました。`);
   }else{
     const names=winners.map(r=>r.h.name).join(EN?" & ":"・");
@@ -4107,8 +4373,14 @@ function finish(){
 function familyTip(h){
   const p=h.head;
   if(!h.alive)return exitLabel(h);
-  if(ageOf(p)<MARRY_AGE)return EN?"Proposals from age 18":"18歳から縁談が届きます";
+  if(p.kids.length){
+    const adopted=p.kids.find(c=>c.adopted);
+    return (EN?`${p.kids.length} ${p.kids.length===1?"heir":"heirs"}`:`跡継ぎ候補 ${p.kids.length}人`)+(adopted?(EN?` · Adopted ${adopted.name}`:`・養子 ${adopted.name}`):"");
+  }
+  if(ageOf(p)<MARRY_AGE)return EN?"Marriage (Charm 40) or adoption from age 18":"18歳から結婚（魅力40以上）・養子縁組";
+  if(!p.spouse&&p.params.charm<MATCH_CHARM)return EN?"No heir · Need Charm 40 to marry, or adopt":"跡継ぎなし・結婚には魅力40以上。養子も可";
   if(!p.spouse)return EN?"Single · No heir":"未婚・跡継ぎなし";
+
   if(!p.kids.length&&quarter()-p.marriedAt<4&&ageOf(p)<46)return EN?"Children possible after a year of marriage":"結婚から1年後より子ども誕生のチャンス";
   return p.kids.length?(EN?`${p.kids.length} ${p.kids.length===1?"heir":"heirs"}`:`跡継ぎ候補 ${p.kids.length}人`):(EN?"No heir":"跡継ぎなし");
 }
@@ -4122,10 +4394,13 @@ function renderFamily(){
   const status=EN?`Gen. ${h.gen} · ${p.name}, ${ageOf(p)}`:`${h.gen}代目　${p.name}　${ageOf(p)}歳`;
   $("familyStrip").innerHTML=`<div class="familyLine"><b>${status}</b>
     <span class="pulse ${level}">♥ ${EN?"Health":"健康"} ${v}${v<30?EN?" · At risk":"・危険":""}</span>
+    <span class="storyCharm">♥ ${EN?"Charm":"魅力"} ${p.params.charm}</span>
     <span class="wealthPos">${h.alive?(EN?`Rank ${mine.rank}/${live.length}`:`純資産 ${mine.rank}位／${live.length}家`):exitLabel(h)}</span></div>
     <div class="familyLine"><span class="familyHint">${p.spouse?"💍 "+localName(p.spouse)+" · ":ageOf(p)<18?(EN?"Single · ":"未婚・"):""}${familyTip(h)}</span>
     ${open?`<button id="seeOffer">${EN?"View proposals":"縁談を見る"}</button>`:""}
+    ${familyTools(h)}
     <button id="careBtn" title="${lifespanHint(p)}" ${canRest(h)?"":"disabled"}>${rest}</button></div>`;
+  bindStoryFamily(h,canAct);
   if(open)$("seeOffer").onclick=async()=>{if(canAct()){await marriageOffer();render()}};
   $("careBtn").onclick=async()=>{
     if(!canAct()||!canRest(h))return;
@@ -4943,7 +5218,7 @@ async function act(a,pid,t){
   }
   if(a==="trust"){
     const fee=plotTotal(p)*.05+50;
-    const ok=await modal((EN?`<h3>Set up a family trust</h3><p>The solicitor charges ${fmt(fee)}. In this game the plot is protected from inheritance tax, division and creditors. <b>You cannot sell it afterwards.</b></p><p class="hint">Historical families used strict settlements. Modern trusts may incur periodic tax charges.</p>`:`<h3>家族のトラスト（信託）に入れる</h3><p>弁護士に頼んでこの区画を家族の信託財産にします。手数料は${fmt(fee)}。</p><p>トラストに入れた区画は、当主が亡くなっても<b>相続税がかからず、兄弟で分けられることもありません</b>。借金の取り立てで手放すこともなくなります。そのかわり、<b>売ることはできなくなります</b>。</p><p class="hint">18〜19世紀の地主貴族は「厳格継承財産設定（ストリクト・セトルメント）」で土地をまとめて守った。現代の信託にも定期的な課税がある。</p>`),[{label:(EN?"Set up trust":"トラストに入れる"),v:true},{label:(EN?"Cancel":"やめる"),v:false,ghost:true}]);
+    const ok=await modal((EN?`<h3>Set up a family trust</h3><p>The solicitor charges ${fmt(fee)}. In this game the plot is protected from inheritance tax and creditors. It still counts towards the property split. <b>You cannot sell it afterwards.</b></p><p class="hint">Historical families used strict settlements. Modern trusts may incur periodic tax charges.</p>`:`<h3>家族のトラスト（信託）に入れる</h3><p>弁護士に頼んでこの区画を家族の信託財産にします。手数料は${fmt(fee)}。</p><p>トラストに入れた区画は、当主が亡くなっても<b>相続税がかかりません</b>。継承時の分割の対象にはなります。借金の取り立てで手放すこともなくなります。そのかわり、<b>売ることはできなくなります</b>。</p><p class="hint">18〜19世紀の地主貴族は「厳格継承財産設定（ストリクト・セトルメント）」で土地をまとめて守った。現代の信託にも定期的な課税がある。</p>`),[{label:(EN?"Set up trust":"トラストに入れる"),v:true},{label:(EN?"Cancel":"やめる"),v:false,ghost:true}]);
     if(ok){me().cash-=fee;p.trust=true;addLog(()=>(EN?`${me().name} placed a plot in ${CITIES[p.city].name} in trust for ${fmt(fee)}.`:`${me().name}が${CITIES[p.city].name}の区画をトラストに入れた（手数料${fmt(fee)}）。`));}
   }
   if(a==="selllh"){const v=valueFor(p,0)*.9;sellLeasehold(0,p);addLog(()=>(EN?`${me().name} sold a lease for ${fmt(v)}.`:`${me().name}がリースを${fmt(v)}で売った。`));}
@@ -4975,42 +5250,43 @@ function renderMine(){
   const own=G.plots.filter(p=>p.free===0||p.lessee===0).length;
   const unedu=h.kids.filter(c=>!c.edu).length;
   const short=p=>PK.map(k=>`${(EN?PN[k].slice(0,3)+" ":PN[k].slice(0,1))}${p.params[k]}`).join(" ");
-  const kidsHtml=h.kids.length?h.kids.sort((a,b)=>a.birth-b.birth).map(c=>(EN?`<div>${ageOf(c)>=18?personFace(c,44):"🧒 "}${c.name} (${ageOf(c)}, ${c.female?"daughter":"son"})<span class="hint">${short(c)}</span>${ageOf(c)>=18?"<br>"+heirStatus(c):""}${c.edu?" 🎓":""}${c.gift?` 🎁 Gift ${fmt(c.gift)}`:""} <button class="ghost" data-gift="${h.kids.indexOf(c)}" style="padding:1px 6px;font-size:11px" ${h.cash<500||G.over?"disabled":""}>Give £500</button></div>`:`<div>${ageOf(c)>=18?personFace(c,44):"🧒 "}${c.name}（${ageOf(c)}歳・${c.female?"娘":"息子"}）<span class="hint">${short(c)}</span>${ageOf(c)>=18?"<br>"+heirStatus(c):""}${c.edu?" 🎓":""}${c.gift?` 🎁贈与${fmt(c.gift)}`:""} <button class="ghost" data-gift="${h.kids.indexOf(c)}" style="padding:1px 6px;font-size:11px" ${h.cash<500||G.over?"disabled":""}>£500を生前贈与</button></div>`)).join(""):(EN?"<div style=\"color:var(--accent)\">No children yet. Without an heir the family line ends when the head dies.</div>":`<div style="color:var(--accent)">・まだ子どもがいません。当主が亡くなるまでに跡継ぎがいないと、家系は断絶します。</div>`);
+  const kidsHtml=h.kids.length?h.kids.sort((a,b)=>a.birth-b.birth).map(c=>(EN?`<div>${ageOf(c)>=18?personFace(c,44):"🧒 "}${c.name}${c.adopted?" (adopted)":""} (${ageOf(c)}, ${c.female?"daughter":"son"})<span class="hint">${short(c)}</span>${ageOf(c)>=18?"<br>"+heirStatus(c):""}${c.edu?" 🎓":""}${c.gift?` 🎁 Gift ${fmt(c.gift)}`:""} <button class="ghost" data-gift="${h.kids.indexOf(c)}" style="padding:1px 6px;font-size:11px" ${h.cash<500||G.over?"disabled":""}>Give £500</button></div>`:`<div>${ageOf(c)>=18?personFace(c,44):"🧒 "}${c.name}（${c.adopted?"養子・":""}${ageOf(c)}歳・${c.female?"娘":"息子"}）<span class="hint">${short(c)}</span>${ageOf(c)>=18?"<br>"+heirStatus(c):""}${c.edu?" 🎓":""}${c.gift?` 🎁贈与${fmt(c.gift)}`:""} <button class="ghost" data-gift="${h.kids.indexOf(c)}" style="padding:1px 6px;font-size:11px" ${h.cash<500||G.over?"disabled":""}>£500を生前贈与</button></div>`)).join(""):(EN?"<div style=\"color:var(--accent)\">No children yet. Without an heir the family line ends when the head dies.</div>":`<div style="color:var(--accent)">・まだ子どもがいません。当主が亡くなるまでに跡継ぎがいないと、家系は断絶します。</div>`);
   $("myPanel").innerHTML=(EN?`<div>${personFace(h.head,92)}Head: <b>${h.head.name}</b> (${ageOf(h.head)}, gen. ${h.gen}) · ${partnerStatus(h.head)} · Charm ${hearts(P(h,"charm"))}</div>
    <div>✨Skills (max ${MAX_SKILLS}): ${h.head.skills.map(s=>`<span class="badge">${SKILLS[s].name}</span>${SKILLS[s].desc}`).join("  ")||"None"}</div>
    <table style="font-size:12px;margin:4px 0">${PK.map(k=>`<tr><td style="padding-right:6px">${PN[k]}</td><td>${bar(P(h,k))}</td><td style="padding:0 6px;text-align:right">${P(h,k)}</td><td class="hint">${PD[k]}</td></tr>`).join("")}</table>
    <div class="hint">${lifespanHint(h.head)}</div>
-   ${h.bg==="royal"?`<div><span class="badge">👑 Royal family</span>${h.fallen?"Fallen · privileges lost":"All cash passes to the heir"}  Civil List ${fmt(h.civil)}/year  Scandals:  ${h.scandals}/3</div>`:""}
+   ${h.bg==="royal"?`<div><span class="badge">👑 Royal family</span>${h.fallen?"Fallen · privileges lost":"Civil List in force"}  Civil List ${fmt(h.civil)}/year  Scandals:  ${h.scandals}/3</div>`:""}
    <div style="margin-top:6px"><b>Children (${h.kids.length})</b>${kidsHtml}</div>
    <div class="hint">Succession: ${deathTax(G.year).law}${deathTax(G.year).gift?` Gifts ${deathTax(G.year).gift>100?"are taxable.":"made at least "+deathTax(G.year).gift+" years ago are exempt."}`:" Lifetime gifts are exempt."}</div>
    <div style="margin-top:6px">Cash ${fmt(h.cash)}  Debt ${fmt(h.debt)} (interest ${(rateFor(h)*100).toFixed(1)}%)  Available credit ${fmt(lim)}</div>
-   <div>Plots ${own}  ${h.estate?`Farmland ${fmt(h.estate*G.mods.estate)}/year  `:""}${h.trade?`${h.bg==="builder"?"Carpentry":"Silk trade"} ${fmt(h.trade)}/year  `:""}${h.bg==="aristo"?'<span class="badge">Entail protects all land</span>':""}</div>
+   <div>Plots ${own}  ${h.estate?`Farmland ${fmt(h.estate*G.mods.estate)}/year  `:""}${h.trade?`${h.bg==="builder"?"Carpentry":"Silk trade"} ${fmt(h.trade)}/year  `:""}${h.bg==="aristo"?'<span class="badge">Landed gentry</span>':""}</div>
    <div class="row turnbar">
     <button id="bBorrow" ${lim<100||G.over?"disabled":""}>Borrow £500</button>
     <button class="ghost" id="bRepay" ${h.debt<=0||h.cash<=0||G.over?"disabled":""}>Repay £500</button>
     <button class="ghost" id="bEdu" ${!unedu||h.cash<300||G.over?"disabled":""}>Educate children · £300</button>
    </div>
-   <div class="hint">Schooling gives +15 Knowledge and +10 Willpower. At succession, traits, cash and land normally halve. Keep one full trait or one skill.</div>`:`<div>${personFace(h.head,92)}当主：<b>${h.head.name}</b>（${ageOf(h.head)}歳・${h.gen}代目）${partnerStatus(h.head)}　魅力 ${hearts(P(h,"charm"))}</div>
+   <div class="hint">Schooling grants +15 Knowledge and +10 Willpower in the quarter after succession. Keep one category in full. Cash, cards, property, skills and each trait are otherwise halved. Duty is added to debt.</div>`:`<div>${personFace(h.head,92)}当主：<b>${h.head.name}</b>（${ageOf(h.head)}歳・${h.gen}代目）${partnerStatus(h.head)}　魅力 ${hearts(P(h,"charm"))}</div>
    <div>✨特別なスキル（最大${MAX_SKILLS}）：${h.head.skills.map(s=>`<span class="badge">${SKILLS[s].name}</span>${SKILLS[s].desc}`).join("　")||"なし"}</div>
    <table style="font-size:12px;margin:4px 0">${PK.map(k=>`<tr><td style="padding-right:6px">${PN[k]}</td><td>${bar(P(h,k))}</td><td style="padding:0 6px;text-align:right">${P(h,k)}</td><td class="hint">${PD[k]}</td></tr>`).join("")}</table>
    <div class="hint">${lifespanHint(h.head)}</div>
-   ${h.bg==="royal"?`<div><span class="badge">👑 王家</span>${h.fallen?"没落：特権を失った":"特権：お金は代替わりでも100%"}　王室費 ${fmt(h.civil)}/年　醜聞 ${h.scandals}/3回</div>`:""}
+   ${h.bg==="royal"?`<div><span class="badge">👑 王家</span>${h.fallen?"没落：特権を失った":"王室費を受給中"}　王室費 ${fmt(h.civil)}/年　醜聞 ${h.scandals}/3回</div>`:""}
    <div style="margin-top:6px"><b>子ども（${h.kids.length}人）</b>${kidsHtml}</div>
    <div class="hint">相続の税：${deathTax(G.year).law}${deathTax(G.year).gift?`。生前贈与は${deathTax(G.year).gift>100?"課税される":deathTax(G.year).gift+"年以上前なら非課税"}`:"。生前贈与には税がかからない"}</div>
    <div style="margin-top:6px">所持金 ${fmt(h.cash)}　借金 ${fmt(h.debt)}（金利${(rateFor(h)*100).toFixed(1)}%）　借りられる額 ${fmt(lim)}</div>
-   <div>持っている区画 ${own}　${h.estate?`農地収入 ${fmt(h.estate*G.mods.estate)}/年　`:""}${h.trade?`${h.bg==="builder"?"大工仕事の手間賃":"絹織物の商い"} ${fmt(h.trade)}/年　`:""}${h.bg==="aristo"?'<span class="badge">家訓：限嗣相続（土地は減らない）</span>':""}</div>
+   <div>持っている区画 ${own}　${h.estate?`農地収入 ${fmt(h.estate*G.mods.estate)}/年　`:""}${h.trade?`${h.bg==="builder"?"大工仕事の手間賃":"絹織物の商い"} ${fmt(h.trade)}/年　`:""}${h.bg==="aristo"?'<span class="badge">地主貴族</span>':""}</div>
    <div class="row turnbar">
     <button id="bBorrow" ${lim<100||G.over?"disabled":""}>£500借りる</button>
     <button class="ghost" id="bRepay" ${h.debt<=0||h.cash<=0||G.over?"disabled":""}>£500返す</button>
     <button class="ghost" id="bEdu" ${!unedu||h.cash<300||G.over?"disabled":""}>子どもたちに教育を受けさせる £300</button>
    </div>
-   <div class="hint">教育を受けた子どもは知識+15・意志力+10。代替わりでは、パラメータ・お金・土地がすべて半分になり、特別なスキルは消えます。パラメータ一つか特別なスキル一つだけを、そのまま受け継げます。</div>`);
+   <div class="hint">教育の効果は継承後の次の決算で知識＋15・意志力＋10。お金・カード・物件・スキル・各能力から一つだけ全部を残し、ほかは半分（端数切り捨て）。相続税は借金に加算されます。</div>`);
 
+  if(h.historyLine?.length)$("myPanel").insertAdjacentHTML("beforeend",storyRecord(h));
   $("myPanel").querySelectorAll("[data-gift]").forEach(b=>b.onclick=()=>{const c=h.kids[+b.dataset.gift];h.cash-=500;c.gift=(c.gift||0)+500;c.giftYear=G.year;
     addLog(()=>(EN?`Gave ${c.name} £500. Your heir may receive this gift tax-free under the rules of the period. Other children keep their gifts.`:`${c.name}に£500を生前贈与した。跡継ぎになれば、税をかけずに受け取れる（時代の決まりによる）。ほかの子どもへの贈与はその子のものになる。`));render();});
   $("bBorrow").onclick=()=>{const v=borrow(0,500);addLog(()=>(EN?`Borrowed ${fmt(v)}.`:`${fmt(v)}を借りた。`));render();};
   $("bRepay").onclick=()=>{const v=repay(0,500);addLog(()=>(EN?`Repaid ${fmt(v)}.`:`${fmt(v)}を返した。`));render();};
-  $("bEdu").onclick=()=>{h.cash-=300;for(const c of h.kids){if(c.edu)continue;c.edu=true;c.params.know=clampP(c.params.know+15);c.params.will=clampP(c.params.will+10);}addLog(()=>(EN?"Spent £300 on schooling.":`子どもたちの教育に£300を使った。`));render();};
+  $("bEdu").onclick=()=>{h.cash-=300;for(const c of h.kids){if(c.edu)continue;c.edu=true;}addLog(()=>(EN?"Spent £300 on schooling.":`子どもたちの教育に£300を使った。`));render();};
 }
 function renderCards(){
   const h=me();
@@ -5080,11 +5356,11 @@ async function start(retain=null,finishYear=END){
     if(choice===null||$("goTrip").disabled)return;
     $("goTrip").disabled=true;
     END=+$("until").value;root.innerHTML="";newGame(choice);
-    await modal((EN?"<h3>How to play</h3><p>All founders start at 17, single and childless. From 18, choose a spouse under <b>View proposals</b>. Poor health shortens your life. Rest to recover.</p><p>💍 If the head dies unmarried or without a living child, it’s game over. Adult children can marry and have children before they inherit.</p><p>🏆 Keep the family line alive to the final turn. The surviving family with the highest positive net worth wins.</p><p>Each year has four turns: January, April, July and October. Of the red and blue spaces, about 60% are red in January and October and blue in April and July.</p><p>🎡 Reach the town first for the prize plus a £200 bonus!</p><p>🎲 Roll and follow the yellow arrows for the shortest route.</p><p>🏠 Buy property before rolling in your starting town or land on a town or a local stop. Select “Reachable stops” to move there. When a rival lands on your property, you collect extra rent.</p><p>🟨 Card stops award random cards. The farthest family gets haunted. Mist may play a prank at turn end (40%). Pass or land on another family to hand the ghost over!</p><details><summary>Travel, property and succession</summary><p>Tap the destination banner to find the town. Multiple yellow arrows indicate equally short routes.</p><p>① Move the full total of the dice. Choose glowing spaces on the map. You get more dice as transport improves.</p><p>② Blue spaces bring money or better traits. Red ones cost money or traits and may lead to scandal. Yellow card stops stay fixed. Look for express, whirlwind, newspaper and cover-up cards.</p><p>③ In town, buy land, build or sell 99-year leases. Universities 🎓 support land values. Pay to study there and improve Knowledge.</p><p>④ End your turn to collect rent and watch rival families move.</p><p>⑤ Your head has eight traits: willpower, charm, health, business, craft, judgement, knowledge and credit. Lifespans range from 20 to 100. Good health helps. Choose an heir from your children. Traits, cash and land normally halve, and skills disappear. Keep one full trait or one skill. Blue spaces may teach a new skill. Without an heir your game ends. High charm and low willpower increase the risk of an affair.</p><p>Zoom with the wheel or +/− and drag to pan. London is enlarged on this map.</p></details>":`<h3>旅のしおり</h3><p>全家が17歳、未婚・子どもなしで出発。18歳から<b>「縁談を見る」</b>で結婚できます。健康が低いと早く亡くなるので、静養も忘れずに。</p><p>💍 当主が亡くなったとき、未婚か、存命の子どもがいなければ<b>一家断絶でゲームオーバー</b>。成人した子どもは家を継ぐ前にも結婚し、子どもを持つことがあります。</p><p>🏆 最終ターンまで家系を残し、<b>純資産（現金＋不動産−借金）</b>がプラスで最も多い家が優勝！</p><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると、賞金に加えてボーナス£200！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏠 出発前の都市でも物件を買えます。サイコロを振ったら「止まれる駅」で都市やローカル駅を選びましょう。他家が止まると追加の家賃が入ります。 </p><p>🟨 黄色マスはカード抽選。ゴールから一番遠い家にミストが取りつき、手番の最後に40％の確率でいたずら。他家を通過するか同じマスに止まってなすりつけよう！</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
+    await modal((EN?"<h3>How to play</h3><p>All founders start at 17, single and childless. At 18 with Charm 40, choose a spouse under <b>View proposals</b>. £100 gives up to +20 Charm once a year. Poor health shortens your life. Rest to recover.</p><p>💍 Without a living child at death, it’s game over. Adopt for £300 from age 18, even if single or low in Charm. Adult children can marry and have children before they inherit.</p><p>🏆 Keep the family line alive to the final turn. The surviving family with the highest positive net worth wins.</p><p>Each year has four turns: January, April, July and October. Of the red and blue spaces, about 60% are red in January and October and blue in April and July.</p><p>🎡 Reach the town first for the prize plus a £200 bonus!</p><p>🎲 Roll and follow the yellow arrows for the shortest route.</p><p>🏠 Buy property before rolling in your starting town or land on a town or a local stop. Select “Reachable stops” to move there. When a rival lands on your property, you collect extra rent.</p><p>🟨 Card stops award random cards. The farthest family gets haunted. Mist may play a prank at turn end (40%). Pass or land on another family to hand the ghost over!</p><details><summary>Travel, property and succession</summary><p>Tap the destination banner to find the town. Multiple yellow arrows indicate equally short routes.</p><p>① Move the full total of the dice. Choose glowing spaces on the map. You get more dice as transport improves.</p><p>② Blue spaces bring money or better traits. Red ones cost money or traits and may lead to scandal. Yellow card stops stay fixed. Look for express, whirlwind, newspaper and cover-up cards.</p><p>③ In town, buy land, build or sell 99-year leases. Universities 🎓 support land values. Pay to study there and improve Knowledge.</p><p>④ End your turn to collect rent and watch rival families move.</p><p>⑤ Your head has eight traits: willpower, charm, health, business, craft, judgement, knowledge and credit. Lifespans range from 20 to 100. Good health helps. Choose an heir from your children. Keep one category in full. Cash, cards, property, skills and individual traits are otherwise halved, rounded down. Duty is added to debt. Blue spaces may teach a new skill. Without an heir your game ends. High charm and low willpower increase the risk of an affair.</p><p>Zoom with the wheel or +/− and drag to pan. London is enlarged on this map.</p></details>":`<h3>旅のしおり</h3><p>全家が17歳、未婚・子どもなしで出発。18歳以上で魅力40以上なら<b>「縁談を見る」</b>で結婚できます。年に1回、£100で魅力を最大20上げられます。健康が低いと早く亡くなるので、静養も忘れずに。</p><p>💍 当主が亡くなったとき、存命の子どもがいなければ<b>一家断絶でゲームオーバー</b>。18歳からは未婚でも、魅力が低くても、£300で養子を迎えられます。成人した子どもは家を継ぐ前にも結婚し、子どもを持つことがあります。</p><p>🏆 最終ターンまで家系を残し、<b>純資産（現金＋不動産−借金）</b>がプラスで最も多い家が優勝！</p><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると、賞金に加えてボーナス£200！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏠 出発前の都市でも物件を買えます。サイコロを振ったら「止まれる駅」で都市やローカル駅を選びましょう。他家が止まると追加の家賃が入ります。 </p><p>🟨 黄色マスはカード抽選。ゴールから一番遠い家にミストが取りつき、手番の最後に40％の確率でいたずら。他家を通過するか同じマスに止まってなすりつけよう！</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
      <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。1月・10月は赤が多く、4月・7月は青が多くなります。黄色の位置は変わりません。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
      <p>③ 都市に止まると、土地を買う・建物を建てる・99年リースで売る、などができます。🎓の付いた都市には大学があり、地価が支えられています。</p>
      <p>④「ターンを終える」で家賃や地代が入り、ほかの家も動きます。</p>
-     <p>⑤ 当主には8つのパラメータ（意志力・魅力・健康・商才・器用さ・目利き・知識・信用）があり、すごろくで上がり下がりします。当主は20〜100歳のどこかで亡くなります（時代の平均寿命が目安、健康が高いほど長生き）。子どもの中から跡継ぎを選ぶと、パラメータ・お金・土地は<b>すべて半分</b>になり、特別なスキルは消えます。<b>パラメータ一つ、または特別なスキル一つだけ</b>をそのまま受け継げます。青マスでは、まれに特別なスキルを「閃く」ことがあります。子どもがいなければ家系断絶でゲームオーバーです。魅力が高く意志力が低いと、不倫などの醜聞が起きやすくなります。</p>
+     <p>⑤ 当主には8つのパラメータ（意志力・魅力・健康・商才・器用さ・目利き・知識・信用）があり、すごろくで上がり下がりします。当主は20〜100歳のどこかで亡くなります（時代の平均寿命が目安、健康が高いほど長生き）。子どもの中から跡継ぎを選び、お金・物件・カード・スキル・各能力から<b>一つだけ100％</b>残せます。ほかは半分（端数切り捨て）。相続税は借金に加わります。青マスでは、まれに特別なスキルを「閃く」ことがあります。子どもがいなければ家系断絶でゲームオーバーです。魅力が高く意志力が低いと、不倫などの醜聞が起きやすくなります。</p>
      <p class="hint">地図はマウスホイールや＋−で拡大、ドラッグで移動できます。ロンドン周辺は拡大して描いてあります。</p></details>`),[{label:(EN?"Begin the journey":"旅を始める"),v:true}]);
 
     if(pendingEvents.length){const h=(EN?`<h3>${G.year}</h3>`:`<h3>${G.year}年</h3>`)+pendingEvents.map(e=>`<div class="ev"><b>${e.t}</b>${e.d}</div>`).join("");pendingEvents=[];await modal(h);}
@@ -5111,7 +5387,7 @@ function gameTitle(){return EN?"Landlords & Legacies":"英国すごろく 代々
 const seasonName=()=>EN?["Winter","Spring","Summer","Autumn"][G.month/3]:seasonOf();
 function paintLanguage(){
   document.documentElement.lang=EN?"en-GB":"ja";
-  document.title=gameTitle()+" — v3.2";
+  document.title=gameTitle()+" — v3.3";
   document.querySelector("header h1").textContent=gameTitle();
   $("inGameLang").innerHTML=languageBar();
   document.querySelectorAll("[data-ui]").forEach(el=>{el.textContent=EN?el.dataset.en:el.dataset.ui});
@@ -5379,9 +5655,9 @@ const Rail=(()=>{
    const {region='britain',count=3,humans=1,years=3,level=1,names=[]}=config;
    if(!Object.hasOwn(RAIL_MAPS,region)||![2,3,4].includes(count)||!Number.isInteger(humans)||humans<1||humans>count||![1,3,5,10].includes(years)||![0,1,2].includes(level))throw Error('Invalid setup');
    const b=RAIL_BOARDS[region];
-   const s={v:32,seed,region,years,level,humans,round:0,turn:0,active:0,
+   const s={v:33,estate:null,seed,region,years,level,humans,round:0,turn:0,active:0,
      people:Array.from({length:count},(_,id)=>({id,human:id<humans,name:id<humans?String(names[id]||'').trim().slice(0,18):'',
-       pos:b.start,cash:1050,hero:0,cards:[],bells:1,shield:0,goals:0,goalBonuses:0,streak:0,visits:[],tea:-1,
+       pos:b.start,cash:1050,hero:0,out:false,line:null,cards:[],bells:1,shield:0,goals:0,goalBonuses:0,streak:0,visits:[],tea:-1,
        delivered:0,rents:0,railEarnings:0,dividends:0,help:[],yearStart:1050,oldRank:1})),
      owners:b.ids.map(()=>[-1,-1,-1]),goal:null,past:[],prize:0,ghost:null,history:[],events:[],lastSeason:[],annual:[],
      specialty:0,teaShops:[],used:null,phase:'cast',dice:[],award:null,flights:[],pick:[],fair:0};
@@ -5394,7 +5670,7 @@ const Rail=(()=>{
    // Each unclaimed face is equally likely. Duplicate throws resolve automatically.
    let value;
    do{value=die(s)}while(s.people.some(q=>q.hero===value));
-   p.hero=value;p.cards=['express',RAIL_CAST[value][1]];
+   p.hero=value;found(s,p);p.cards=['express',RAIL_CAST[value][1]];
    return p;
  }
  function depart(s){
@@ -5411,10 +5687,10 @@ const Rail=(()=>{
    if(s.round>0&&lastYear(s))s.prize+=120;
    s.specialty=pickOne(s,[0,1,2].filter(k=>s.round===0||k!==s.specialty));
    s.teaShops=sample(s,b.ids.filter(k=>k!==s.goal&&k!==b.start),12);
-   if(s.round>0) for(const p of s.people)if(p.bells<4)p.bells++;
+   if(s.round>0) for(const p of living(s))if(p.bells<4)p.bells++;
  }
  function startTurn(s){
-   s.active=(s.round+s.turn)%s.people.length;
+   const live=living(s);s.active=live[(s.round+s.turn)%live.length].id;
    s.phase='ready';s.used=null;s.dice=[];s.events=[];s.award=null;s.pick=[];s.fair=-1;
    s.invite=season(s)===1;
    if(s.invite){
@@ -5424,16 +5700,17 @@ const Rail=(()=>{
    }
    const b=board(s),p=actor(s);
    s.flights=sample(s,b.ids.filter(i=>i!==s.goal&&i!==p.pos),3);
+   if(p.line.partner&&!p.line.kid&&p.line.due>=0&&p.line.due<=s.round)addHeir(s,p,false);
  }
  function nextGoal(s){
-   const b=board(s),previous=s.goal;
-   let options=b.ids.filter(n=>n!==previous&&!s.people.some(p=>p.pos===n)&&!s.past.slice(-3).includes(n));
-   const atLeast=(n,min)=>s.people.every(p=>b.dist[p.pos][n]>=min);
-   const pool=options.filter(n=>atLeast(n,previous===null?7:6)&&s.people.some(p=>b.dist[p.pos][n]<=10));
+   const b=board(s),previous=s.goal,live=living(s);
+   let options=b.ids.filter(n=>n!==previous&&!live.some(p=>p.pos===n)&&!s.past.slice(-3).includes(n));
+   const atLeast=(n,min)=>live.every(p=>b.dist[p.pos][n]>=min);
+   const pool=options.filter(n=>atLeast(n,previous===null?7:6)&&live.some(p=>b.dist[p.pos][n]<=10));
    if(pool.length)options=pool;
    else if(options.some(n=>atLeast(n,3)))options=options.filter(n=>atLeast(n,3));
    s.goal=pickOne(s,options);
-   const d=Math.round(s.people.reduce((a,p)=>a+b.dist[p.pos][s.goal],0)/s.people.length);
+   const d=Math.round(live.reduce((a,p)=>a+b.dist[p.pos][s.goal],0)/live.length);
    s.prize=330+30*d+(lastYear(s)?120:0);
  }
  const distance=(s,n)=>board(s).dist[n][s.goal];
@@ -5453,9 +5730,9 @@ const Rail=(()=>{
  const worth=(s,p)=>p.cash+assets(s,p);
  const holdings=(s,p)=>s.owners.reduce((a,v)=>a+v.filter(n=>n===p.id).length,0);
  function ranking(s){
-   const result=s.people.map(p=>({id:p.id,total:worth(s,p),cash:p.cash,assets:assets(s,p),income:income(s,p),plots:holdings(s,p),sets:full(s,p).length,goals:p.goals,delta:worth(s,p)-p.yearStart}));
-   result.sort((a,b)=>b.total-a.total||a.id-b.id);
-   for(const r of result)r.rank=result.findIndex(v=>v.total===r.total)+1;
+   const result=s.people.map(p=>({id:p.id,out:p.out,total:worth(s,p),cash:p.cash,assets:assets(s,p),income:income(s,p),plots:holdings(s,p),sets:full(s,p).length,goals:p.goals,delta:worth(s,p)-p.yearStart}));
+   result.sort((a,b)=>Number(a.out)-Number(b.out)||b.total-a.total||a.id-b.id);
+   for(const r of result)r.rank=r.out?0:result.findIndex(v=>v.total===r.total)+1;
    return result;
  }
  function dues(s,c,id){
@@ -5519,7 +5796,7 @@ const Rail=(()=>{
  function targets(s,k){
    if(k==='fly')return s.flights.slice();
    if(k==='post'&&s.ghost?.who!==s.active)return [];
-   if(k==='post'||k==='switch')return s.people.filter(q=>q.id!==s.active&&(k!=='switch'||q.pos!==actor(s).pos)).map(q=>q.id);
+   if(k==='post'||k==='switch')return living(s).filter(q=>q.id!==s.active&&(k!=='switch'||q.pos!==actor(s).pos)).map(q=>q.id);
    return [];
  }
  function playable(s,k){
@@ -5540,7 +5817,7 @@ const Rail=(()=>{
      case 'pay':{const n=cap(Math.round(income(s,p)*.5),80,400);p.cash+=n;note(s,'payout',n);break}
      case 'post':s.ghost={who:target};note(s,'send',target);break;
      case 'gather':{
-       let v=0;for(const q of s.people)if(p.id!==q.id){const n=cap(q.cash,0,70);q.cash-=n;v+=n}
+       let v=0;for(const q of living(s))if(p.id!==q.id){const n=cap(q.cash,0,70);q.cash-=n;v+=n}
        p.cash+=v;note(s,'collect',v);break;
      }
      case 'cover':p.shield++;break;
@@ -5565,7 +5842,7 @@ const Rail=(()=>{
      for(const v of states)for(const n of b.nodes[v.at].adj){
        if(n===v.prev)continue;
        const tag=step===steps-1&&n===s.goal?-1:
-         holding&&v.tag===-1?s.people.find(q=>q.id!==p.id&&q.pos===n)?.id??-1:v.tag;
+         holding&&v.tag===-1?s.people.find(q=>!q.out&&q.id!==p.id&&q.pos===n)?.id??-1:v.tag;
        const fare=Math.min(160,v.fare+(b.water.has(v.at+':'+n)?40:0));
        const score=(tag!==-1?500:0)+fare;
        const key=step===steps-1?n:n*1000+v.at;
@@ -5598,11 +5875,11 @@ const Rail=(()=>{
    const hit=s.goal,amount=payout(s,p),base=s.prize,extra=amount-base-GOAL_BONUS;
    s.people.forEach(q=>q.streak=q.id===p.id?q.streak+1:0);
    p.goals++;p.cash+=amount;p.goalBonuses+=GOAL_BONUS;s.past.push(hit);
-   const others=s.people.filter(q=>q.id!==p.id);
+   const others=living(s).filter(q=>q.id!==p.id);
    const far=Math.max(...others.map(q=>distance(s,q.pos)));
    const tied=others.filter(q=>distance(s,q.pos)===far);
    const rival=tied.length===1?tied[0]:pickOne(s,tied);
-   const final=remaining(s)===1&&s.turn===s.people.length-1;
+   const final=remaining(s)===1&&s.turn===living(s).length-1;
    s.award={hit,id:p.id,amount,base,bonus:GOAL_BONUS,extra,streak:p.streak,who:rival.id,far,tied:tied.length,final};
    note(s,'goal',hit,amount,p.streak,GOAL_BONUS,extra);
    s.ghost={who:rival.id};note(s,'haunt',rival.id,far,hit,tied.length);
@@ -5613,7 +5890,7 @@ const Rail=(()=>{
    p.pos=to;s.phase='end';note(s,'move',to,route.flight?0:route.path.length-1);
    if(route.fare){p.cash+=route.fare;p.railEarnings+=route.fare;note(s,'sea',route.fare)}
    if(s.ghost?.who===p.id&&to!==s.goal){
-     const target=route.flight?s.people.find(q=>q.id!==p.id&&q.pos===to)?.id:route.tag;
+     const target=route.flight?s.people.find(q=>!q.out&&q.id!==p.id&&q.pos===to)?.id:route.tag;
      if(target!=null&&target>=0){s.ghost.who=target;note(s,'pass',target,s.people[target].pos)}
    }
    if(s.dice.length>1&&s.dice.every(v=>v===s.dice[0])){
@@ -5654,7 +5931,7 @@ const Rail=(()=>{
    }else{
      const action=pickOne(s,['grant','bonus','fair','bell','gift']);
      if(action==='grant'){
-       const low=ranking(s).at(-1).id;const v=low===p.id?300:150;
+       const low=ranking(s).filter(r=>!r.out).at(-1).id;const v=low===p.id?300:150;
        p.cash+=v;if(low!==p.id)s.people[low].cash+=150;note(s,'grant',v,low);
      }else if(action==='bonus'){
        const v=180+Math.min(5,p.visits.length)*30;p.cash+=v;note(s,'tour',v);
@@ -5691,8 +5968,8 @@ const Rail=(()=>{
      }
      case 'booTea':{
        const price=40;
-       for(const q of s.people)if(q.id!==p.id){q.cash+=price;p.cash-=price}
-       note(s,key,price*(s.people.length-1),price);break;
+       for(const q of living(s))if(q.id!==p.id){q.cash+=price;p.cash-=price}
+       note(s,key,price*(living(s).length-1),price);break;
      }
      case 'whistleLost':p.bells--;note(s,key);break;
      case 'chew':note(s,key,p.cards.splice(Math.floor(random(s)*p.cards.length),1)[0]);break;
@@ -5703,29 +5980,171 @@ const Rail=(()=>{
    const p=actor(s);
    ghostTurn(s,p);
    const recap=s.events.slice();s.lastSeason.push(...recap);
-   if(++s.turn<s.people.length)startTurn(s);
+   if(++s.turn<living(s).length)startTurn(s);
    else{
      s.turn=0;s.lastSeason=s.lastSeason.filter(e=>e.q===s.round);
-     if(season(s)===3)closeYear(s);
+     if(season(s)===3)openWinter(s);
      else {s.round++;startTurn(s)}
    }
    return recap;
  }
- function closeYear(s){
-   for(const p of s.people){
-     const gain=income(s,p);p.cash+=gain;p.dividends+=gain;
+ // Express compresses a generation into four seasons. A wedding, a birth and
+ // adoption are distinct. A single adoptive parent has exactly the same rights.
+ const FAMILY={charm:40,adopt:300,care:100,gain:20,quick:50};
+ const keeps=['cash','plots','charm','health','cards','bells','shield'];
+ const living=s=>s.people.filter(p=>!p.out);
+ const femaleFace=id=>(id-1)%12>=6;
+ const facesForLine=Array.from({length:48},(_,i)=>i+1).filter(v=>![1,7,13,19,31,37].includes(v));
+ function relative(s,p,child=false){
+   // Reserve all six die portraits even before the last player has rolled.
+   const f=p.line,ids=[...RAIL_CAST.slice(1).map(c=>c[0]),...f.book.slice(-2).map(g=>g.head)];
+   for(const q of s.people)if(q.line)ids.push(q.line.head,q.line.proposal,q.line.partner,q.line.kid);
+   const options=facesForLine.filter(v=>!ids.includes(v)&&(child||femaleFace(v)!==femaleFace(f.head)));
+   const n=(s.seed+((p.id+1)*61+p.hero*43+f.book.length*137+(child?209:17)))>>>0;
+   return options[n%options.length];
+ }
+ function found(s,p){
+   const [,charm,health]=[[0,0,0],[1,60,55],[2,45,50],[3,40,65],[4,40,50],[5,65,50],[6,35,75]][p.hero];
+   p.line={head:RAIL_CAST[p.hero][0],charm,health,partner:0,kid:0,adopted:false,due:-1,book:[],
+     greeted:false,arrival:false,rested:-1,polished:-1};
+   p.line.proposal=relative(s,p);
+ }
+ const interval=f=>f.health>=FAMILY.quick?1:2;
+ function canFamily(s,act){
+   const p=actor(s),f=p?.line;
+   if(!f||s.familyGrace||p.out||!['ready','fair','end','number','route','shop','ticket','heritage'].includes(s.phase))return false;
+   if(act==='adopt')return !f.kid&&p.cash>=FAMILY.adopt;
+   if(s.phase==='heritage')return false;
+   if(act==='marry')return !f.partner&&f.charm>=FAMILY.charm;
+   if(act==='style')return p.cash>=FAMILY.care&&f.charm<100&&f.polished!==s.round;
+   if(act==='rest')return p.cash>=FAMILY.care&&f.health<100&&f.rested!==s.round;
+   return false;
+ }
+ function addHeir(s,p,adopted){
+   const f=p.line;
+   f.kid=relative(s,p,true);f.adopted=adopted;f.due=-1;f.arrival=!adopted;
+   note(s,adopted?'adoption':'newborn',f.kid);
+ }
+ function familyAct(s,act){
+   if(!canFamily(s,act))return false;
+   const p=actor(s),f=p.line;
+   if(act==='adopt'){
+     p.cash-=FAMILY.adopt;addHeir(s,p,true);
+   }else if(act==='marry'){
+     f.partner=f.proposal;
+     if(!f.kid)f.due=s.round+interval(f);
+     note(s,'married',f.partner,f.due);
+   }else{
+     const rest=act==='rest',key=rest?'health':'charm',before=f[key];
+     p.cash-=FAMILY.care;f[key]=Math.min(100,before+FAMILY.gain);
+     f[rest?'rested':'polished']=s.round;
+     if(rest&&f.due>s.round+1&&f.health>=FAMILY.quick)f.due=s.round+1;
+     note(s,'familyCare',key,before,f[key]);
    }
+   return true;
+ }
+ function tendLine(s){
+   const p=actor(s),f=p.line;
+   if(!f||s.familyGrace||p.out||f.kid)return;
+   f.greeted=true;
+   if(!f.partner&&season(s)<3){
+     if(f.charm<FAMILY.charm)familyAct(s,'style');
+     if(f.charm>=FAMILY.charm)familyAct(s,'marry');
+   }
+   if(f.partner&&f.due>s.round+1&&season(s)===2)familyAct(s,'rest');
+   if((season(s)>=2||p.cash>1000)&&(!f.partner||f.due>s.round+3-season(s)))familyAct(s,'adopt');
+ }
+ // Sort by value, using a stable town/slot order for equal prices. Unlike a
+ // coin flip per item, this keeps exactly half, rounded down, every time.
+ function deeds(s,p){
+   const list=[];
+   s.owners.forEach((lots,c)=>lots.forEach((id,k)=>{
+     if(id===p.id)list.push({c,k,value:value(s,c,k)});
+   }));
+   return list.sort((a,b)=>b.value-a.value||a.c-b.c||a.k-b.k);
+ }
+ function estatePlan(s,keep='',p=actor(s)){
+   const f=p.line,plots=deeds(s,p),all={cash:p.cash,plots:plots.length,charm:f.charm,health:f.health,cards:p.cards.length,bells:p.bells,shield:p.shield};
+   const after={};
+   for(const key of keeps)after[key]=key===keep?all[key]:Math.floor(all[key]/2);
+   const nextWorth=after.cash+plots.slice(0,after.plots).reduce((sum,r)=>sum+r.value,0);
+   return {all,after,plots,nextWorth};
+ }
+ function openWinter(s){
+   const live=living(s);
+   const paid=s.people.map(p=>p.out?0:income(s,p));
+   for(const p of live){p.cash+=paid[p.id];p.dividends+=paid[p.id]}
+   s.estate={paid,queue:live.map(p=>p.id),records:[]};
+   s.award=null;s.phase='heritage';s.active=s.estate.queue[0];s.events=[];
+   if(s.familyGrace)recordWinter(s);
+ }
+ function inherit(s,keep){
+   if(s.phase!=='heritage'||s.estate?.queue[0]!==s.active)return false;
+   const p=actor(s),f=p.line;
+   if(p.out||(!f.kid?keep!=='endLine':!keeps.includes(keep)))return false;
+   const {all,after,plots}=estatePlan(s,keep,p);
+   const entry={id:p.id,year:year(s),head:f.head,partner:f.partner,kid:f.kid,adopted:f.adopted,keep,prior:worth(s,p)};
+   if(keep==='endLine'){
+     for(const {c,k} of plots)s.owners[c][k]=-1;
+     p.out=true;p.cash=0;p.cards=[];p.shield=0;p.bells=0;p.tea=-1;
+     if(s.ghost?.who===p.id)s.ghost=null;
+     note(s,'lineEnded',f.head,f.book.length+1);
+   }else{
+     for(const {c,k} of plots.slice(after.plots))s.owners[c][k]=-1;
+     p.cash=after.cash;p.cards=p.cards.slice(0,after.cards);p.bells=after.bells;p.shield=after.shield;
+     f.book.push({year:entry.year,head:f.head,partner:f.partner,kid:f.kid,adopted:f.adopted,keep});
+     f.charm=after.charm;f.health=after.health;f.head=f.kid;
+     f.kid=0;f.proposal=0;f.partner=0;f.adopted=false;f.due=-1;f.greeted=false;f.arrival=false;
+     f.proposal=relative(s,p);
+     note(s,'succession',f.head,f.book.length+1,keep,all[keep]);
+   }
+   entry.total=worth(s,p);s.estate.records.push(entry);
+   s.estate.queue.shift();
+   if(s.estate.queue.length){s.active=s.estate.queue[0];s.events=[]}
+   else recordWinter(s);
+   return true;
+ }
+ function autoInherit(s){
+   if(s.phase!=='heritage')return false;
+   const p=actor(s),f=p.line;
+   if(!f.kid)familyAct(s,'adopt');
+   if(!f.kid)return inherit(s,'endLine');
+   const plots=estatePlan(s,'plots'),cash=estatePlan(s,'cash');
+   let key=plots.nextWorth>cash.nextWorth?'plots':'cash';
+   if(!lastYear(s)){
+     const gap=Math.max(plots.nextWorth,cash.nextWorth)-estatePlan(s).nextWorth;
+     if(gap<160&&f.charm>=FAMILY.charm&&f.charm<80)key='charm';
+     else if(gap<160&&p.cards.length>=3)key='cards';
+   }
+   return inherit(s,key);
+ }
+ function recordWinter(s){
    const rows=ranking(s);
    for(const r of rows){
-     const p=s.people[r.id];r.shift=p.oldRank-r.rank;p.oldRank=r.rank;p.yearStart=r.total;
+     const p=s.people[r.id];r.shift=p.out?0:p.oldRank-r.rank;p.oldRank=r.rank;p.yearStart=r.total;
+     r.income=s.estate.paid[p.id];
    }
-   s.annual.push({year:year(s),rows});s.phase=lastYear(s)?'done':'settle';
+   s.annual.push({year:year(s),rows,estates:s.estate.records});s.estate=null;
+   const live=living(s);s.active=live[0]?.id??0;
+   s.phase=lastYear(s)||live.length<2||!live.some(p=>p.human)?'done':'settle';
  }
+ function validLine(p){
+   const f=p.line,num=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+   const portrait=v=>facesForLine.includes(v);
+   if(typeof p.out!=='boolean')return false;
+   if(!p.hero)return f===null&&!p.out;
+   return !!f&&portrait(f.head)&&portrait(f.proposal)&&(!f.partner?f.partner===0:portrait(f.partner))
+    &&(!f.kid?f.kid===0:portrait(f.kid))&&typeof f.adopted==='boolean'&&(!f.adopted||!!f.kid)
+    &&[f.greeted,f.arrival].every(x=>typeof x==='boolean')
+    &&num(f.charm,0,100)&&num(f.health,0,100)&&[f.rested,f.polished,f.due].every(n=>num(n,-1,42))
+    &&Array.isArray(f.book)&&f.book.length<=10&&f.book.every(q=>q&&portrait(q.head)&&portrait(q.kid)&&(!q.partner||portrait(q.partner))&&keeps.includes(q.keep)&&num(q.year,1,10));
+ }
+
  function continueYear(s){
    if(s.phase!=='settle')return false;
-   const last=s.annual.at(-1).rows.at(-1);
+   const last=s.annual.at(-1).rows.filter(r=>!r.out).at(-1);
    const gap=s.annual.at(-1).rows[0].total-last.total;
-   s.round++;beginYear(s);startTurn(s);
+   delete s.familyGrace;s.round++;beginYear(s);startTurn(s);
    if(gap>=250){
      const p=s.people[last.id];
      const fullHand=p.cards.length===6;
@@ -5847,6 +6266,8 @@ const Rail=(()=>{
  }
  const ticketValue=(s,k)=>({choose:200,super:115,express:85,fly:98,post:75,home:110,cover:65,switch:45,gather:128,bell:95,pay:Math.max(64,income(s,actor(s))*.55),bargain:70})[k]||1;
  function aiAct(s){
+   if(s.phase==='heritage')return autoInherit(s);
+   if(s.phase==='ready'||s.phase==='end'||s.phase==='fair'&&s.invite)tendLine(s);
    const p=actor(s);
    switch(s.phase){
      case 'ready':{const c=aiCard(s);return c?card(s,c.key,c.target):reserve(s)}
@@ -5865,7 +6286,7 @@ const Rail=(()=>{
    return false;
  }
  function valid(s){
-   if(!s||s.v!==32||!Object.hasOwn(RAIL_BOARDS,s.region)||![1,3,5,10].includes(s.years)||!Number.isInteger(s.round)||s.round<0||s.round>=4*s.years||!['cast','ready','number','route','shop','ticket','fair','end','settle','done'].includes(s.phase))return false;
+   if(!s||s.v!==33||!Object.hasOwn(RAIL_BOARDS,s.region)||![1,3,5,10].includes(s.years)||!Number.isInteger(s.round)||s.round<0||s.round>=4*s.years||!['cast','ready','number','route','shop','ticket','fair','end','heritage','settle','done'].includes(s.phase))return false;
    const b=board(s),ints=Number.isSafeInteger,townId=c=>b.ids.includes(c),inRange=(n,a,z)=>ints(n)&&n>=a&&n<=z;
    const okList=(a,pred)=>Array.isArray(a)&&a.every(pred);
    if(!Array.isArray(s.people)||!inRange(s.people.length,2,4)||!inRange(s.humans,1,s.people.length)||!inRange(s.level,0,2))return false;
@@ -5873,12 +6294,20 @@ const Rail=(()=>{
    const casting=s.phase==='cast',maxFair=RAIL_FAIRS[s.region].length-1;
    if(!seat(s.active)||!seat(s.turn)||!ints(s.prize)||!ints(s.seed)||!inRange(s.specialty,0,2))return false;
    if(casting?(s.round!==0||s.turn!==0||s.active!==0||s.goal!==null):(!townId(s.goal)||!inRange(s.firstFair,0,maxFair)))return false;
-   if(s.ghost!==null&&(!s.ghost||!seat(s.ghost.who)||casting))return false;
+   if(!s.people.every(p=>!!p&&validLine(p)))return false;
+   if(s.familyGrace!=null&&(s.familyGrace!==true||season(s)<2||s.phase==='heritage'))return false;
+   if(s.ghost!==null&&(!s.ghost||!seat(s.ghost.who)||casting||s.people[s.ghost.who].out))return false;
+   if(s.phase==='heritage'){
+     const x=s.estate;
+     if(!x||season(s)!==3||!okList(x.queue,i=>seat(i)&&!s.people[i].out)||x.queue[0]!==s.active||
+       new Set(x.queue).size!==x.queue.length||!okList(x.paid,ints)||x.paid.length!==s.people.length||!okList(x.records,r=>!!r&&seat(r.id)))return false;
+   }else if(s.estate!==null)return false;
+   if(s.phase!=='done'&&s.people[s.active].out)return false;
    if(!okList(s.people,(p,i)=>p&&p.id===i&&p.human===(i<s.humans)&&typeof p.name==='string'&&ints(p.cash)&&inRange(p.pos,0,b.nodes.length-1)&&okList(p.cards,cardKey)&&p.cards.length<=6&&okList(p.visits,townId)&&okList(p.help,townId)&&[p.bells,p.shield,p.goals,p.goalBonuses,p.streak,p.yearStart,p.dividends,p.rents,p.railEarnings].every(ints)))return false;
    const heroes=s.people.map(p=>p.hero).filter(Boolean);
    if(new Set(heroes).size!==heroes.length||!heroes.every(h=>inRange(h,1,6)))return false;
    if(!s.people.every((p,i)=>inRange(p.hero,casting?0:1,6)&&(p.tea===-1||townId(p.tea))&&(!casting||(i<heroes.length?p.hero>0&&p.cards.length===2&&p.cards[0]==='express'&&p.cards[1]===RAIL_CAST[p.hero][1]:!p.hero&&!p.cards.length))))return false;
-   if(!okList(s.owners,o=>okList(o,n=>seat(n)||n===-1)&&o.length===3)||s.owners.length!==b.ids.length)return false;
+   if(!okList(s.owners,o=>okList(o,n=>seat(n)&&!s.people[n].out||n===-1)&&o.length===3)||s.owners.length!==b.ids.length)return false;
    if(![s.teaShops,s.past,s.flights].every(a=>okList(a,townId))||!okList(s.pick,cardKey)||s.used&&!cardKey(s.used))return false;
    if(!okList(s.dice,n=>inRange(n,1,6))||s.dice.length>3||s.phase==='route'&&!s.dice.length)return false;
    if(s.phase==='fair'&&!inRange(s.fair,0,maxFair)||s.phase==='shop'&&!townId(actor(s).pos)||s.phase==='ticket'&&s.pick.length!==3)return false;
@@ -5891,6 +6320,17 @@ const Rail=(()=>{
  // Version 3 stored 16 cities followed by the stops of that region.
  // Version 3.1 packs the 32 cities, both groups of existing stops, then new links.
  function migrate(input){
+   if(input?.v===32){
+     try{
+       const s=JSON.parse(JSON.stringify(input));
+       s.v=33;s.estate=null;
+       // A save made after the first autumn turn may leave a family no time
+       // to marry and have a child. Keep the original rules for this winter.
+       if(!['settle','done'].includes(s.phase)&&(season(s)===3||season(s)===2&&s.turn>0))s.familyGrace=true;
+       for(const p of s.people){p.out=false;p.line=null;if(p.hero)found(s,p)}
+       return valid(s)?s:null;
+     }catch{return null}
+   }
    if(input?.v===31){
      try{
        const s=JSON.parse(JSON.stringify(input));
@@ -5898,7 +6338,7 @@ const Rail=(()=>{
        for(const p of s.people)p.goalBonuses=0;
        // A previously claimed prize is never paid twice.
        if(s.award)Object.assign(s.award,{base:s.award.amount,bonus:0,extra:0,final:s.award.who===-1});
-       return valid(s)?s:null;
+       return migrate(s);
      }catch{return null}
    }
    if(input?.v!==3)return valid(input)?input:null;
@@ -5932,7 +6372,7 @@ const Rail=(()=>{
      return migrate(s);
    }catch{return null}
  }
- return {GOAL_BONUS,PRANK_CHANCE,payout,escapes,aiRoute,newRace,opening,cast,depart,migrate,board,actor,town,year,season,lastYear,remaining,valid,ranking,stock,dues,full,whole,canTakeAll,buyout,assets,worth,income,rent,value,cost,basket,suggest,holdings,card,targets,playable,reserve,total,choices,routes,move,buy,take,challenge,finishTurn,continueYear,aiAct,distance,utility};
+ return {FAMILY,keeps,living,interval,canFamily,familyAct,tendLine,estatePlan,inherit,autoInherit,GOAL_BONUS,PRANK_CHANCE,payout,escapes,aiRoute,newRace,opening,cast,depart,migrate,board,actor,town,year,season,lastYear,remaining,valid,ranking,stock,dues,full,whole,canTakeAll,buyout,assets,worth,income,rent,value,cost,basket,suggest,holdings,card,targets,playable,reserve,total,choices,routes,move,buy,take,challenge,finishTurn,continueYear,aiAct,distance,utility};
 })();
 
 // Persistence for the historical game. Store raw names and dated effects;
@@ -6102,7 +6542,7 @@ const Express=(()=>{
  const signed=n=>(n>0?'+':'')+money(n);
  const num=n=>n.toLocaleString('en-GB');
  const spaces=n=>tr(n+'マス',n+' '+(n===1?'space':'spaces'));
- const rank=n=>tr(n+'位',n+['','st','nd','rd','th'][n]);
+ const rank=n=>!n?tr('断絶','Out'):tr(n+'位',n+['','st','nd','rd','th'][n]);
  const season=i=>tr(['春','夏','秋','冬'][i],['Spring','Summer','Autumn','Winter'][i]);
  const yearText=y=>tr(y+'年目','Year '+y);
  const lengthText=y=>tr(y+'年',y+(y===1?' year':' years'));
@@ -6167,7 +6607,7 @@ const Express=(()=>{
  const iconBtn=(action,icon,label,cls='')=>btn(action,art(icon,21),'ico '+cls,`title="${esc(label)}" aria-label="${esc(label)}"`);
  const family=value=>value===6?tr('ベル家','Bell'):BACKGROUNDS[value-1].family;
  const headshot=(value,size)=>portrait(RAIL_CAST[value][0],size,'');
- const face=(id,size=52)=>headshot(s.people[id].hero,size);
+ const face=(id,size=52)=>s.people[id].line?portrait(s.people[id].line.head,size,''):headshot(s.people[id].hero,size);
  const avatar=(id,size=44)=>`<span class="face" style="--team:${colours[id]};--sz:${size}px">${face(id,size)}</span>`;
  const defaultName=i=>family(s.people[i].hero);
  const name=(id)=>esc(s.people[id].name||defaultName(id));
@@ -6213,7 +6653,7 @@ const Express=(()=>{
  });
  function mode(which){
    scene=which;document.body.dataset.mode=which;
-   document.title=gameTitle()+' — v3.2'+(which==='race'?' · '+tr('特急対決','Express'):'');
+   document.title=gameTitle()+' — v3.3'+(which==='race'?' · '+tr('特急対決','Express'):'');
    A.hidden=which==='dynasty';H.hidden=true;closeSheet();
  }
  const langSwitch=()=>`<div class="switchLang">${btn('lang/ja','日本語','',check(!EN))}${btn('lang/en','English','',check(EN))}</div>`;
@@ -6225,7 +6665,7 @@ const Express=(()=>{
    <div class="departure">
      <div class="brandPoster"><h1><img width="1536" height="512" src="${EN?covers.en:covers.ja}" alt="${gameTitle()}"></h1></div>
      <div class="navStrip">
-      <div class="navBrand">${art('train',22)} ${tr('特急対決','Express match')} <small>v3.2</small></div>
+      <div class="navBrand">${art('train',22)} ${tr('特急対決','Express match')} <small>v3.3</small></div>
       <div>${btn('rules',art('help',17)+tr('遊び方','How to play'),'navbtn')}${langSwitch()}</div>
      </div>
      <div id="departureDetails"></div>
@@ -6236,7 +6676,7 @@ const Express=(()=>{
    const race=readRace(),exists=race&&race.phase!=='done',old=legacySaved();
    $('departureDetails').innerHTML=`<div class="booking">
    ${exists?btn('resume',art('clock',18)+`<b>${tr('つづきから','Resume')}</b><span>${t(RAIL_MAPS[race.region].title)}　${race.phase==='cast'?tr('キャラ決定中','Character roll'):yearText(R.year(race))+'・'+season(R.season(race))}</span>`+art('arrow',17),'resumeLine'):''}
-    <div class="boardingLine"><b>${tr('出た目のキャラで、英国32都市をめぐろう！','Roll for a character, then explore all 32 towns!')}</b></div>
+    <div class="boardingLine"><b>${tr('英国32都市をめぐり、親から子へ家をつなごう！','Explore 32 towns and pass the family fortune on!')}</b></div>
     <div class="castLine">${castLine()}</div>
     <div class="selectLine"><div class="duration">${[1,3,5,10].map(y=>btn('years/'+y,lengthText(y),'',check(settings.years===y))).join('')}</div>
     ${btn('seats',art('people',19)+seatText()+art('arrow',16),'seats')}</div>
@@ -6275,10 +6715,12 @@ const Express=(()=>{
  function openRace(fresh){
    epoch++;mode('race');RailMusic.enter(s.region);busy=false;hold=s.humans>1&&R.actor(s).human&&!['settle','done'].includes(s.phase);
    lastRecap=recentRivals();resetChoice();mount();drawScreen();
+   if(s.phase==='heritage')return advanceWinter();
    if(s.phase==='done'||s.phase==='settle')return settlement();
    if(fresh)destination(true);
    else if(hold)passScreen();
    else if(!R.actor(s).human)driveCPU();
+   else familyStart();
  }
 
  // A player rolls before the destination and before any movement roll.
@@ -6316,6 +6758,7 @@ const Express=(()=>{
      <div class="castMedal">${headshot(n,128)}${rrPip(n)}</div>
      <div><small>${seatLabel(p)}　·　${tr('出目 ','Roll ')}${n}</small><h3>${family(n)}</h3><b>${role(n)}</b></div></div>
      <div class="startingPass">${cardIcon(k,28)}<div><strong>${cardName(k)}</strong>${t(RAIL_CARDS[k][2])}</div></div>
+     <div class="kinCast">${heirArt('tree',26)}<b>${tr('魅力 ','Charm ')}${p.line.charm}</b><b>${tr('健康 ','Health ')}${p.line.health}</b><span>${p.line.charm<life.charm?tr('魅力を磨くか養子縁組','Train or adopt'):tr('結婚できる魅力です','Ready to marry')}</span></div>
      <div class="castRoster">${roster}</div>
      <p class="fine">${next?tr('次の人に交代！ 出た目が重なったら自動で振り直します。','Pass the device. Duplicate rolls are repeated automatically.'):tr('全員に急行券を1枚。さらに、キャラごとのカードが1枚！','Start with an Express ticket and your character’s own card.')}</p>
      ${action}${btn('home',art('home',15)+tr('タイトルに戻る','Return to title'),'castExit')}`,'casting',false);
@@ -6350,7 +6793,7 @@ const Express=(()=>{
      <span>${a.final?tr('最後の到着！ いたずらはお休み。','Last stop! No more pranks.'):tr('通過か同じマスでなすりつけ！','Pass or land on a rival to hand Mist over!')}</span></div></div>`;
  }
  function hauntInfo(){
-   const haunted=s?.ghost?.who,playing=s&&scene==='race',rivals=playing&&haunted!=null?s.people.filter(q=>q.id!==haunted).sort((a,b)=>R.board(s).dist[s.people[haunted].pos][a.pos]-R.board(s).dist[s.people[haunted].pos][b.pos]):[];
+   const haunted=s?.ghost?.who,playing=s&&scene==='race',rivals=playing&&haunted!=null?s.people.filter(q=>!q.out&&q.id!==haunted).sort((a,b)=>R.board(s).dist[s.people[haunted].pos][a.pos]-R.board(s).dist[s.people[haunted].pos][b.pos]):[];
    sheet(art('ticket',23)+booTitle(),`<div class="mistCard">${mistArt(100)}
      <div><strong>${haunted==null?tr('「最初のゴールでお会いしましょう！」','“See you at the first goal!”'):tr(name(haunted)+'に取りつき中！','Following '+name(haunted)+'!')}</strong>
      <p>${tr('呪いの切符を握った車掌さん。手番の最後に'+ghostRate+'の確率で、お金やカード、汽笛を狙います。','A conductor with a cursed ticket. At turn end there’s a '+ghostRate+' chance Mist goes after cash, a card or a whistle.')}</p></div></div>
@@ -6393,6 +6836,220 @@ const Express=(()=>{
  function hauntedToast(e,received=false){
    const line=received&&['pass','send'].includes(e.key)?tr(name(e.id)+'からミストが飛び移ってきた！','Mist jumped to your train from '+name(e.id)+'!'):tell(e);
    return `<span class="booToast">${mistArt(39,e.key==='nap'?'sleep':incident(e)?'prank':'grin')}<span>${line}</span></span>`;
+ }
+
+// Family book and winter handover for the express match.
+ const life=R.FAMILY;
+ const peopleNames=[
+  'アラン|Alan','エドワード|Edward','ウィリアム|William','ジョン|John','ヘンリー|Henry','ロバート|Robert',
+  'ロザリー|Rosalie','エレノア|Eleanor','アリス|Alice','ルイーズ|Louise','ルーシー|Lucy','クララ|Clara',
+  'レオ|Leo','チャールズ|Charles','アーサー|Arthur','トマス|Thomas','オリバー|Oliver','ジェームズ|James',
+  'メイ|May','ベス|Beth','ソフィー|Sophie','サラ|Sarah','ハリエット|Harriet','エミリー|Emily',
+  'ジャック|Jack','ジョージ|George','フレッド|Fred','ギルバート|Gilbert','ルイス|Louis','ジュード|Jude',
+  'リリー|Lily','ジェーン|Jane','エマ|Emma','イザベル|Isabel','マチルダ|Matilda','アイリス|Iris',
+  'ハリー|Harry','ヒュー|Hugh','デイヴィッド|David','ピーター|Peter','ニコラス|Nicholas','ダニエル|Daniel',
+  'ヘレン|Helen','メアリー|Mary','グレース|Grace','アン|Anne','ベラ|Bella','オリビア|Olivia'
+ ];
+ const given=id=>id?t(peopleNames[id-1]):'—';
+ const generation=n=>tr(n+'代目','Gen. '+n);
+ const familyStatus=p=>{
+   const f=p.line;
+   if(s.familyGrace)return R.lastYear(s)?tr('旧版の最終年・継承なし','Legacy final year · no handover'):tr('次の春から家族をつくれます','Family play starts next spring');
+   if(p.out)return tr('一家断絶','Line ended');
+   if(s.phase==='done')return tr('最終決算を迎えた当主','Head at the finish');
+   if(s.phase==='settle')return tr('次の春から当主に','Takes over in spring');
+   if(f.kid)return (f.adopted?tr('養子 ','Adopted · '):tr('跡継ぎ ','Heir · '))+given(f.kid);
+   if(f.due>s.round&&f.due<=s.round+3-R.season(s))return tr(season(f.due%4)+'に誕生予定','Due in '+season(f.due%4));
+   if(R.season(s)===3)return tr('跡継ぎなし・冬が期限','No heir · due now');
+   return f.partner?tr('既婚・子どもなし','Married · no heir'):tr('未婚・跡継ぎなし','Single · no heir');
+ };
+ const relPic=(n,size=52)=>`<span class="kinPhoto" style="--kin:${size}px">${portrait(n,size,'')}</span>`;
+ const kidLabel=f=>f.adopted?tr('養子','Adopted'):tr('子ども','Child');
+ const keepName=key=>t(({cash:'お金|Cash',plots:'物件|Properties',charm:'魅力|Charm',health:'健康|Health',cards:'カード|Cards',bells:'汽笛|Whistles',shield:'傘|Umbrellas',endLine:'一家断絶|Line ended'})[key]||'');
+ const qty=(key,n)=>key==='cash'?money(n):n+tr(({plots:'件',cards:'枚',bells:'個',shield:'本'})[key]||'','');
+ const keepsArt=(key,z=24)=>['health','charm'].includes(key)?heirArt(key==='charm'?'heart':'leaf',z):art(({cash:'coin',plots:'shop',cards:'ticket',bells:'bell',shield:'umbrella'})[key],z);
+ const lifeNotice=()=>tr('冬の決算で跡継ぎがいないと一家断絶。結婚して子どもを授かるか、養子を迎えましょう。','No heir at the winter handover ends your line. Marry and have a child, or adopt.');
+ const heritageRule=()=>tr('冬の配当後、一つだけ100％で継承。ほかは半分で、端数は切り捨てます。','After winter dividends keep one category in full. Halve all others, rounding down.');
+ function kinShortcut(){
+   const p=R.actor(s),f=p.line;
+   if(!p.human||p.out)return '';
+   return btn('kin',heirArt('tree',30)+`<span><b>${tr('家族','Family')}</b>　${generation(f.book.length+1)} · ${familyStatus(p)}</span>`+art('arrow',16),'kinShortcut '+(!s.familyGrace&&!f.kid&&R.season(s)>=2?'urgent':''));
+ }
+ function lifeIntro(p){
+   const f=p.line,due=f.partner?f.due-s.round:R.interval(f);
+   if(f.kid)return tr('冬の決算で'+given(f.kid)+'が家を継ぎます。','At the winter handover '+given(f.kid)+' takes over.');
+   if(due>3-R.season(s)&&R.season(s)===2&&f.health>=life.quick-life.gain&&f.health<life.quick&&R.canFamily(s,'rest')&&(f.partner||f.charm>=life.charm))
+     return f.partner?tr('今、静養で健康を50以上にすれば、冬の誕生に間に合います。','Rest now to reach 50 Health and welcome your child this winter.'):tr('今、静養で健康を50以上にして結婚すれば、冬の誕生に間に合います。','Rest to reach 50 Health and marry now to welcome a child this winter.');
+   if(due>3-R.season(s))return tr('今のままでは誕生が冬の決算に間に合いません。養子を迎えれば家を残せます。','A birth would come too late for winter. You can keep the family going through adoption.');
+   if(f.partner)return tr('あと'+due+'手番で子どもが生まれます。','A child will arrive in '+due+(due===1?' turn.':' turns.'));
+   if(f.charm<life.charm)return tr('結婚には魅力40が必要です。魅力を磨くか、未婚のまま養子を迎えられます。','You need 40 Charm to marry. Improve Charm or adopt while single.');
+   return tr('今結婚すると、'+season((s.round+due)%4)+'に子どもが生まれます。','Marry now to welcome a child in '+season((s.round+due)%4)+'.');
+ }
+ function lineBook(p,open=false,showHouse=false){
+   const f=p.line;
+   if(!f.book.length)return '';
+   return `<details class="kinBook" ${open?'open':''}><summary>${showHouse?name(p.id)+tr('の',' · '):''}${tr('家系図','Family tree')} · ${generation(f.book.length+1)}</summary>
+     ${f.book.map((g,i)=>`<div>${relPic(g.head,34)}<span><b>${generation(i+1)}　${given(g.head)}${g.partner?' ＆ '+given(g.partner):''}</b><small>${tr(g.adopted?'養子の':'子どもの','')+given(g.kid)+tr('へ',' · '+(g.adopted?'adopted heir':'heir'))}　·　${keepName(g.keep)} 100%</small></span></div>`).join('')}
+     <div>${relPic(f.head,34)}<span><b>${generation(f.book.length+1)}　${given(f.head)}</b><small>${familyStatus(p)}</small></span></div></details>`;
+ }
+ function familyPortrait(p){
+   const f=p.line;
+   return `<div class="kinHeader"><div><b>${name(p.id)} · ${generation(f.book.length+1)}</b><span>${tr('所持金 ','Cash ')}${money(p.cash)}</span></div>
+    <div class="kinTriptych">
+     <div>${relPic(f.head,64)}<small>${tr('当主','Head')}</small><b>${given(f.head)}</b></div>
+     ${heirArt(f.partner?'rings':'heart',29)}
+     <div>${relPic(f.partner||f.proposal,64)}<small>${f.partner?tr('配偶者','Spouse'):tr('縁談のお相手','Proposal')}</small><b>${given(f.partner||f.proposal)}</b></div>
+     ${art('arrow',16)}
+     <div><span class="heirSpace ${f.kid?'welcomed':''}">${heirArt('crib',50)}</span><small>${f.kid?kidLabel(f):tr('跡継ぎ','Heir')}</small><b>${f.kid?given(f.kid):f.partner&&f.due<=s.round+3-R.season(s)?season(f.due%4)+tr('に誕生','') :tr('なし','None')}</b></div>
+    </div></div>`;
+ }
+ function familySheet(message=''){
+   const p=R.actor(s),f=p.line;
+   if(!p.human||p.out||['heritage','settle','done'].includes(s.phase))return;
+   if(s.familyGrace){
+     const msg=R.lastYear(s)?tr('旧版の最終年のため、今冬はこれまで通り配当後の純資産で決着。新しい対戦から結婚・養子縁組・継承を楽しめます。','This older save is in its final year. Finish on net worth after dividends. Start a new match to play with family rules.'):tr('旧版の秋以降の保存データです。今冬は配当のみ。来春から結婚や養子縁組で家をつなぎ、冬に一つだけ選んで継承します。','This older save began its autumn turns before the update. This winter pays dividends only. Marriage, adoption and succession start next spring.');
+     sheet(heirArt('tree',30)+tr('家族と継承','Family & inheritance'),`<p>${msg}</p>${btn('close',tr('旅に戻る','Back to the journey'),'primary wide')}`,'kinSheet');return;
+   }
+   f.greeted=true;f.arrival=false;storeRace();
+   const meter=(k,a,action)=>{
+     const b=f[k],ready=R.canFamily(s,a),used=(a==='rest'?f.rested:f.polished)===s.round;
+     const word=used?tr('今季は実施済み','Done this season'):b>=100?tr('最大','Max'):action+' £100';
+     return `<div><span>${keepsArt(k,22)}${keepName(k)} <b>${b}</b></span><i><i style="width:${b}%"></i></i>
+      ${btn('care/'+a,word,'kinSmall',ready?'':'disabled')}</div>`;
+   };
+   const marriage=f.partner?'':btn('care/marry',heirArt('rings',30)+tr('結婚する','Get married'),'kinMarry',R.canFamily(s,'marry')?'':'disabled');
+   const adoption=f.kid?'':btn('adopt',heirArt('crib',30)+tr('養子縁組 £300','Adopt · £300'),'kinAdopt',R.canFamily(s,'adopt')?'':'disabled');
+   const title=tr('家族と継承','Family & inheritance');
+   sheet(heirArt('tree',30)+title,`${familyPortrait(p)}
+     ${message?`<div class="kinNews" role="status">${message}</div>`:''}
+     <div class="kinMeters">${meter('charm','style',tr('磨く','Charm'))}${meter('health','rest',tr('静養','Rest'))}</div>
+     <div class="kinHint">${tr('魅力と健康は毎手番、各1回＋20まで。結婚には魅力40以上が必要です。健康50以上なら結婚の1手番後、未満なら2手番後に子どもが生まれます。','Raise each by up to 20 once per turn. Marriage needs 40 Charm. After the wedding, a child arrives in one turn with 50 Health, otherwise two.')}</div>
+     <div class="kinOutlook ${f.kid?'safe':R.season(s)>=2?'urgent':''}">${lifeIntro(p)}</div>
+     ${!f.kid||!f.partner?`<div class="kinChoices">${marriage}${adoption}</div>`:''}
+     ${!f.kid?`<div class="kinFine">${tr('未婚でも養子を迎えられます。冬に跡継ぎがいないと一家断絶でゲームオーバー。','Single heads can adopt. No heir at the winter handover means game over for your family.')}</div>`:`<div class="kinFine">${heritageRule()}</div>`}
+     ${lineBook(p)}
+     ${btn('close',(f.kid||f.partner?tr('旅に戻る','Back to the journey'):tr('あとで決める','Decide later'))+art('arrow',17),'soft wide kinBack')}`,'kinSheet');
+ }
+ function familyStart(){
+   const p=R.actor(s),f=p.line;
+   if(!p.human||s.familyGrace||p.out||busy||hold||D.open||['heritage','settle','done'].includes(s.phase))return false;
+   if(f.arrival){
+     f.arrival=false;f.greeted=true;storeRace();se('arrival');confetti();
+     sheet(heirArt('crib',32)+tr('赤ちゃん誕生！','A baby is born!'),`<div class="kinBirth">${heirArt('crib',102)}<h3>${tr('ようこそ、'+given(f.kid)+'！','Welcome, '+given(f.kid)+'!')}</h3>
+       <p>${tr(given(f.head)+'と'+given(f.partner)+'の間に子どもが生まれました。冬に'+name(p.id)+'を継ぎます。','A child for '+given(f.head)+' and '+given(f.partner)+'. The family now has an heir for winter.')}</p></div>
+       ${btn('close',tr('旅を続ける','Continue')+art('arrow',18),'primary wide')}`,'kinSheet');
+     return true;
+   }
+   if(!f.greeted){familySheet();return true}
+   return false;
+ }
+ function decideFamily(act){
+   if(!R.familyAct(s,act))return;
+   const p=R.actor(s),f=p.line;
+   storeRace();se(['marry','adopt'].includes(act)?'arrival':'card');
+   if(s.phase==='heritage')return winterSheet();
+   if(s.phase==='shop'&&cart.length&&R.basket(s,p.pos,cart).left<0)cart=[];
+   drawScreen();
+   if(['marry','adopt'].includes(act))confetti();
+   const line=act==='marry'?tr(given(f.head)+'と'+given(f.partner)+'が結婚しました！',given(f.head)+' and '+given(f.partner)+' are married!'):act==='adopt'?tr(given(f.kid)+'を養子に迎えました！',given(f.kid)+' has joined your family!'):tell(s.events.at(-1));
+   familySheet(line);
+ }
+ function confirmAdoption(){
+   if(!R.canFamily(s,'adopt'))return;
+   const p=R.actor(s),winter=s.phase==='heritage';
+   sheet(heirArt('crib',30)+tr('養子縁組','Adoption'),`<div class="kinBirth">${heirArt('crib',90)}
+    <h3>${tr('子どもを養子に迎えますか？','Welcome an adopted child?')}</h3>
+    <p>${tr('手続きに£300かかります。未婚でも、迎えた子はその場で跡継ぎになります。','The fee is £300. A single head can also adopt. Your child immediately becomes the heir.')}</p>
+    <div class="kinCash">${tr('所持金','Cash')}　${money(p.cash)} → <b>${money(p.cash-life.adopt)}</b></div></div>
+    <div class="decision">${btn(winter?'winterBack':'kin',tr('戻る','Back'),'soft')}${btn('care/adopt',tr('養子に迎える','Adopt'),'primary')}</div>`,'kinAdoptSheet',false);
+ }
+
+ function advanceWinter(){
+   busy=false;skipSeq=false;hold=false;closeSheet();
+   while(s.phase==='heritage'&&!R.actor(s).human){
+     if(!R.autoInherit(s))throw Error('No succession choice');
+   }
+   storeRace();drawScreen();
+   if(s.phase==='heritage')return winterSheet();
+   if(s.phase==='settle'||s.phase==='done')return settlement();
+ }
+ function winterSheet(keep=''){
+   const p=R.actor(s),f=p.line;
+   if(s.phase!=='heritage'||!p.human||p.out)return;
+   const title=name(p.id)+' · '+tr('冬の継承','Winter handover');
+   const header=`<div class="winterCash"><span>${tr('冬の配当','Dividends')} ${signed(s.estate.paid[p.id])}</span><span>${tr('所持金 ','Cash ')}<b>${money(p.cash)}</b></span></div>`;
+   if(!f.kid){
+     const can=R.canFamily(s,'adopt');
+     sheet(heirArt('tree',30)+title,`${header}<div class="kinBirth">${heirArt('crib',84)}<h3>${tr('跡継ぎがいません','No heir this winter')}</h3>
+      <p>${can?tr('配当を受け取りました。今なら£300で養子を迎え、家を継がせられます。','Dividends have been paid. You can still adopt an heir for £300.'):tr('養子縁組にはあと'+money(life.adopt-p.cash)+'必要です。家を継ぐ子どもがいないため、ここで一家断絶です。','You need another '+money(life.adopt-p.cash)+' to adopt. With no heir, the family line ends.')}</p>
+     </div>${can?btn('adopt',tr('養子縁組 £300','Adopt · £300')+art('arrow',18),'primary wide'):''}
+     ${btn('abandonLine',tr('一家断絶・ゲームオーバー','End this family’s game'),can?'soft wide kinBack':'primary wide')}`,'kinEmergency',false);
+     return;
+   }
+   const chosen=R.keeps.includes(keep),{all,after,plots,nextWorth}=R.estatePlan(s,keep);
+   const options=R.keeps.filter(k=>all[k]>0||['cash','charm','health','plots','cards'].includes(k));
+   const next=chosen?tr('「'+keepName(keep)+'」を継承する','Keep '+keepName(keep)):tr('一つ選んでください','Choose one category');
+   const lots=plots.slice(0,after.plots);
+   const propertyList=lots.map(({c,k})=>city(c)+' · '+t(RAIL_STOCK[R.town(s,c)][k+2])).join(EN?', ':'、');
+   const cards=p.cards.slice(0,after.cards).map(cardName).join(EN?', ':'、');
+   sheet(heirArt('deed',33)+title,`<div class="takeOver">
+     <div>${relPic(f.head,52)}<div><small>${generation(f.book.length+1)}</small><b>${given(f.head)}</b></div></div>
+     ${art('arrow',20)}
+     <div>${relPic(f.kid,56)}<div><small>${generation(f.book.length+2)} · ${kidLabel(f)}</small><b>${given(f.kid)}</b></div></div></div>
+     ${header}
+     <div class="willPrompt"><b>${tr('一つだけ、そのまま残せます','Keep one category in full')}</b><small>${tr('ほかは半分。端数は切り捨てます。','Everything else halves, rounded down.')}</small></div>
+     <div class="willGrid">${options.map(k=>btn('pickKeep/'+k,`<span>${keepsArt(k,21)}${keepName(k)}<i>${k===keep?'100%':'½'}</i></span><b>${qty(k,all[k])} → ${qty(k,after[k])}</b>`,'willChoice',check(k===keep)+(all[k]<=0&&!(k==='cash'&&!R.keeps.some(n=>all[n]>0))?' disabled':''))).join('')}</div>
+     <details class="kinBook kinInventory"><summary>${tr('残る物件とカード','Properties and cards kept')}</summary>
+       <p>${tr('物件は評価額の高い順、カードは手札の左から残ります。','Keep the most valuable properties first, and cards in hand order.')}</p>
+       <p><b>${keepName('plots')}</b>　${propertyList||'—'}</p><p><b>${keepName('cards')}</b>　${cards||'—'}</p></details>
+     <div class="willBottom"><div class="kinTotal" aria-live="polite"><span>${tr('継承後の純資産','Net worth after handover')}</span><strong>${chosen?money(nextWorth):'—'}</strong></div>
+     ${btn('commitKeep/'+keep,next+art('arrow',17),'primary wide',chosen?'':'disabled')}</div>`,'winterWill',false);
+ }
+ function endLineDialog(){
+   const p=R.actor(s);
+   if(s.phase!=='heritage'||p.line.kid||!p.human)return;
+   if(!R.canFamily(s,'adopt'))return doInherit('endLine');
+   sheet(heirArt('tree',30)+tr('一家断絶の確認','End the family line?'),`<div class="kinBirth">${avatar(p.id,74)}<h3>${name(p.id)}</h3><p>${tr('養子を迎えずに終えると、この家はゲームオーバーになり、物件と資産を失います。','Without an heir, this family leaves the game and gives up its assets.')}</p></div>
+     <div class="decision">${btn('winterBack',tr('戻る','Go back'),'primary')}${btn('endLine',tr('断絶を確定','End the line'),'soft')}</div>`,'kinEnd',false);
+ }
+ function doInherit(keep){
+   if(!R.inherit(s,keep))return;
+   se(keep==='endLine'?'bill':'arrival');advanceWinter();
+ }
+ function kinAction(key,value){
+   if(!['kin','care','adopt','winterBack','abandonLine','endLine','pickKeep','commitKeep'].includes(key))return false;
+   const p=R.actor(s);
+   if(hold||!p.human||p.out)return true;
+   if(key==='kin')familySheet();
+   if(key==='care'&&(value==='adopt'?menu==='kinAdoptSheet':menu==='kinSheet'))decideFamily(value);
+   if(key==='adopt'&&['kinSheet','kinEmergency'].includes(menu))confirmAdoption();
+   if(key==='winterBack')winterSheet();
+   if(key==='abandonLine'&&menu==='kinEmergency')endLineDialog();
+   if(key==='endLine'&&menu==='kinEnd')doInherit('endLine');
+   if(key==='pickKeep'&&menu==='winterWill'&&R.keeps.includes(value))winterSheet(value);
+   if(key==='commitKeep'&&menu==='winterWill'&&R.keeps.includes(value))doInherit(value);
+   return true;
+ }
+ function winterStories(){
+   const list=s.annual.at(-1)?.estates;
+   if(s.familyGrace)return `<p class="kinNews">${tr('旧版から再開したため、今冬は継承なし。','Resumed from an older save. No handover this winter.')}</p>`;
+   if(!list?.length)return '';
+   const book=s.phase==='done'?s.people.filter(p=>p.human).map(p=>lineBook(p,false,true)).join(''):'';
+   return `<div class="kinWinterCaps">${list.map(v=>`<div>${relPic(v.kid||v.head,31)}
+     <span><b>${name(v.id)}</b>　${given(v.head)}${v.kid?' → '+(v.adopted?tr('養子 ','Adopted · '):'')+given(v.kid):''}</span><strong>${keepName(v.keep)}${v.kid?' 100%':''}</strong></div>`).join('')}</div>${book}`;
+ }
+ function lostGame(){
+   const defeated=s.people.filter(p=>p.out&&p.human);
+   if(!defeated.length||s.people.some(p=>p.human&&!p.out))return false;
+   recordEnd();se('bill');
+   const top=R.ranking(s).filter(r=>r.rank===1);
+   sheet(heirArt('tree',28)+tr('一家断絶','End of the line'),`<div class="kinBirth lastStop">${heirArt('deed',76)}<h3>${tr('ゲームオーバー','Game over')}</h3>
+     <p>${tr('冬の決算で家を継ぐ子どもがいませんでした。','There was no heir at the winter handover.')}</p>
+     <b>${defeated.map(p=>name(p.id)+' · '+generation(p.line.book.length+1)).join(' / ')}</b>
+     <p>${tr('次は早めに縁談を進めるか、養子縁組のために£300を確保しましょう。','Next time, marry early or set aside £300 to adopt.')}</p>
+     ${top.length?`<p>${tr('首位 ','Leaders ')}${top.map(r=>name(r.id)).join(' / ')} · ${money(top[0].total)}</p>`:''}</div>
+     ${winterStories()}<div class="decision">${btn('home',tr('タイトル','Title'),'soft')}${btn('again',tr('もう一度遊ぶ','Play again'),'primary')}</div>`,'kinGameOver',false);
+   return true;
  }
 
 // Interactive, pan-and-zoom illustrated board. Only the tokens change while moving.
@@ -6693,7 +7350,7 @@ const Express=(()=>{
  // Keep the spirit in world coordinates so it can lag behind on corners and
  // cross between two trains independently of the camera or their scale.
  function parkedMist(id){
-   const b=R.board(s),p=s.people[id],n=b.nodes[p.pos],same=s.people.filter(q=>q.pos===p.pos);
+   const b=R.board(s),p=s.people[id],n=b.nodes[p.pos],same=s.people.filter(q=>!q.out&&q.pos===p.pos);
    const step=Math.min(71,193/same.length),dx=(same.indexOf(p)-(same.length-1)/2)*step;
    const carX=n.x+dx,carY=n.y-26;
    const poses=[[-82,-46],[-77,-80],[-46,-98],[-8,-105],[66,-75],[77,-47]];
@@ -6729,9 +7386,9 @@ const Express=(()=>{
  }
  function pieces(){
    const b=R.board(s),p=R.actor(s);
-   const group=s.people.filter(q=>q.id!==p.id).concat(p);
+   const group=s.people.filter(q=>!q.out&&q.id!==p.id).concat(p.out?[]:[p]);
    $('rrPieces').innerHTML=group.map(q=>{
-     const same=s.people.filter(v=>v.pos===q.pos),ix=same.indexOf(q),n=b.nodes[q.pos],active=q.id===p.id;
+     const same=s.people.filter(v=>!v.out&&v.pos===q.pos),ix=same.indexOf(q),n=b.nodes[q.pos],active=q.id===p.id;
      const many=same.length>1;
      const step=many?Math.min(71,193/same.length):0;
      const scale=many?(active?.98:.79)*step/71:active?1.08:.8;
@@ -6815,6 +7472,12 @@ const Express=(()=>{
  function tell(e){
    const [a,b,c,d]=e.args;
    switch(e.key){
+     case 'married':return tr(given(a)+'と結婚しました！','Married '+given(a)+'!');
+     case 'newborn':return tr(given(a)+'が誕生！',given(a)+' was born!');
+     case 'adoption':return tr(given(a)+'を養子に迎えた ','Adopted '+given(a)+' ')+good(-life.adopt);
+     case 'familyCare':return keepName(a)+' '+b+' → '+c+'　'+good(-life.care);
+     case 'lineEnded':return tr(generation(b)+'で一家断絶','Line ended in gen. '+b);
+     case 'succession':return tr(given(a)+'が'+generation(b)+'を継承。',given(a)+' took over. ')+keepName(c)+' 100%';
      case 'card':return tr(cardName(a)+'を使った','Played '+cardName(a));
      case 'swap':return tr(name(a)+'と場所を交換','Swapped with '+name(a));
      case 'send':return tr(name(a)+'にミストを転送！','Sent Mist to '+name(a)+'!');
@@ -6867,6 +7530,7 @@ const Express=(()=>{
    const ranks=R.ranking(s);
    $('railSeats').innerHTML=s.people.map(p=>{
      const r=ranks.find(v=>v.id===p.id);
+     if(p.out)return btn('profile/'+p.id,avatar(p.id,34)+`<span class="seatDetails"><strong>${name(p.id)}</strong><b>${tr('一家断絶','Line ended')}</b></span>`,'trainSeat expired',`style="--team:${colours[p.id]};--dark:${ink[p.id]}"`);
      return btn('profile/'+p.id,`<span class="rankMark r${r.rank}">${rank(r.rank)}</span>${avatar(p.id,44)}${underCurse(p.id)?`<span class="hauntedBadge" title="${booTitle()}">${mistArt(30)}</span>`:''}
      <span class="seatDetails"><strong>${name(p.id)} <small>${p.human?'P'+(p.id+1):'CPU'}</small></strong>
      <span class="worth">${tr('純資産 ','Net ')}<b>${money(r.total)}</b></span></span>
@@ -6909,7 +7573,7 @@ const Express=(()=>{
    const headline=!left?tr('全32都市制覇！','All 32 towns visited!'):p.visits.length===R.board(s).ids.length-1?tr('あと1都市で全駅制覇 £500！','1 more town for a £500 bonus!'):p.tea>=0?tr('別の街に茶葉を届けると £180','Deliver tea to a new town for £180'):tr('あと'+left+'都市で £250 と汽笛','Visit '+left+' new '+(left===1?'town':'towns')+' for £250 and a whistle');
    const log=s.events.filter(e=>!['move','card','rescue','festival'].includes(e.key)).map(tell);
    const played=s.used?`<div class="usedTicket">${cardIcon(s.used)} ${cardName(s.used)} · ${tr('使用済み','Played')}${log.length?'　'+log.at(-1):''}</div>`:'';
-   return `${brief()}${scare()}${played}
+   return `${brief()}${kinShortcut()}${scare()}${played}
      <div class="rollMain">${btn('roll',art('die',34)+tr('サイコロを振る','Roll dice'),'primary rollBtn')}</div>
      <div class="handTop"><b>${art('ticket',17)} ${tr('手札','Cards')} ${p.cards.length}/6</b><span class="${tip?'tipText':''}">${tipText}</span></div>
      <div class="hand">${p.cards.length?p.cards.map((k,i)=>ticketTile(k,i,tip)).join(''):`<small>${tr('黄色のカード駅で3枚から選べます','Pick one of three at a yellow stop.')}</small>`}</div>
@@ -7060,11 +7724,12 @@ const Express=(()=>{
  function turnDone(){
    const p=R.actor(s),k=R.town(s,p.pos),evt=s.events.find(e=>e.key==='festival'&&!e.args[3]);
    const main=s.events.find(e=>e.key==='helper');
-   const next=s.turn===s.people.length-1&&R.season(s)===3?tr('決算へ','Year-end results'):tr('手番を終える','End turn');
+   const next=s.turn===R.living(s).length-1&&R.season(s)===3&&!s.familyGrace?tr('冬の継承へ','Winter handover'):tr('手番を終える','End turn');
    const items=s.events.filter(e=>!['card','move'].includes(e.key)&&!(e.key==='festival'&&e.args[3]));
    return `<div class="receipt"><div class="receiptTitle">${main?friend(k,66):k?building(k,57):evt?friend(RAIL_FAIRS[s.region][evt.args[0]][4],57):art(s.events.some(e=>e.key==='red')?'umbrella':'ticket',36)}
    <b>${main?tr(city(p.pos)+'を独占！','You own '+city(p.pos)+'!'):evt?t(RAIL_FAIRS[s.region][evt.args[0]][0]):spot(p.pos)}</b></div>
    <div class="receiptEvents">${items.length?items.map(e=>`<div>${e.key==='helper'?t(perk(k)[0])+' · '+t(perk(k)[1]):tell(e)}</div>`).join(''):tr('この街での買い物を見送りました。','No purchase this time.')}</div></div>
+   ${kinShortcut()}
    ${underCurse(p.id)?`<div class="billing">${mistArt(34)}${p.shield?tr('大きな傘でいたずらを防げます','Umbrella ready'):tr('手番の最後に'+ghostRate+'でいたずら！',ghostRate+' chance of a prank at turn end!')}</div>`:''}
    ${btn('end',next+art('arrow',20),'primary wide')}`;
  }
@@ -7093,7 +7758,7 @@ const Express=(()=>{
       <div class="townSeal">${building(key,86)}<span id="stationRoll">${label(key)}</span></div>
       <div class="ticketPrize">${art('flag',18)} ${spaces(R.distance(s,p.pos))} <b>${art('trophy',19)} ${money(R.payout(s))}</b></div>${first?`<div class="prizeLine">${tr('通常賞金 '+money(s.prize)+' ＋ ゴールボーナス '+money(R.GOAL_BONUS),'Prize '+money(s.prize)+' + goal bonus '+money(R.GOAL_BONUS))}</div>`:''}</div>`:''}
     ${first?`<div class="mistIntroduction">${mistArt(50)}<span>${tr('ゴールから一番遠い家にミストが取りつきます。他の列車を通過するか、同じマスでなすりつけ！','Mist haunts the family farthest from each goal. Pass or land on a rival to hand the ghost over!')}</span></div>`:''}
-    ${first?`<div class="howTo"><p><b>${tr('① ぴったり到着で賞金','1. Land exactly on the goal for the prize')}</b>${tr('　汽笛を1つ使うと、出目を1だけ増減できます。',' Spend one whistle to change your roll by one.')}</p>
+    ${first?`<div class="howTo"><p><b>${tr('冬までに跡継ぎを！','An heir by winter!')}</b> ${tr('結婚して子どもを授かるか、£300で養子を迎えよう。','Marry and have a child, or adopt for £300.')}</p><p><b>${tr('① ぴったり到着で賞金','1. Land exactly on the goal for the prize')}</b>${tr('　汽笛を1つ使うと、出目を1だけ増減できます。',' Spend one whistle to change your roll by one.')}</p>
       <p><b>${tr('② 物件を買って冬に決算','2. Buy properties for winter dividends')}</b>${tr('　3件集めて街を独占すると年収2倍！ 最後は純資産で勝負。',' Own all three to double town income. Highest net worth wins!')}</p>
       <p class="regional">${art('tea',20)} ${t(cfg().feature)}</p></div>`:''}
     ${btn('depart',(first?tr('出発進行！','All aboard!'):s.phase==='shop'?tr('買い物へ','Visit market'):tr('次へ','Continue'))+art('arrow',19),'primary wide')}`,'destination',false);
@@ -7122,7 +7787,7 @@ const Express=(()=>{
    const list=R.targets(s,k);
    const target=['fly','switch','post'].includes(k);
    const flightOption=i=>{
-     const rival=underCurse()?s.people.find(q=>q.id!==s.active&&q.pos===i):null;
+     const rival=underCurse()?s.people.find(q=>!q.out&&q.id!==s.active&&q.pos===i):null;
      return building(R.town(s,i),42)+`<span>${city(i)} · ${spaces(R.distance(s,i))}${rival?`<br><small>${tr(name(rival.id)+'になすりつけ','Pass Mist to '+name(rival.id))}</small>`:''}</span>`;
    };
    sheet(art('ticket')+tr('手札を使う','Play a card'),`<div class="bigCard">
@@ -7146,13 +7811,16 @@ const Express=(()=>{
  function profile(id){
    const p=s.people[id],stats=R.ranking(s).find(r=>r.id===id),plots=R.board(s).ids.filter(n=>s.owners[n].includes(id));
    sheet(art('trophy')+tr('資産と物件','Portfolio'),`<div class="bigWin">${avatar(id,60)}<span>${rank(stats.rank)}　${name(id)}${p.name?' · '+defaultName(id):''}<b>${tr('純資産','Net worth')} ${money(stats.total)}</b></span></div>
+    <div class="profileKin">${heirArt('tree',36)}<div><b>${generation(p.line.book.length+1)} · ${given(p.line.head)}</b><br>${familyStatus(p)} · ${keepName('charm')} ${p.line.charm} · ${keepName('health')} ${p.line.health}</div></div>
+    ${id===s.active&&p.human&&!p.out?btn('kin',tr('家族と継承','Family & inheritance')+art('arrow',16),'soft wide'):''}
+    ${lineBook(p)}
     ${underCurse(id)?btn('billInfo',mistArt(36)+booTitle()+tr('が同行中',' is following')+art('help',17),'soft wide'):''}
     ${p.goalBonuses?`<div class="bonusTotal">${prizeCup(34)} ${tr('ゴールボーナス累計','Goal bonuses received')} ${good(p.goalBonuses)}</div>`:''}
     <div class="statGrid">${[[tr('所持金','Cash'),money(p.cash)],[tr('不動産','Property'),money(stats.assets)],[tr('年収','Income'),money(stats.income)],[tr('一番乗り','Wins'),p.goals],[tr('訪問都市','Towns'),p.visits.length],[tr('独占','Sets'),stats.sets]].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('')}</div>
     <p class="helperNote">${art('star',20)} ${tr('今年は「'+activity(s.specialty)+'」の収入が1.5倍！','This year '+activity(s.specialty).toLowerCase()+' earn 1.5×!')}</p>
     ${trendSheet()}
     <div class="catalog">${plots.map(n=>btn('town/'+n,`<span>${R.whole(s,n,id)?'★ ':''}${city(n)}<small>${s.owners[n].map((v,k)=>v===id?t(RAIL_STOCK[R.town(s,n)][k+2]):'').filter(Boolean).join(' · ')}</small></span>${art('arrow',19)}`,'cityRow')).join('')||`<p class="fine">${tr('まだ物件を持っていません。','No properties yet.')}</p>`}</div>
-    ${btn('locate/'+p.pos,tr('この列車を見る','Find this train'),'soft wide')}`,'profile');
+    ${p.out?'':btn('locate/'+p.pos,tr('この列車を見る','Find this train'),'soft wide')}`,'profile');
  }
  function history(){
    const list=s.history.slice(0,80);
@@ -7180,7 +7848,9 @@ const Express=(()=>{
    const r=s?.region||settings.region;
    const notes=[
      [tr('最初のサイコロ','First roll'),tr('出た目で担当キャラが決まります。人は1人ずつ振り、CPUは自動で抽選。すでに出た目は自動で振り直します。全員が急行券とキャラ固有のカード1枚を持って、ロンドンから出発します。','Roll for your character. Players take turns and the CPU rolls automatically. Duplicates are re-rolled. Everyone leaves London with an Express ticket and a character card.')],
-     [tr('ゴールと純資産','Winning the race'),tr('目的地にぴったり止まると通常賞金に加え、毎回ゴールボーナス£200！ 表示される金額はボーナス込みです。最終年は賞金が£120アップ。連続なら最大£200を上乗せ。1人1回ずつ動くと季節が変わり、先頭の家も順に交代。春・夏・秋・冬で1年です。最後の冬の決算後に、現金と物件評価額の合計で順位が決まります。同額なら同順位。','Land exactly on the goal to get the normal prize plus £200 every time. The display includes this bonus. Final-year prizes rise by £120. A streak adds up to £200. Everyone plays once per season. The starting family rotates. Cash plus property after the last winter determines the winner. Ties share the rank.')],
+     [tr('結婚と養子縁組','Marriage and adoption'),lifeNotice()+tr('「家族」から魅力40以上で結婚。健康が50以上なら1手番後、未満なら2手番後に子どもが誕生します。各手番、魅力と健康をそれぞれ£100で最大20上げられます。未婚でも£300で養子を迎えられます。',' Open Family and marry with 40 Charm. A child arrives one turn later with 50 Health, or two turns later with less. Raise Charm or Health by up to 20 for £100 each once a turn. Adoption costs £300, even for a single parent.')],
+     [tr('冬の継承','Winter handover'),tr('1年で一世代です。','Each year covers a generation. ')+heritageRule()+tr('物件は評価額の高い順、カードは手札の左から。跡継ぎがいない場合は配当後にも養子を迎えられます。断絶した家を除いて、最後の継承後の純資産で勝負します。','Keep the most valuable properties first and cards in hand order. You may still adopt after dividends. Surviving families compete on net worth after the final handover.')],
+     [tr('ゴールと純資産','Winning the race'),tr('目的地にぴったり止まると通常賞金に加え、毎回ゴールボーナス£200！ 表示される金額はボーナス込みです。最終年は賞金が£120アップ。連続なら最大£200を上乗せ。1人1回ずつ動くと季節が変わり、先頭の家も順に交代。春・夏・秋・冬で1年です。最後の冬の継承後に、現金と物件評価額の合計で順位が決まります。同額なら同順位。','Land exactly on the goal to get the normal prize plus £200 every time. The display includes this bonus. Final-year prizes rise by £120. A streak adds up to £200. Everyone plays once per season. The starting family rotates. Cash plus property after the last winter determines the winner. Ties share the rank.')],
      [tr('サイコロと汽笛','Rolling and whistles'),tr('白く光るマスか一覧を選び、進むボタンで確定。線路上での折り返しはできません。汽笛1つで出目を±1できます。毎春、手持ちが4つ未満なら1つ補充。カードは振る前に1枚まで。夏は全員にご当地イベントの招待が届きます。','Choose a glowing square or an item in the list, then go. No immediate U-turns. One whistle adjusts the total by one. Receive one each spring if you have fewer than four. Play up to one card before rolling. Everyone is invited to a local event each summer.')],
      [tr('物件と独占','Property and monopolies'),tr('3件で街を独占。年収が2倍になり、最初の独占時に仲間の助けを受けられます。今年の人気業種★は収入1.5倍。相手の物件に止まるとその年収の半分を支払います。2年目以降、訪問ごとに1件だけ相手から評価額の1.5倍で買い取れます。','All three properties double town income and earn a first-time helper. A starred sector earns 1.5× this year. A visitor pays half the annual yield to rival owners. From year two, one rival plot per visit can be bought at 150% of value.')],
      [booTitle(),tr('ゴールのたびに、その街から最も遠い家にミストが取りつきます。同距離なら抽選です。手番の終わりに40％の確率で運賃を取る、カードを食べる、汽笛を隠す、ほかの家にお茶をおごる、のどれかをします。大きな傘で1回防げます。','Mist haunts the family farthest from the town just reached. Ties are drawn at random. At turn end there is a 40% chance of a fare, a card eaten, a whistle hidden or tea for your rivals. An umbrella blocks one prank.')],
@@ -7190,6 +7860,7 @@ const Express=(()=>{
  }
  function gameMenu(){
    sheet(art('menu')+tr('旅のメニュー','Menu'),`<div class="menuList">
+    ${btn('kin',heirArt('tree',32)+tr('家族と継承','Family & inheritance')+art('arrow',16),'soft kinLink')}
     ${btn('billInfo',mistArt(37)+booTitle()+art('arrow',16),'soft ghostLink')}
     ${btn('rules',art('help')+tr('遊び方','How to play'),'soft')}${btn('album',art('album')+tr('旅のアルバム','Travel album'),'soft')}
     ${btn('music',art('music')+' BGM '+(RailMusic.enabled?'ON':'OFF'),'soft',check(RailMusic.enabled))}${btn('history',art('log')+tr('旅の速報','Travel news'),'soft')}${btn('sound',art(sounds?'sound':'mute')+tr('効果音 ','Sound ')+(sounds?'ON':'OFF'),'soft')}
@@ -7202,7 +7873,7 @@ const Express=(()=>{
  function recordEnd(){
    if(s.recorded||s.phase!=='done')return;
    s.recorded=true;
-   const old=read('records')||{},best=Math.max(0,...s.people.filter(p=>p.human).map(p=>R.worth(s,p)));
+   const old=read('records')||{},best=Math.max(0,...s.people.filter(p=>p.human&&!p.out).map(p=>R.worth(s,p)));
    if(s.years===3&&best>Number(old.best||0))s.best=best;
    write('records',{games:(Number(old.games)||0)+1,best:Math.max(Number(old.best)||0,s.years===3?best:0)});
    storeRace();
@@ -7232,21 +7903,23 @@ const Express=(()=>{
  function settlement(){
    const over=s.phase==='done',rows=s.annual.at(-1).rows,first=rows.filter(v=>v.rank===1);
    const max=Math.max(...rows.map(r=>r.total),1),winner=first.map(v=>name(v.id)).join(' & ');
-   const last=rows.at(-1),rescue=rows[0].total-last.total>=250;
+   if(over&&lostGame())return;
+   const last=rows.filter(v=>!v.out).at(-1),rescue=rows[0].total-last.total>=250;
    const comeback=over&&s.annual.length>=2&&rows[0].shift>0&&first.length===1;
    if(over)recordEnd();
    if(over||first.some(v=>s.people[v.id].human))confetti();
    se('arrival');
    const award=(title,key)=>{
-     const top=Math.max(...s.people.map(p=>p[key]));if(!top)return '';
-     return `<div><b>${title}</b> ${s.people.filter(p=>p[key]===top).map(p=>name(p.id)).join(' / ')}　${key==='goals'?top:money(top)}</div>`;
+     const top=Math.max(...s.people.filter(p=>!p.out).map(p=>p[key]));if(!top)return '';
+     return `<div><b>${title}</b> ${s.people.filter(p=>!p.out&&p[key]===top).map(p=>name(p.id)).join(' / ')}　${key==='goals'?top:money(top)}</div>`;
    };
    sheet(art('trophy')+(over?tr('最終決算','Final standings'):yearText(R.year(s))+tr('・冬の決算',' · Winter dividends')),`
     <div class="winnerLine">${avatar(rows[0].id,74)}<div><small>${comeback?tr('逆転で英国一の大家に！','A comeback victory!'):over?tr('英国一の大家は…','Britain’s top landlord'):tr('現在の首位','In first place')}</small><h3>${winner}${over?tr(first.length>1?' 同時優勝！':' 優勝！',first.length>1?' tie for first!':' wins!'):''}</h3><strong>${money(rows[0].total)}</strong></div></div>
     <div class="scoreTable">${rows.map(r=>`<div style="--team:${colours[r.id]};--dark:${ink[r.id]};--bar:${Math.max(0,r.total/max*100).toFixed(2)}%">
-      <div><b>${rank(r.rank)} ${s.annual.length>1&&r.shift?`<em class="${r.shift>0?'gain':'loss'}">${r.shift>0?'↑':'↓'}${Math.abs(r.shift)}</em>`:''} ${name(r.id)}</b><strong>${money(r.total)}</strong></div><div class="scoreBar"><i></i></div>
+      <div><b>${r.out?tr('一家断絶','Line ended'):rank(r.rank)} ${s.annual.length>1&&r.shift?`<em class="${r.shift>0?'gain':'loss'}">${r.shift>0?'↑':'↓'}${Math.abs(r.shift)}</em>`:''} ${name(r.id)}</b><strong>${money(r.total)}</strong></div><div class="scoreBar"><i></i></div>
       <div><small>${tr('冬の配当','Dividends')} +${money(r.income)} · ${tr('独占','Sets')} ${r.sets}</small><small>${tr('年増減','Year')} ${good(r.delta)}</small></div>
     </div>`).join('')}</div>
+    ${winterStories()}
     ${trendSheet()}
     ${over?`<div class="honours">${s.best?`<div><b>${tr('3年対決 自己最高を更新！','Personal best over three years!')}</b> ${money(s.best)}</div>`:''}${award(tr('一番乗り王','Most goals'),'goals')}${award(tr('家賃王','Top rents'),'rents')}${award(tr('配当王','Top dividends'),'dividends')}</div><div class="decision">${btn('home',tr('タイトル','Title'),'soft')}${btn('again',tr('同じ設定で再戦','Rematch'),'primary')}</div>`:`<p class="fine">${rescue?name(last.id)+tr('に逆転支援！ 汽笛と',' gets a whistle and ')+(s.people[last.id].cards.length===6?'£100':cardName('super')):tr('毎春、汽笛を1つ補充します。','A fresh whistle each spring.')}</p>${btn('continue',tr('次の年へ','Next year')+art('arrow',19),'primary wide')}`}`,'settlement',false);
  }
@@ -7303,12 +7976,14 @@ const Express=(()=>{
  }
  function sendNext(){
    busy=false;skipSeq=false;hold=false;storeRace();
+   if(s.phase==='heritage')return advanceWinter();
    if(s.phase==='done'||s.phase==='settle'){drawScreen();return settlement()}
    if(!R.actor(s).human)return driveCPU();
    hold=s.humans>1;
    syncTurn();boardToast('');
    if(hold)passScreen();
    else{
+     if(familyStart())return;
      const fees=lastRecap.reduce((sum,e)=>sum+(e.key==='rent'?e.args[1][s.active]||0:0)+(e.key==='buyout'&&e.args[2]===s.active?e.args[3]:0),0);
      const message=s.events.find(e=>e.key==='rescue');
      const goal=lastRecap.findLast(e=>e.key==='goal');
@@ -7338,7 +8013,7 @@ const Express=(()=>{
    busy=true;hold=false;
    const e=epoch;
    let count=0;
-   while(!R.actor(s).human&&!['done','settle'].includes(s.phase)&&epoch===e){
+   while(!R.actor(s).human&&!['done','settle','heritage'].includes(s.phase)&&epoch===e){
      if(++count>2*s.people.length)throw Error('Unexpected seat rotation');
      const p=R.actor(s);drawScreen();focusCam(p.pos,cam.scale,false);
      if(s.phase==='fair'&&s.invite)R.aiAct(s);
@@ -7460,6 +8135,7 @@ const Express=(()=>{
      return;
    }
    if(scene!=='race'||!s)return;
+   if(kinAction(action,a))return;
    if(action==='menu')return gameMenu();
    if(action==='music'){RailMusic.toggle();return gameMenu()}
    if(action==='previewTown')return townSheet(s.goal);
@@ -7484,9 +8160,9 @@ const Express=(()=>{
      settings={region:s.region,count:s.people.length,humans:s.humans,names:s.people.map(p=>p.name),level:s.level,years:s.years};return go(true);
    }
    if(action==='depart'){
-     closeSheet();if(hold){hold=false;renderDesk()}return;
+     closeSheet();if(hold){hold=false;renderDesk()}familyStart();return;
    }
-   if(action==='pass'){hold=false;closeSheet();syncTurn();return}
+   if(action==='pass'){hold=false;closeSheet();syncTurn();familyStart();return}
    if(action==='locate'||action==='goal'||action==='follow'){
      closeSheet();return focusCam(action==='goal'?s.goal:action==='locate'?n:R.actor(s).pos,initialZoom());
    }
