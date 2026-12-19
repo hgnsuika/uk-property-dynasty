@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="theme-color" content="#102f4d"><meta name="description" content="英国を駆ける鉄道すごろく。家族や友達、CPUと特急対決。物件を集める旅と、1770年から始まる大家の物語。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英国すごろく 代々大家！ — v3.6</title>
+<title>英国すごろく 代々大家！ — v3.7</title>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fffaf0; --ink:#2b2620; --muted:#7a6f60; --line:#d8ccb4;
@@ -1326,8 +1326,6 @@ body[data-mode=dynasty] header{gap:3px 7px}body[data-mode=dynasty] header .stat,
 #railSheet:is(.courtBook,.courtReview) .sheetIn{padding:13px 16px 15px}
 #railSheet button.courtLink,.weddingResult{display:flex;align-items:center;gap:7px;justify-content:flex-start;width:100%;margin:9px 0 5px;padding:5px 10px;min-height:40px;font-size:13px;font-weight:700;line-height:1.4;border-radius:11px;color:#613d1f;background:#fff4d7;box-shadow:0 2px #e9d1a8;border:1px solid #d8b373}
 #railSheet button.courtLink>span{margin-left:auto;font-weight:800;color:#84531a;font-variant-numeric:tabular-nums}
-#railSheet button.courtLink.hasLetters{color:#ffefb1;border-color:#bd923d;background:linear-gradient(120deg,#133f42,#1d655b);box-shadow:0 2px #153e36}
-#railSheet button.courtLink.hasLetters>span{color:#fffdf1}
 .weddingResult small{display:block;font-size:12px;font-weight:650}
 .royalProof,.storyHonour{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0;color:#69461a;border:1px solid #dbb976;border-radius:9px;background:#fff3c9;font-size:13px;font-weight:800;line-height:1.3;padding:4px 8px}
 .storyHonour{display:inline-flex;margin:1px 0;padding:2px 6px;font-size:12px}
@@ -1602,13 +1600,56 @@ dialog.proposalCinema::backdrop{background:#071426e8}
  .modal:has(.suitOdds) #mbtns{position:static!important}
 }
 
-@media(min-height:440px) and (max-height:660px){
+@media(min-height:440px) and (max-height:710px){
  #railSheet.kinSheet .kinChoices,#railSheet.courtReview .decision{
   position:sticky;bottom:0;z-index:2;background:#fff9e9;box-shadow:0 -5px 8px #7649210f;
   padding:6px 1px 9px;border-radius:11px;isolation:isolate
  }
 }
 .filmScreen .stillFallback{width:100%;height:100%;object-fit:cover;display:block}
+
+/* The family calendar groups a season's opportunities and its outcome odds. */
+.wallet .headAgeBadge{position:relative;display:inline-flex;justify-content:center;flex:none}
+.wallet .headAgeBadge>b{position:absolute;bottom:-8px;z-index:1;line-height:1.27;font-size:11px;letter-spacing:0;white-space:nowrap;font-weight:900;font-variant-numeric:tabular-nums;min-width:35px;text-align:center;color:#183746;background:#ffefbc;border:1px solid #d9a348;border-radius:11px;padding:0 4px;box-shadow:0 1px 2px #102d4470}
+.ageTrack,.ageStats{display:grid;font-variant-numeric:tabular-nums}
+.ageTrack{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:9px;gap:3px;border-top:1px dashed #72a090;padding-top:7px;color:#325f57}
+.ageTrack span{font-size:12px;white-space:nowrap;text-align:center;padding:4px 0;border-radius:7px;line-height:1.3}
+.ageTrack b{font-weight:900}
+.ageTrack [aria-current]{background:#125652;color:#fff}
+.ageTrack [aria-current] b{color:#ffe39b}
+.ageStats{grid-template-columns:repeat(2,minmax(0,1fr));margin:9px 0 0;gap:12px}
+.ageStats>div{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 3px;border-radius:11px;background:#f2f0e7;border:1px solid #d9d5c5;color:#415a60;text-align:center;line-height:1.35}
+.ageStats .ageLove{background:#fff2ef;border-color:#efc3b8;color:#92394d}
+.ageStats .arrived,.storyLettersInfo.arrived{background:#fff2bf;border-color:#e1b74b;color:#75410b}
+.ageStats svg{flex:none}
+.ageStats b,.ageStats small{display:block}
+.ageStats b{font-size:14px;font-weight:900}
+.ageStats small{font-size:11px;margin-top:1px;font-weight:700}
+.storyLettersInfo,.storyBirth{line-height:1.35;white-space:normal}
+@media(max-width:970px),(max-height:760px){
+ .wallet .headAgeBadge>b{font-size:10px;bottom:-5px;padding:0 3px;min-width:30px}
+}
+@media(max-width:550px),(max-height:710px){
+ .ageTrack{padding-top:4px;margin-top:6px}
+ .ageTrack span{font-size:11px;padding:3px 0}
+ .ageStats{gap:7px;margin-top:7px}
+ .ageStats>div{padding:5px 2px;gap:4px}
+ .ageStats svg{width:20px;height:20px}
+ .ageStats b{font-size:13px}.ageStats small{font-size:10.5px}
+}
+@media(max-width:480px){.ageStats svg{display:none}}
+@media(max-width:365px){.ageTrack span{font-size:10px}.ageStats b{font-size:12px}}
+
+.kinNews.birthRound{color:#63472f;background:#f4ead9;font-size:12px;animation:none!important}
+@media(max-width:415px){.kinNews.birthRound{font-size:11.5px}}
+@media(max-width:420px){
+ .ageTrack:lang(en) span{font-size:10.5px;line-height:1.17}
+ .ageTrack:lang(en) span b{display:block;font-size:12px;margin-top:1px}
+ .kinTriptych small{white-space:nowrap;letter-spacing:-.02em}
+ .kinTriptych>div>b{overflow-wrap:anywhere;max-width:100%}
+ #railSheet button.ordinaryInvite b{display:inline-block}
+ #railSheet button.ordinaryInvite>span:last-of-type{line-height:1.4;text-align:left}
+}
 
 </style>
 </head>
@@ -1658,7 +1699,7 @@ dialog.proposalCinema::backdrop{background:#071426e8}
     </div>
   </section>
 </main>
-<footer><span data-ui="英国すごろく 代々大家！ · v3.6 · jtecpc.co.uk" data-en="Landlords & Legacies · v3.6 · jtecpc.co.uk">英国すごろく 代々大家！ · v3.6 · jtecpc.co.uk</span> </footer>
+<footer><span data-ui="英国すごろく 代々大家！ · v3.7 · jtecpc.co.uk" data-en="Landlords & Legacies · v3.7 · jtecpc.co.uk">英国すごろく 代々大家！ · v3.7 · jtecpc.co.uk</span> </footer>
 <dialog id="toss" aria-label="サイコロ"></dialog>
 <div id="marketLayer" hidden>
   <div class="storeWindow" role="dialog" aria-modal="true" aria-labelledby="marketTitle">
@@ -3426,7 +3467,7 @@ function makePerson(birth,opt={}){
     else if(opt.parent)params[k]=k==="charm"?clampP(opt.parent.params.charm*.7+rnd(0,30)):clampP(rnd(5,30)); // 魅力は親の約7割を自然に受け継ぐ
     else params[k]=clampP(rnd(20,60));
   }
-  return {kids:[],spouse:null,marriedAt:null,lastBirth:null,given:female?pick(FEMALE):pick(FIRST),get name(){return localName(this.given)},set name(v){this.given=v},female,birth,deathBase:lifespan(birth),params,edu,skills:opt.skills?[...opt.skills]:[]};
+  return {kids:[],mailSeed:Math.floor(Math.random()*4294967296),spouse:null,marriedAt:null,lastBirth:null,given:female?pick(FEMALE):pick(FIRST),get name(){return localName(this.given)},set name(v){this.given=v},female,birth,deathBase:lifespan(birth),params,edu,skills:opt.skills?[...opt.skills]:[]};
 }
 // 特別なスキル（ロマサガの「閃き」のように、旅の途中で身につく）
 const SKILLS={
@@ -3448,21 +3489,21 @@ function learnSkill(person){const nt=Object.keys(SKILLS).filter(s=>!person.skill
 // Family life advances once per quarter. People keep their own branches at succession.
 const MARRY_AGE=18, CARE_COST=100, CARE_GAIN=10;
 const quarter=()=>G.year*4+G.month/3;
-function marriageable(p){return ageOf(p)>=MARRY_AGE&&Romance.ready(p,quarter())}
+function marriageable(p){return ageOf(p)>=MARRY_AGE&&Romance.ready(p,quarter(),storyMail(p))}
 function matchFor(p){
   const names=p.female?FIRST:FEMALE;
-  return pick(names);
+  return pick(names.filter(n=>Romance.different(p,quarter(),n)));
 }
 function marry(p,name,kind="ordinary"){
-  if(!name||!marriageable(p))return false;
-  const result=Romance.resolve(p.params.charm,quarter(),name,kind);
+  if(!name||!marriageable(p)||!Romance.different(p,quarter(),name))return false;
+  const result=Romance.resolve(p.params.charm,quarter(),name,kind,Math.random,ageOf(p),Romance.used(p,quarter())+1);
   p.suit=result;
   if(!result.accepted)return false;
-  p.spouse=name;p.marriedAt=quarter();p.offers=null;
+  p.spouseBirth=G.year-storyPartnerAge(p,name);p.spouse=name;p.marriedAt=quarter();p.offers=null;
   return true;
 }
 function partnerStatus(p){
-  return p.spouse?(EN?`Married to ${localName(p.spouse)}`:`配偶者　${localName(p.spouse)}`):(EN?"Single":"未婚");
+  return p.spouse?(EN?`Married to ${localName(p.spouse)} (age ${storyPartnerAge(p)})`:`配偶者　${localName(p.spouse)}（${storyPartnerAge(p)}歳）`):(EN?"Single":"未婚");
 }
 function heirStatus(p){
   return partnerStatus(p)+(EN?` · Children ${p.kids.length}`:` ・ 子ども${p.kids.length}人`);
@@ -3490,7 +3531,7 @@ function lifespanHint(p){
   return `健康50が基準。今の健康なら寿命の補正は${v>0?"＋":""}${v}年です。寿命は時代と運でも変わります（20〜100歳）。年に一度、静養で健康を最大10回復できます。`;
 }
 function canStartFamily(p){
-  return p.spouse&&ageOf(p)<=46&&p.kids.length<6&&quarter()-p.marriedAt>=4
+  return p.spouse&&storyMotherAge(p)<=46&&p.kids.length<6&&quarter()-p.marriedAt>=4
     && (p.lastBirth==null||quarter()-p.lastBirth>=6);
 }
 function newChild(p){
@@ -3505,14 +3546,14 @@ function growBranch(h,p){
   // Adult children can have families before they inherit. Never invent past births.
   for(const c of p.kids)growBranch(h,c);
   const head=p===h.head;
-  if(marriageable(p)&&(!head||h.cpu)){
+  for(let attempt=0;attempt<2&&(!head||h.cpu)&&marriageable(p);attempt++){
     if(head?acceptMatch(h,matchOptions(h).find(o=>h.cash+o.amount>=0)):marry(p,matchFor(p))){
       if(head)addLog(()=>EN?`${h.name} · ${p.name} married ${localName(p.spouse)}.`:`${h.name}の${p.name}が${localName(p.spouse)}と結婚した。`);
       else if(!h.cpu&&h.kids.includes(p))addLog(()=>EN?`Your child ${p.name} married ${localName(p.spouse)}.`:`子どもの${p.name}が${localName(p.spouse)}と結婚した。`);
     }
   }
   if(!canStartFamily(p))return;
-  const chance=(.14+.001*p.params.charm)*[1,.42,.23,.09,.035,.018][p.kids.length];
+  const chance=storyBirthChance(p);
   if(Math.random()>=chance)return;
   const child=newChild(p);
   if(head){
@@ -3565,7 +3606,7 @@ function standardOffers(h){
 function acceptOrdinaryMatch(h,result){
   const p=h.head;
   if(!result||!h.alive||!marriageable(p))return false;
-  const o=standardOffers(h).find(c=>c.name===result.name&&c.amount===result.amount&&c.noble===result.noble);
+  const o=localOptions(h).find(c=>c.name===result.name&&c.amount===result.amount&&c.noble===result.noble);
   if(!o||h.cash+o.amount<0||!marry(p,o.name))return false;
   h.cash+=o.amount;
   if(o.noble){p.params.cred=clampP(p.params.cred+15);h.ltv=Math.min(.9,h.ltv+.1)}
@@ -3579,21 +3620,21 @@ async function ordinaryMarriageOffer(){
   const h=me(),p=h.head;
   if(!h.alive||G.over||!marriageable(p))return;
   p.sawOffer=true;
-  const options=standardOffers(h);
+  const options=localOptions(h);if(!options.length)return;
   const html=`<h3 class="inheritHeading storyLocal">${heirArt('rings',36)} ${EN?"A marriage proposal":"当主への縁談"}</h3>
     <div class="suitor">${personFace(p,68)}<div><b>${p.name} ${EN?`(${ageOf(p)})`:`（${ageOf(p)}歳）`}</b><br>${h.name} · ${fmt(h.cash)}</div></div>
-    ${ProposalCinema.odds(p.params.charm,true)}
-    ${options.map(o=>`<div class="ev"><b>${localName(o.name)}</b>　${regularBenefit(o)}${h.cash+o.amount<0?(EN?" (not enough cash)":"（所持金不足）"):""}</div>`).join("")}
-    <p>${EN?"Children may arrive from one year after marriage, up to age 46. A living child must inherit. Single heads can also adopt for £300.":"結婚1年後から46歳まで子ども誕生のチャンス。跡継ぎのいないまま亡くなると一家断絶です。未婚でも£300で養子を迎えられます。"}</p>
-    <p class="hint">${EN?"At 80 Charm, three distinguished families also write to you. New matches each January.":"未婚で魅力80以上になると名家からも縁談が3通届きます。お相手は毎年1月に替わります。"}</p>`;
-  const choices=options.filter(o=>h.cash+o.amount>=0).map(o=>({label:(EN?'Propose to '+localName(o.name):localName(o.name)+'に求婚')+' · '+ProposalCinema.percent(Romance.chance(p.params.charm)),v:o}));
+    ${storyOdds(p)}
+    ${options.map(o=>`<div class="ev"><b>${localName(o.name)} · ${ageText(storyPartnerAge(p,o.name))}</b>　${regularBenefit(o)}${h.cash+o.amount<0?(EN?" (not enough cash)":"（所持金不足）"):""}</div>`).join("")}
+    <p>${p.kids.length?(EN?'Your children keep their right to inherit.':'今いる子どもも家を継げます。'):options.length===1?storyFuture(p,options[0].name):(EN?'After a year of marriage, birth checks continue until the woman turns 47. Odds fall from age 35. Adoption costs £300.':'結婚1年後から、女性が46歳の間まで誕生のチャンスがあります。女性が35歳になると確率が下がります。養子縁組は£300です。')}</p>
+    <p class="hint">${EN?"At 80 Charm, distinguished families and a second chance are possible. Matches change each January.":"魅力80以上で名家の縁談や2回目の求婚のチャンスも。お相手は毎年1月に替わります。"}</p>`;
+  const choices=options.filter(o=>h.cash+o.amount>=0).map(o=>({label:(EN?'Propose to '+localName(o.name):localName(o.name)+'に求婚')+' · '+ProposalCinema.percent(Romance.chance(p.params.charm,ageOf(p))),v:o}));
   const result=await modal(html,[...choices,{label:EN?"Decide later":"今は見送る",ghost:true,v:null}]);
   if(result)await proposeInStory(h,p,result);
 }
 async function proposeInStory(h,p,option){
  if(!option||!h.alive||G.over||h.head!==p||!marriageable(p))return;
- const ok=acceptMatch(h,option),r=p.suit;
- if(!r||r.at!==quarter()||r.partner!==option.name)return;
+ const prior=p.suit,ok=acceptMatch(h,option),r=p.suit;
+ if(!r||prior===r||r.at!==quarter()||r.partner!==option.name)return;
  const who=localName(r.partner),pair=ok?(EN?`${p.name} and ${who} are married!`:`${p.name}と${who}が結婚しました！`):(EN?`${who} declined the proposal.`:`${who}「ごめんなさい…」`);
  const benefits=ok?(option.houseKey?courtBenefit(option.profile,true):regularBenefit(option)):'';
  if(!ok||!option.houseKey)addLog(()=>pair+' '+benefits);
@@ -3603,12 +3644,14 @@ async function proposeInStory(h,p,option){
  if(ok&&!watched)se('arrival');
  const title=ok?(EN?'Just married!':'ご結婚おめでとう！'):(EN?'Proposal declined':'今回はお断り…');
  const mark=ok?heirArt('rings',44):courtCrest('letters',42);
- const hint=EN?'You can propose again next turn. No wedding fee was paid.':'結婚費用はかかりません。次の手番にまた求婚できます。';
+ const another=!ok&&marriageable(p);
+ const hint=another?(EN?'One more proposal is available. Try someone else this turn.':'今季はあと1回、別の相手に求婚できます。'):(EN?'Try again when a new letter arrives. No wedding fee was paid.':'結婚費用はかかりません。次の縁談を待ちましょう。');
  const adoption=h.kids.length?'':EN?' You can also adopt for £300.':'未婚でも£300で養子縁組できます。';
  const detail=ok?`<div class="courtPerks"><strong>${benefits}</strong></div>`:`<p class="hint">${hint+adoption}</p>`;
  const report=`<h3 class="inheritHeading">${mark}${title}</h3><p class="suitMessage">${pair}</p>${ProposalCinema.record(r)}${detail}`;
  while(true){
-  const a=await modal(report,[{label:EN?'Continue':'旅に戻る',v:'close'},{label:EN?'▶ Watch film':'▶ 動画を見る',v:'film',ghost:true}]);
+  const a=await modal(report,[...(another?[{label:EN?'Try another match':'別の相手を選ぶ',v:'retry'}]:[]),{label:EN?'Continue':'旅に戻る',v:'close'},{label:EN?'▶ Watch film':'▶ 動画を見る',v:'film',ghost:true}]);
+  if(a==='retry')return marriageOffer();
   if(a!=='film')break;
   await ProposalCinema.play(ok,true);
  }
@@ -4644,36 +4687,70 @@ function courtPerks(o,params,cash,story=false,expected=0,plan=null){
  return `<div class="courtPerks"><strong>${courtBenefit(o,story)}</strong>${rows}</div><p class="courtAside">${hint}</p>`;
 }
 
-// The same proposal rule applies to every family in both games.
-// At most one valid attempt per head per turn. No offer statistics, traits,
-// funds, titles, difficulty or wedding gifts are inputs to the percentage.
+// Fictional game balance. Letters, proposal answers and birth events use
+// separate rolls. Looking up a person's odds cannot consume a movement die.
 const Romance=(()=>{
- const chance=charm=>Math.min(95,Math.max(5,Math.round(charm)));
- const ready=(p,at)=>!p.spouse&&!p.partner&&p.suit?.at!==at;
+ const base=charm=>Math.min(95,Math.max(5,Math.round(charm)));
+ const factor=age=>age<35?100:age<40?80:age<45?60:age<50?45:30;
+ const chance=(charm,age=21)=>Math.max(1,Math.round(base(charm)*factor(age)/100));
+ const fertility=age=>age<35?100:age<40?60:age<45?30:age<=46?10:0;
  const draw=random=>1+Math.floor(random()*100);
- const resolve=(charm,at,partner,match='ordinary',random=Math.random)=>{
-   const percent=chance(charm),roll=Romance.draw(random);
-   return {at,partner,match,charm,chance:percent,roll,accepted:roll<=percent};
- };
+ const mailRate=charm=>Math.min(95,25+Math.round(charm*.7));
+ const bonusRate=charm=>charm<80?0:25+Math.round((charm-80)*1.25);
+ function rollAt(seed,at,salt){
+   let v=(seed^Math.imul(at+1,0x9e3779b1)^salt)>>>0;
+   v=Math.imul(v^(v>>>16),0x7feb352d);
+   v=Math.imul(v^(v>>>15),0x846ca68b);
+   return 1+Math.floor(((v^(v>>>16))>>>0)*100/4294967296);
+ }
+ const marks=(seed,at)=>[rollAt(seed,at,0xd1b54a35),rollAt(seed,at,0x64326bb7)];
+ const used=(p,at)=>p.suit?.at===at?(p.suit.attempt||1):0;
+ function inbox(p,at,charm,seed){
+   const [first,extra]=Romance.marks(seed,at);
+   const rate=mailRate(charm),bonus=bonusRate(charm),spent=used(p,at);
+   const total=first>rate?0:1+Number(extra<=bonus);
+   const left=p.spouse||p.partner?0:Math.max(0,total-spent);
+   return {rate,bonus,spent,total,left};
+ }
+ function different(p,at,partner){
+   return p.suit?.at!==at||p.suit.partner!==partner;
+ }
+ const ready=(p,at,mail)=>!p.spouse&&!p.partner&&mail.left>0;
+ function resolve(charm,at,partner,match='ordinary',random=Math.random,age=21,attempt=1){
+   const percent=chance(charm,age),roll=Romance.draw(random);
+   return {at,partner,match,charm,age,attempt,chance:percent,roll,accepted:roll<=percent};
+ }
+ // Stable age difference for the same person. No underage spouses.
+ function partnerAge(age,id){
+   let v=0;
+   for(const c of String(id))v=(Math.imul(v,31)+c.codePointAt(0))>>>0;
+   return Math.max(18,age+v%8-3);
+ }
  function valid(o){
    return !!o&&Number.isInteger(o.at)&&o.at>=0&&Number.isInteger(o.charm)&&o.charm>=0&&o.charm<=100&&
-    o.chance===chance(o.charm)&&Number.isInteger(o.roll)&&o.roll>=1&&o.roll<=100&&
+    ((o.age===undefined&&o.attempt===undefined)||(Number.isInteger(o.age)&&o.age>=18&&o.age<=120&&
+      (o.attempt===1||o.attempt===2&&o.charm>=80)))&&
+    o.chance===chance(o.charm,o.age)&&Number.isInteger(o.roll)&&o.roll>=1&&o.roll<=100&&
     o.accepted===(o.roll<=o.chance)&&(o.match==='ordinary'||Court.keys.includes(o.match)&&o.charm>=Court.level);
  }
- return {chance,ready,draw,resolve,valid};
+ return {base,factor,chance,fertility,mailRate,bonusRate,inbox,used,different,ready,marks,rollAt,partnerAge,draw,resolve,valid};
 })();
 
 // Played only after the transaction has committed, never used to decide it.
 // A local MP4 is mounted just for the few seconds the dialog is visible.
+function ageText(n){return EN?'Age '+n:n+'歳'}
+function chancesLeft(n){return EN?n+(n===1?' proposal':' proposals'):'求婚あと'+n+'回'}
 const ProposalCinema=(()=>{
  let showing=null;
  const label=(ja,en)=>EN?en:ja;
  const percent=v=>v+(EN?'%':'％');
- function odds(charm,full=false,aside=''){
-   const rate=Romance.chance(charm);
-   return `<div class="suitOdds"><div>${heirArt('heart',24)}<b>${label('求婚成功率','Proposal chance')}</b><strong>${percent(rate)}</strong><span>${aside||label('当主の魅力 ','Your Charm ')+charm}</span></div>
+ function odds(charm,full=false,aside='',age=21,mail=null){
+   const rate=Romance.chance(charm,age);
+   const detail=age>=35?label('年齢補正で','Age adjustment ')+percent(Romance.base(charm))+' → '+percent(rate):label('35歳から成功率が下がります','Odds fall from age 35');
+   const limit=mail?chancesLeft(mail.left):'';
+   return `<div class="suitOdds"><div>${heirArt('heart',24)}<b>${label('求婚成功率','Proposal chance')}</b><strong>${percent(rate)}</strong><span>${aside||ageText(age)+' · '+label('魅力 ','Charm ')+charm}</span></div>
     <i role="meter" aria-label="${label('求婚成功率','Proposal chance')}" aria-valuenow="${rate}" aria-valuemin="0" aria-valuemax="100"><i style="width:${rate}%"></i></i>
-    ${full?`<small>${label('成功率は当主の魅力だけで決まります（5〜95％）。求婚は1手番に1回。断られても費用はかかりません。','Only your Charm affects the chance (5–95%). One proposal per turn. A refusal costs nothing.')}</small>`:''}</div>`;
+    ${full?`<small>${detail}${mail?'　'+limit:''}<br>${label('同じ相手への求婚は各手番に1回。お断りなら費用はかかりません。','One try per person this turn. A refusal costs nothing.')}</small>`:''}</div>`;
  }
  function record(result){
   const {charm,chance,roll,accepted}=result;
@@ -4681,7 +4758,7 @@ const ProposalCinema=(()=>{
    <span>${label('求婚時の魅力','Charm')}<b>${charm}</b></span>
    <span>${label('成功率','Chance')}<b>${percent(chance)}</b></span>
    <span>${label('抽選結果','Draw')}<b>${roll}<small> / 100</small></b></span>
-   <em>${label('1〜'+chance+'が出れば成功','A draw of 1–'+chance+' succeeds')}</em>
+   <em>${result.age?ageText(result.age)+' · ':''}${label('1〜'+chance+'が出れば成功','A draw of 1–'+chance+' succeeds')}</em>
   </div>`;
  }
  function play(accepted,replay=false){
@@ -4755,6 +4832,54 @@ const ProposalCinema=(()=>{
  return {play,odds,record,percent};
 })();
 
+// A quarter is one courtship round. A saved seed keeps opening the family
+// panel or changing the language from drawing another set of letters.
+function storyMail(p,charm=p.params.charm){
+ let seed=p.mailSeed;
+ if(!Number.isInteger(seed)){
+   seed=p.birth;
+   for(const c of String(p.given))seed=(Math.imul(seed,31)+c.codePointAt(0))>>>0;
+ }
+ return Romance.inbox(p,quarter(),charm,seed);
+}
+function storyPartnerAge(p,name=p.spouse){
+ return name&&name===p.spouse&&Number.isInteger(p.spouseBirth)?G.year-p.spouseBirth:Romance.partnerAge(ageOf(p),name);
+}
+function storyMotherAge(p,name=p.spouse){
+ return p.female?ageOf(p):storyPartnerAge(p,name);
+}
+// Retain the story's base chances and spacing between births. All thresholds
+// and multipliers are for fictional gameplay.
+function storyBirthChance(p,age=storyMotherAge(p)){
+ const base=(.14+.001*p.params.charm)*([1,.42,.23,.09,.035,.018][p.kids.length]||0);
+ return base*Romance.fertility(age)/100;
+}
+function storyFuture(p,name){
+ const age=storyMotherAge(p,name)+1;
+ if(age>46)return EN?'The first birth check would fall beyond age 46. Adoption is available for £300.':'結婚1年後には女性が47歳以上になるため、出産の機会はありません。£300で養子を迎えられます。';
+ return EN?`First birth check after a year of marriage (woman aged ${age}). Odds decrease from 35. Adoption costs £300.`:`結婚1年後、女性が${age}歳のときから誕生のチャンス。35歳から確率が下がります。養子縁組は£300です。`;
+}
+function storyBirthLine(p){
+ if(p.kids.length>=6)return '';
+ const at=Math.max(quarter(),p.marriedAt+4,p.lastBirth==null?0:p.lastBirth+6);
+ const age=storyMotherAge(p)+Math.floor(at/4)-G.year;
+ if(age>46)return p.kids.length?'':EN?'Birth checks over · Adopt for £300':'誕生の機会は終了・養子縁組 £300';
+ const rate=storyBirthChance(p,age)*100;
+ const number=ProposalCinema.percent(Math.round(rate*100)/100);
+ const when=at>quarter()?(EN?`From ${Math.floor(at/4)}/${at%4*3+1} · `:`${Math.floor(at/4)}年${at%4*3+1}月から・`):'';
+ return when+(EN?`Birth per turn ${number} (woman aged ${age})`:`誕生率 ${number}／手番（女性${age}歳）`);
+}
+function storyOdds(p,full=true){
+ return ProposalCinema.odds(p.params.charm,full,'',ageOf(p),storyMail(p));
+}
+function storyTraining(p,next){
+ if(p.spouse||ageOf(p)<MARRY_AGE)return EN?'Once a year. From 18, higher Charm brings more matches and improves proposal odds.':'年に1回まで。18歳からは魅力が高いほど縁談が増え、求婚も成功しやすくなります。';
+ const now=p.params.charm,age=ageOf(p),pct=ProposalCinema.percent;
+ const rates=pct(Romance.mailRate(now))+' → '+pct(Romance.mailRate(next));
+ const chances=pct(Romance.chance(now,age))+' → '+pct(Romance.chance(next,age));
+ return EN?`Once a year. Letters ${rates} · Acceptance ${chances}. At 80 Charm, distinguished matches and a second proposal become possible.`:`年に1回まで。縁談が届く確率 ${rates}、求婚成功率 ${chances}。魅力80以上で名家との縁談や2回目の求婚のチャンスも。`;
+}
+
 // These are fictional wedding rewards, independent of the historic monarch.
 function storyMatches(h){
  const p=h.head;
@@ -4767,10 +4892,15 @@ function storyMatches(h){
    const name=names.splice((seed+i*3)%names.length,1)[0];
    const id=ids.splice((seed+i*7)%ids.length,1)[0],o=Court.offer(key,p.params,seed+i*5,true);
    return {name,id,year:G.year,houseKey:key,amount:o.cash,profile:o};
- });
+ }).filter(o=>Romance.different(p,quarter(),o.name));
+}
+function localOptions(h){
+ if(!marriageable(h.head))return [];
+ const all=standardOffers(h);
+ return Romance.used(h.head,quarter())?all.filter(o=>Romance.different(h.head,quarter(),o.name)):all;
 }
 function matchOptions(h){
- const base=standardOffers(h);
+ const base=localOptions(h);
  if(h.head.params.charm<Court.level||!marriageable(h.head))return base;
  const best=storyMatches(h);
  if(h.cpu){
@@ -4793,11 +4923,17 @@ function acceptMatch(h,result){
 }
 function courtStoryLine(h){
  const p=h.head,r=p.alliance;
- if(p.spouse&&r&&Court.valid(r))return `<span class="storyHonour">${courtCrest(r.key,25)}${courtFamilyName(r)}${r.key==='court'?(EN?' · £40/year':'・年金£40'):""}</span>`;
- if(!p.spouse&&ageOf(p)>=MARRY_AGE){
-   if(p.suit?.at===quarter())return `<span class="storyHonour">${EN?'Try again next turn':'次の手番に再挑戦'}</span>`;
-   const diff=Court.level-p.params.charm;
-   return `<span class="storyHonour">${courtCrest('letters',23)}${EN?'Proposal chance ':'求婚成功率 '}${ProposalCinema.percent(Romance.chance(p.params.charm))} · ${diff<=0?(EN?'3 distinguished matches':'名家の縁談3通'):(EN?'Distinguished matches at 80':'魅力80で名家の縁談')}</span>`;
+ if(!h.alive||G.over)return '';
+ if(p.spouse){
+   const honour=r&&Court.valid(r)?`<span class="storyHonour">${courtCrest(r.key,25)}${courtFamilyName(r)}${r.key==='court'?(EN?' · £40/year':'・年金£40'):""}</span>`:'';
+   const birth=storyBirthLine(p);
+   return honour+(birth?`<span class="storyHonour storyBirth">${birth}</span>`:'');
+ }
+ if(ageOf(p)>=MARRY_AGE){
+   const m=storyMail(p),rate=ProposalCinema.percent(m.rate);
+   const count=m.left?chancesLeft(m.left):m.spent?(EN?'Already proposed':'今季は求婚済み'):(EN?'No letter this turn':'今季は縁談なし');
+   const odds=ProposalCinema.percent(Romance.chance(p.params.charm,ageOf(p)));
+   return `<span class="storyHonour storyLettersInfo ${m.left?'arrived':''}">${courtCrest('letters',23)}${count} · ${EN?'Letters ':'届く確率 '}${rate} · ${EN?'Acceptance ':'求婚成功率 '}${odds}</span>`;
  }
  return '';
 }
@@ -4806,20 +4942,20 @@ async function marriageOffer(){
  if(!h.alive||G.over||!marriageable(p))return;
  if(p.params.charm<Court.level)return ordinaryMarriageOffer();
  p.sawOffer=true;
- while(h.head===p&&h.alive&&!G.over&&!p.spouse){
+ while(h.head===p&&h.alive&&!G.over&&marriageable(p)){
    const letters=storyMatches(h);
    const intro=EN?`${p.name} · Charm ${p.params.charm}. Select a proposal to review the benefits. Family assets are shown for context. New offers each January.`:`${p.name}の魅力は${p.params.charm}。相手を選ぶと結婚後の変化を確認できます。実家の資産は家柄の目安です。毎年1月に相手が替わります。`;
-   const option=await modal(`<h3 class="inheritHeading storyLetters">${courtCrest('letters',38)}${EN?'Distinguished matches':'名家からの縁談'}</h3>${ProposalCinema.odds(p.params.charm)}<p class="hint">${intro}</p>`,[
-     ...letters.map(o=>({label:"",v:o,face:courtTile(o.profile,localName(o.name),o.id,true),courtCard:true})),
-     {label:EN?"Local proposals":"通常の縁談を見る",v:"ordinary",ghost:true},{label:EN?"Decide later":"今は見送る",v:null,ghost:true}
+   const option=await modal(`<h3 class="inheritHeading storyLetters">${courtCrest('letters',38)}${EN?'Distinguished matches':'名家からの縁談'}</h3>${storyOdds(p)}<p class="hint">${intro}</p>`,[
+     ...letters.map(o=>({label:"",v:o,face:courtTile(o.profile,localName(o.name)+' · '+ageText(storyPartnerAge(p,o.name)),o.id,true),courtCard:true})),
+     ...(localOptions(h).length?[{label:EN?"Local proposals":"通常の縁談を見る",v:"ordinary",ghost:true}]:[]),{label:EN?"Decide later":"今は見送る",v:null,ghost:true}
    ]);
    if(!option)return;
    if(option==="ordinary")return ordinaryMarriageOffer();
    const o=option.profile,who=localName(option.name);
-   const timing=p.kids.length?(EN?"Your children keep their right to inherit.":"今いる子どもも家を継げます。"):ageOf(p)>=46?(EN?"Adoption for £300 is still available.":"今からの出産は間に合いません。£300で養子を迎えられます。"):(EN?"Children are possible after one year of marriage. Adoption is also available for £300.":"結婚1年後から46歳まで子ども誕生のチャンス。£300で養子も迎えられます。");
+   const timing=p.kids.length?(EN?"Your children keep their right to inherit.":"今いる子どもも家を継げます。"):storyFuture(p,option.name);
    const yes=await modal(`<h3 class="inheritHeading">${heirArt('rings',36)}${EN?'Propose to '+who+'?':who+'に求婚しますか？'}</h3>
-    ${courtBio(o,who,option.id)}${courtPerks(o,p.params,h.cash,true)}${ProposalCinema.odds(p.params.charm,true)}<p>${timing}</p>`,
-    [{label:(EN?'Propose':'求婚する')+' · '+ProposalCinema.percent(Romance.chance(p.params.charm)),v:true},{label:EN?'Back to list':'一覧に戻る',v:false,ghost:true}]);
+    ${courtBio(o,who+' · '+ageText(storyPartnerAge(p,option.name)),option.id)}${courtPerks(o,p.params,h.cash,true)}${storyOdds(p)}<p>${timing}</p>`,
+    [{label:(EN?'Propose':'求婚する')+' · '+ProposalCinema.percent(Romance.chance(p.params.charm,ageOf(p))),v:true},{label:EN?'Back to list':'一覧に戻る',v:false,ghost:true}]);
    if(!yes)continue;
    await proposeInStory(h,p,option);
    return;
@@ -4861,7 +4997,7 @@ function storyChildCard(c,welcome=false){
  const title=welcome?(EN?'Welcome to the family!':'家族が増えました！'):(EN?c.name+'’s profile':c.name+'の個性');
  return `<h3 class="inheritHeading">${heirArt('crib',38)}${title}</h3>
      ${adoptionPortrait(c.aptitude,c.name,personFace(c,84),true,ageOf(c)>=18)}
-     <p class="youngNote">${EN?'Knowledge helps negotiate lower lease prices. Charm sets proposal odds (5–95%). Distinguished families are available at 80.':'知識が高いほど借地権を安く買えます。魅力が高いほど求婚が成功しやすく、80以上で名家からも縁談が届きます。'}</p>
+     <p class="youngNote">${EN?'Knowledge helps negotiate lower lease prices. Charm attracts more proposals and improves acceptance. Distinguished families are available at 80.':'知識が高いほど借地権を安く買えます。魅力が高いほど求婚が成功しやすく、80以上で名家からも縁談が届きます。'}</p>
      <p class="hint">${EN?'At succession, Knowledge and Charm each use the higher value from the child or the inheritance.':'知識と魅力は、本人の値と親から受け継ぐ値の高いほうが残ります。'}</p>`;
 }
 function familyTools(h){
@@ -4880,7 +5016,7 @@ function bindStoryFamily(h,canAct){
    if(!canAct()||!canStyle(h))return;
    const yes=await modal(`<h3 class="inheritHeading">${heirArt('rings',44)}${EN?"Improve your charm":"魅力を磨く"}</h3>
    <p>${EN?`Spend £100 on etiquette lessons? Charm will rise from ${prev} to <b>${next}</b>.`:`£100で社交の作法を学びますか？　魅力 ${prev} → <b>${next}</b>`}</p>
-   <p class="hint">${EN?"Once a year. From age 18, Charm sets proposal odds (5–95%). Distinguished matches are available at 80 while single.":"年に1回まで。18歳から求婚でき、成功率は魅力と同じ％（5〜95％）です。未婚のまま魅力80になると名家からも縁談が届きます。"}</p>`,
+   <p class="hint">${storyTraining(p,next)}</p>`,
    [{label:EN?"Spend £100":"£100で学ぶ",v:true},{label:EN?"Back":"戻る",ghost:true,v:false}]);
    if(yes&&h.head===p&&styleStory(h)){se('card');render()}
  };
@@ -5072,10 +5208,10 @@ function familyTip(h){
     return (EN?`${p.kids.length} ${p.kids.length===1?"heir":"heirs"}`:`跡継ぎ候補 ${p.kids.length}人`)+(adopted?(EN?` · Adopted ${adopted.name}`:`・養子 ${adopted.name}`)+(Youth.valid(adopted.aptitude)?"　"+youthCounts(adopted.aptitude,true):""):"");
   }
   if(ageOf(p)<MARRY_AGE)return EN?"Propose or adopt from age 18":"18歳から求婚・養子縁組";
-  if(!p.spouse&&p.suit?.at===quarter())return EN?"Declined · Try next turn or adopt":"今回はお断り・次の手番に再挑戦できます。養子も可";
+  if(!p.spouse&&p.suit?.at===quarter())return marriageable(p)?(EN?"You can try another match":"別の相手に求婚できます"):(EN?"Declined · Wait for a new letter or adopt":"今回はお断り・次の縁談を待つか、養子を迎えられます");
   if(!p.spouse)return EN?"Single · No heir":"未婚・跡継ぎなし";
 
-  if(!p.kids.length&&quarter()-p.marriedAt<4&&ageOf(p)<46)return EN?"Children possible after a year of marriage":"結婚から1年後より子ども誕生のチャンス";
+  if(!p.kids.length&&quarter()-p.marriedAt<4&&storyMotherAge(p)<=46&&Math.floor((p.marriedAt+4)/4)-G.year+storyMotherAge(p)<=46)return EN?"Children possible after a year of marriage":"結婚から1年後より子ども誕生のチャンス";
   return p.kids.length?(EN?`${p.kids.length} ${p.kids.length===1?"heir":"heirs"}`:`跡継ぎ候補 ${p.kids.length}人`):(EN?"No heir":"跡継ぎなし");
 }
 function renderFamily(){
@@ -5091,7 +5227,7 @@ function renderFamily(){
     <span class="storyCharm">♥ ${EN?"Charm":"魅力"} ${p.params.charm}</span>
     ${courtStoryLine(h)}
     <span class="wealthPos">${h.alive?(EN?`Rank ${mine.rank}/${live.length}`:`純資産 ${mine.rank}位／${live.length}家`):exitLabel(h)}</span></div>
-    <div class="familyLine"><span class="familyHint">${p.spouse?"💍 "+localName(p.spouse)+" · ":ageOf(p)<18?(EN?"Single · ":"未婚・"):""}${familyTip(h)}</span>
+    <div class="familyLine"><span class="familyHint">${p.spouse?"💍 "+localName(p.spouse)+" ("+ageText(storyPartnerAge(p))+") · ":ageOf(p)<18?(EN?"Single · ":"未婚・"):""}${familyTip(h)}</span>
     ${open?`<button id="seeOffer">${p.params.charm>=Court.level?(EN?"See distinguished matches":"名家の縁談を見る"):(EN?"View proposals":"縁談を見る")}</button>`:""}
     ${familyTools(h)}
     <button id="careBtn" title="${lifespanHint(p)}" ${canRest(h)?"":"disabled"}>${rest}</button></div>`;
@@ -6052,7 +6188,7 @@ async function start(retain=null,finishYear=END){
     if(choice===null||$("goTrip").disabled)return;
     $("goTrip").disabled=true;
     END=+$("until").value;root.innerHTML="";newGame(choice);
-    await modal((EN?"<h3>How to play</h3><p>All founders start at 17, single and childless. From age 18, use <b>View proposals</b> to propose once per turn. Your Charm is your percentage chance (5–95%). £100 gives up to +20 Charm once a year. With 80 Charm before marriage, compare three distinguished proposals. Adopted heirs roll Knowledge and Charm separately from 1 to 100, keeping their own or inherited values, whichever is higher. Hanover heirs automatically keep all property, plus one chosen category. Poor health shortens your life. Rest to recover.</p><p>💍 Without a living child at death, it’s game over. Adopt for £300 from age 18, even if single or low in Charm. Adult children can marry and have children before they inherit.</p><p>🏆 Keep the family line alive to the final turn. The surviving family with the highest positive net worth wins.</p><p>Each year has four turns: January, April, July and October. Of the red and blue spaces, about 60% are red in January and October and blue in April and July.</p><p>🎡 Reach the town first for the prize plus a £200 bonus!</p><p>🎲 Roll and follow the yellow arrows for the shortest route.</p><p>🏠 Buy property before rolling in your starting town or land on a town or a local stop. Select “Reachable stops” to move there. When a rival lands on your property, you collect extra rent.</p><p>🟨 Card stops award random cards. The farthest family gets haunted. Mist may play a prank at turn end (40%). Pass or land on another family to hand the ghost over!</p><details><summary>Travel, property and succession</summary><p>Tap the destination banner to find the town. Multiple yellow arrows indicate equally short routes.</p><p>① Move the full total of the dice. Choose glowing spaces on the map. You get more dice as transport improves.</p><p>② Blue spaces bring money or better traits. Red ones cost money or traits and may lead to scandal. Yellow card stops stay fixed. Look for express, whirlwind, newspaper and cover-up cards.</p><p>③ In town, buy land, build or sell 99-year leases. Universities 🎓 support land values. Pay to study there and improve Knowledge.</p><p>④ End your turn to collect rent and watch rival families move.</p><p>⑤ Your head has eight traits: willpower, charm, health, business, craft, judgement, knowledge and credit. Lifespans range from 20 to 100. Good health helps. Choose an heir from your children. Keep one category in full. Cash, cards, property, skills and individual traits are otherwise halved, rounded down. Hanover heirs always keep all property in addition. Duty is added to debt. Blue spaces may teach a new skill. Without an heir your game ends. High charm and low willpower increase the risk of an affair.</p><p>Zoom with the wheel or +/− and drag to pan. London is enlarged on this map.</p></details>":`<h3>旅のしおり</h3><p>全家が17歳、未婚・子どもなしで出発。18歳から<b>「縁談を見る」</b>で1手番に1回求婚できます。成功率は当主の魅力と同じ％（最低5％、最高95％）です。年に1回、£100で魅力を最大20上げられます。未婚で魅力80以上なら名家の縁談が3通。養子の知識と魅力は別々に1〜100で決まり、継承後は親からの継承分と本人の高いほうが残ります。王家なら全物件を残したうえでもう一つを選んで継承できます。健康が低いと早く亡くなるので、静養も忘れずに。</p><p>💍 当主が亡くなったとき、存命の子どもがいなければ<b>一家断絶でゲームオーバー</b>。18歳からは未婚でも、魅力が低くても、£300で養子を迎えられます。成人した子どもは家を継ぐ前にも結婚し、子どもを持つことがあります。</p><p>🏆 最終ターンまで家系を残し、<b>純資産（現金＋不動産−借金）</b>がプラスで最も多い家が優勝！</p><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると、賞金に加えてボーナス£200！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏠 出発前の都市でも物件を買えます。サイコロを振ったら「止まれる駅」で都市やローカル駅を選びましょう。他家が止まると追加の家賃が入ります。 </p><p>🟨 黄色マスはカード抽選。ゴールから一番遠い家にミストが取りつき、手番の最後に40％の確率でいたずら。他家を通過するか同じマスに止まってなすりつけよう！</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
+    await modal((EN?"<h3>How to play</h3><p>All founders start at 17, single and childless. From age 18, look for random letters under <b>View proposals</b>. Charm attracts more letters, with up to two attempts at 80+. Proposal odds decline from age 35. Birth checks start one year after marriage and become less likely when the woman reaches 35, ending after age 46. These are game rules. £100 gives up to +20 Charm once a year. With 80 Charm before marriage, compare three distinguished proposals. Adopted heirs roll Knowledge and Charm separately from 1 to 100, keeping their own or inherited values, whichever is higher. Hanover heirs automatically keep all property, plus one chosen category. Poor health shortens your life. Rest to recover.</p><p>💍 Without a living child at death, it’s game over. Adopt for £300 from age 18, even if single or low in Charm. Adult children can marry and have children before they inherit.</p><p>🏆 Keep the family line alive to the final turn. The surviving family with the highest positive net worth wins.</p><p>Each year has four turns: January, April, July and October. Of the red and blue spaces, about 60% are red in January and October and blue in April and July.</p><p>🎡 Reach the town first for the prize plus a £200 bonus!</p><p>🎲 Roll and follow the yellow arrows for the shortest route.</p><p>🏠 Buy property before rolling in your starting town or land on a town or a local stop. Select “Reachable stops” to move there. When a rival lands on your property, you collect extra rent.</p><p>🟨 Card stops award random cards. The farthest family gets haunted. Mist may play a prank at turn end (40%). Pass or land on another family to hand the ghost over!</p><details><summary>Travel, property and succession</summary><p>Tap the destination banner to find the town. Multiple yellow arrows indicate equally short routes.</p><p>① Move the full total of the dice. Choose glowing spaces on the map. You get more dice as transport improves.</p><p>② Blue spaces bring money or better traits. Red ones cost money or traits and may lead to scandal. Yellow card stops stay fixed. Look for express, whirlwind, newspaper and cover-up cards.</p><p>③ In town, buy land, build or sell 99-year leases. Universities 🎓 support land values. Pay to study there and improve Knowledge.</p><p>④ End your turn to collect rent and watch rival families move.</p><p>⑤ Your head has eight traits: willpower, charm, health, business, craft, judgement, knowledge and credit. Lifespans range from 20 to 100. Good health helps. Choose an heir from your children. Keep one category in full. Cash, cards, property, skills and individual traits are otherwise halved, rounded down. Hanover heirs always keep all property in addition. Duty is added to debt. Blue spaces may teach a new skill. Without an heir your game ends. High charm and low willpower increase the risk of an affair.</p><p>Zoom with the wheel or +/− and drag to pan. London is enlarged on this map.</p></details>":`<h3>旅のしおり</h3><p>全家が17歳、未婚・子どもなしで出発。18歳から毎手番、縁談が届いたら<b>「縁談を見る」</b>で求婚できます。魅力が高いほど縁談が届きやすく、80以上なら最大2回のチャンス。35歳からは当主の年齢で求婚成功率が下がります。誕生の抽選は結婚1年後から女性が46歳の間まで。女性が35歳になると確率が下がります。確率はゲーム独自の設定です。年に1回、£100で魅力を最大20上げられます。未婚で魅力80以上なら、縁談が届いたときに名家3軒からも選べます。養子の知識と魅力は別々に1〜100で決まり、継承後は親からの継承分と本人の高いほうが残ります。王家なら全物件を残したうえでもう一つを選んで継承できます。健康が低いと早く亡くなるので、静養も忘れずに。</p><p>💍 当主が亡くなったとき、存命の子どもがいなければ<b>一家断絶でゲームオーバー</b>。18歳からは未婚でも、魅力が低くても、£300で養子を迎えられます。成人した子どもは家を継ぐ前にも結婚し、子どもを持つことがあります。</p><p>🏆 最終ターンまで家系を残し、<b>純資産（現金＋不動産−借金）</b>がプラスで最も多い家が優勝！</p><p>1年は1月 → 4月 → 7月 → 10月の4ターン。赤と青のうち、1月・10月は赤が約6割、4月・7月は青が約6割です。</p><p>🎡 ルーレットで決まった町に一番乗りすると、賞金に加えてボーナス£200！</p><p>🎲 サイコロを振り、黄色い矢印の方向が目的地への最短ルートです。</p><p>🏠 出発前の都市でも物件を買えます。サイコロを振ったら「止まれる駅」で都市やローカル駅を選びましょう。他家が止まると追加の家賃が入ります。 </p><p>🟨 黄色マスはカード抽選。ゴールから一番遠い家にミストが取りつき、手番の最後に40％の確率でいたずら。他家を通過するか同じマスに止まってなすりつけよう！</p><details><summary>詳しい遊び方と相続のルール</summary><p>全員でルーレットの目的地を目指します。ぴったり止まると賞金！ 目的地の帯を押すと現地を表示します。黄色い矢印が複数あるときは、どちらも同じ距離です。</p><p>① サイコロを振ると、出た目の合計とちょうど同じ数だけマスを進みます。止まれるマスが黄色く光るので、地図をクリックして選びます。時代が進むと運河・鉄道でサイコロが増えます。</p>
      <p>② 🔵青マスではお金かパラメータが上がり、🔴赤マスではお金やパラメータが下がります（醜聞が起きることも）。1月・10月は赤が多く、4月・7月は青が多くなります。黄色の位置は変わりません。🟡黄色マスはカード駅で、急行・ぶっとび・新聞・もみ消しなどのカードがもらえます。🎓大学のある都市では、お金を払って知識を伸ばせます。</p>
      <p>③ 都市に止まると、土地を買う・建物を建てる・99年リースで売る、などができます。🎓の付いた都市には大学があり、地価が支えられています。</p>
      <p>④「ターンを終える」で家賃や地代が入り、ほかの家も動きます。</p>
@@ -6083,7 +6219,7 @@ function gameTitle(){return EN?"Landlords & Legacies":"英国すごろく 代々
 const seasonName=()=>EN?["Winter","Spring","Summer","Autumn"][G.month/3]:seasonOf();
 function paintLanguage(){
   document.documentElement.lang=EN?"en-GB":"ja";
-  document.title=gameTitle()+" — v3.6";
+  document.title=gameTitle()+" — v3.7";
   document.querySelector("header h1").textContent=gameTitle();
   $("inGameLang").innerHTML=languageBar();
   document.querySelectorAll("[data-ui]").forEach(el=>{el.textContent=EN?el.dataset.en:el.dataset.ui});
@@ -6352,7 +6488,7 @@ const Rail=(()=>{
    const {region='britain',count=3,humans=1,years=3,level=1,names=[]}=config;
    if(!Object.hasOwn(RAIL_MAPS,region)||![2,3,4].includes(count)||!Number.isInteger(humans)||humans<1||humans>count||![1,3,5,10].includes(years)||![0,1,2].includes(level))throw Error('Invalid setup');
    const b=RAIL_BOARDS[region];
-   const s={v:36,estate:null,courtSeed:seed>>>0,seed,region,years,level,humans,round:0,turn:0,active:0,
+   const s={v:37,estate:null,courtSeed:seed>>>0,seed,region,years,level,humans,round:0,turn:0,active:0,
      people:Array.from({length:count},(_,id)=>({id,human:id<humans,name:id<humans?String(names[id]||'').trim().slice(0,18):'',
        pos:b.start,cash:1050,hero:0,out:false,line:null,cards:[],bells:1,shield:0,goals:0,goalBonuses:0,streak:0,visits:[],tea:-1,
        delivered:0,rents:0,railEarnings:0,dividends:0,help:[],yearStart:1050,oldRank:1})),
@@ -6398,7 +6534,7 @@ const Rail=(()=>{
    const b=board(s),p=actor(s);
    s.flights=sample(s,b.ids.filter(i=>i!==s.goal&&i!==p.pos),3);
    if(s.turn>0)springWelcome(s,p);
-   if(p.line.partner&&!p.line.kid&&p.line.due>=0&&p.line.due<=s.round)addHeir(s,p,false);
+   checkBirth(s,p);
  }
  function nextGoal(s){
    const b=board(s),previous=s.goal,live=living(s);
@@ -6723,6 +6859,32 @@ const Rail=(()=>{
      greeted:false,arrival:false,rested:-1,polished:-1};
    p.line.proposal=relative(s,p);p.line.suitors=selectSuitors(s,p);
  }
+ // A season represents seven years of a head's adult life. The successor
+ // takes the reins at 21 immediately, before the first turn of the new year.
+ const ages=[21,28,35,42];
+ const headAge=(s,p=actor(s))=>p.line?.book?.at(-1)?.year===year(s)?ages[0]:ages[season(s)];
+ const lifeSeed=(s,p)=>(s.courtSeed^Math.imul(p.id+1,0x27d4eb2d))>>>0;
+ function mail(s,p=actor(s),charm=p.line.charm){
+   return Romance.inbox(p.line,s.round,charm,lifeSeed(s,p));
+ }
+ const partnerAge=(s,p=actor(s),id=p.line.partner||p.line.proposal)=>Romance.partnerAge(headAge(s,p),id);
+ function birthStats(s,p=actor(s),when=p.line.due,id=p.line.partner||p.line.proposal){
+   const f=p.line,age=ages[when%4];
+   if(when<0||when>s.round+3-season(s))return null;
+   const mother=femaleFace(f.head)?age:Romance.partnerAge(age,id);
+   return {at:when,mother,rate:f.legacyBirth?100:Romance.fertility(mother)};
+ }
+ function checkBirth(s,p){
+   const f=p.line;
+   if(!f.partner||f.kid||f.due<0||f.due>s.round||f.birthCheck?.at===s.round)return;
+   const info=birthStats(s,p,s.round);
+   const roll=Romance.rollAt(lifeSeed(s,p),s.round,0x7a31df09);
+   delete f.legacyBirth;
+   if(roll<=info.rate){delete f.birthCheck;addHeir(s,p,false);return}
+   f.birthCheck={...info,roll};
+   f.due=season(s)<3?s.round+1:-1;
+   note(s,'birthMiss',info.mother,info.rate,roll);
+ }
  const interval=f=>f.health>=FAMILY.quick?1:2;
  function courtPlan(f){
    const need=Math.max(0,Math.ceil((Court.level-f.charm)/FAMILY.gain));
@@ -6745,7 +6907,7 @@ const Rail=(()=>{
    if(!f||s.familyGrace||p.out||!['ready','fair','end','number','route','shop','ticket','heritage'].includes(s.phase))return false;
    if(act==='adopt')return !f.kid&&p.cash>=FAMILY.adopt;
    if(s.phase==='heritage')return false;
-   if(act==='marry')return Romance.ready(f,s.round);
+   if(act==='marry')return Romance.ready(f,s.round,mail(s,p));
    if(act==='style')return p.cash>=FAMILY.care&&f.charm<100&&f.polished!==s.round;
    if(act==='rest')return p.cash>=FAMILY.care&&f.health<100&&f.rested!==s.round;
    return false;
@@ -6770,19 +6932,23 @@ const Rail=(()=>{
  }
  function addHeir(s,p,adopted){
    const f=p.line;
+   delete f.legacyBirth;delete f.birthCheck;
    f.kid=relative(s,p,true);f.adopted=adopted;f.due=-1;f.arrival=!adopted;
    f.aptitude=adopted?drawAptitude(s,p):null;
    if(adopted)note(s,'adoption',f.kid,f.aptitude);else note(s,'newborn',f.kid);
  }
- // The offer is checked before the roll. A head has one fixed draw per
- // season, independent of dice, shop actions, savings, gifts and menu order.
+ // Each allowed attempt has one fixed draw per season, independent of
+ // movement dice, shop actions, savings, gifts and menu order.
  function tryMarriage(s,match='ordinary'){
    if(!canFamily(s,'marry'))return null;
    const p=actor(s),f=p.line;
    const offer=match==='ordinary'?null:proposals(s,p).find(o=>o.key===match);
    if(match!=='ordinary'&&(!offer||f.charm<Court.level))return null;
-   const stream={seed:(s.courtSeed^Math.imul(p.id+1,0x27d4eb2d)^Math.imul(s.round+1,0x85ebca6b))>>>0};
-   const result=Romance.resolve(f.charm,s.round,offer?.id||f.proposal,match,()=>random(stream));
+   const id=offer?.id||f.proposal;
+   if(!Romance.different(f,s.round,id))return null;
+   const attempt=Romance.used(f,s.round)+1;
+   const stream={seed:(lifeSeed(s,p)^Math.imul(s.round+1,0x85ebca6b)^(attempt===2?0x5147a6e9:0))>>>0};
+   const result=Romance.resolve(f.charm,s.round,id,match,()=>random(stream),headAge(s,p),attempt);
    f.suit=result;
    if(!result.accepted){
      note(s,'declined',result.partner,result.chance,result.roll);
@@ -6820,15 +6986,19 @@ const Rail=(()=>{
      const turns=Math.ceil((Court.level-f.charm)/FAMILY.gain);
      const courtship=s.level>=1&&turns>0&&turns<=2-season(s)&&p.cash>=turns*FAMILY.care+100;
      if(f.charm<FAMILY.trainingTarget||courtship)familyAct(s,'style');
-     if(courtship&&f.charm<Court.level)return;
+     if(courtship&&f.charm<Court.level&&!mail(s,p).left)return;
      if(canFamily(s,'marry')){
        const match=f.charm<Court.level?'ordinary':f.health<50&&season(s)===2?'salon':
         Court.premium(income(s,p))>500?'court':!lastYear(s)&&f.health<30&&p.cash>=650?'salon':'bank';
-       familyAct(s,'marry',match);
+       const choices=[...new Set([match,'bank','salon','court','ordinary'])];
+       for(const k of choices){
+         if(!canFamily(s,'marry'))break;
+         tryMarriage(s,k);
+       }
      }
    }
    if(f.partner&&f.due>s.round+1&&season(s)===2)familyAct(s,'rest');
-   if(season(s)>=2&&(!f.partner||f.due>s.round+3-season(s)))familyAct(s,'adopt');
+   if(season(s)>=2&&(!f.partner||f.due<0||f.due>s.round+3-season(s)))familyAct(s,'adopt');
  }
  // Sort by value, using a stable town/slot order for equal prices. Unlike a
  // coin flip per item, this keeps exactly half, rounded down, every time.
@@ -6875,6 +7045,7 @@ const Rail=(()=>{
      f.book.push({year:entry.year,head:f.head,partner:f.partner,kid:f.kid,adopted:f.adopted,aptitude:entry.aptitude,keep,alliance:entry.alliance,royal:entry.royal,premium:entry.premium});
      f.alliance=null;
      f.charm=after.charm;f.health=after.health;f.head=f.kid;
+     delete f.legacyBirth;delete f.birthCheck;delete f.mailSeen;
      f.kid=0;f.aptitude=null;f.suit=null;f.proposal=0;f.partner=0;f.adopted=false;f.due=-1;f.greeted=false;f.arrival=false;
      f.proposal=relative(s,p);f.suitors=selectSuitors(s,p);
      note(s,'succession',f.head,f.book.length+1,keep,all[keep]);
@@ -6919,6 +7090,13 @@ const Rail=(()=>{
      if(!Romance.valid(o)||!portrait(o.partner)||o.at>round||o.accepted!==!!f.partner)return false;
      if(o.accepted&&(f.partner!==o.partner||o.match!==(f.alliance?.key||'ordinary')))return false;
    }
+   if(f?.birthCheck!=null){
+     const x=f.birthCheck;
+     if(!f.partner||f.kid||!num(x.at,0,round)||!num(x.mother,18,46)||
+       x.rate!==Romance.fertility(x.mother)||!num(x.roll,x.rate+1,100))return false;
+   }
+   if(f?.legacyBirth!=null&&(f.legacyBirth!==true||!f.partner||f.kid||f.due<0))return false;
+   if(f?.mailSeen!=null&&!num(f.mailSeen,0,round))return false;
    if(f?.suitors!=null&&(!Array.isArray(f.suitors)||f.suitors.length!==Court.keys.length||
      !f.suitors.every(portrait)||new Set(f.suitors).size!==Court.keys.length))return false;
    return !!f&&(f.adopted?Youth.valid(f.aptitude):f.aptitude==null)&&(f.alliance==null||!!f.partner&&Court.valid(f.alliance))&&portrait(f.head)&&portrait(f.proposal)&&(!f.partner?f.partner===0:portrait(f.partner))
@@ -7075,7 +7253,7 @@ const Rail=(()=>{
    return false;
  }
  function valid(s){
-   if(!s||s.v!==36||s.courtSeed!==(s.courtSeed>>>0)||!Object.hasOwn(RAIL_BOARDS,s.region)||![1,3,5,10].includes(s.years)||!Number.isInteger(s.round)||s.round<0||s.round>=4*s.years||!['cast','ready','number','route','shop','ticket','fair','end','heritage','settle','done'].includes(s.phase))return false;
+   if(!s||s.v!==37||s.courtSeed!==(s.courtSeed>>>0)||!Object.hasOwn(RAIL_BOARDS,s.region)||![1,3,5,10].includes(s.years)||!Number.isInteger(s.round)||s.round<0||s.round>=4*s.years||!['cast','ready','number','route','shop','ticket','fair','end','heritage','settle','done'].includes(s.phase))return false;
    const b=board(s),ints=Number.isSafeInteger,townId=c=>b.ids.includes(c),inRange=(n,a,z)=>ints(n)&&n>=a&&n<=z;
    const okList=(a,pred)=>Array.isArray(a)&&a.every(pred);
    if(!Array.isArray(s.people)||!inRange(s.people.length,2,4)||!inRange(s.humans,1,s.people.length)||!inRange(s.level,0,2))return false;
@@ -7109,11 +7287,18 @@ const Rail=(()=>{
  // Version 3 stored 16 cities followed by the stops of that region.
  // Version 3.1 packs the 32 cities, both groups of existing stops, then new links.
  function migrate(input){
+   if(input?.v===36){
+     try{
+       const s=JSON.parse(JSON.stringify(input));s.v=37;
+       for(const p of s.people)if(p.line?.partner&&!p.line.kid&&p.line.due>=0)p.line.legacyBirth=true;
+       return valid(s)?s:null;
+     }catch{return null}
+   }
    if(input?.v===35){
      try{
        const s=JSON.parse(JSON.stringify(input));s.v=36;s.courtSeed=s.seed>>>0;
        for(const p of s.people)if(p.line)p.line.suit=null;
-       return valid(s)?s:null;
+       return migrate(s);
      }catch{return null}
    }
    if(input?.v===34){
@@ -7140,7 +7325,7 @@ const Rail=(()=>{
    if(input?.v===32){
      try{
        const s=JSON.parse(JSON.stringify(input));
-       s.v=36;s.courtSeed=s.seed>>>0;s.estate=null;
+       s.v=37;s.courtSeed=s.seed>>>0;s.estate=null;
        // A save made after the first autumn turn may leave a family no time
        // to marry and have a child. Keep the original rules for this winter.
        if(!['settle','done'].includes(s.phase)&&(season(s)===3||season(s)===2&&s.turn>0))s.familyGrace=true;
@@ -7189,7 +7374,7 @@ const Rail=(()=>{
      return migrate(s);
    }catch{return null}
  }
- return {FAMILY,isRoyal,courtPlan,proposals,titleBonus,keeps,living,interval,canFamily,tryMarriage,familyAct,tendLine,estatePlan,inherit,autoInherit,GOAL_BONUS,PRANK_CHANCE,payout,escapes,aiRoute,newRace,opening,cast,depart,migrate,board,actor,town,year,season,lastYear,remaining,valid,ranking,stock,dues,full,whole,canTakeAll,buyout,assets,worth,income,rent,value,cost,basket,suggest,holdings,card,targets,playable,reserve,total,choices,routes,move,buy,take,challenge,finishTurn,continueYear,aiAct,distance,utility};
+ return {FAMILY,ages,headAge,partnerAge,femaleFace,birthStats,mail,isRoyal,courtPlan,proposals,titleBonus,keeps,living,interval,canFamily,tryMarriage,familyAct,tendLine,estatePlan,inherit,autoInherit,GOAL_BONUS,PRANK_CHANCE,payout,escapes,aiRoute,newRace,opening,cast,depart,migrate,board,actor,town,year,season,lastYear,remaining,valid,ranking,stock,dues,full,whole,canTakeAll,buyout,assets,worth,income,rent,value,cost,basket,suggest,holdings,card,targets,playable,reserve,total,choices,routes,move,buy,take,challenge,finishTurn,continueYear,aiAct,distance,utility};
 })();
 
 // Persistence for the historical game. Store raw names and dated effects;
@@ -7225,6 +7410,10 @@ function restoreLegacy(){
   const save=legacySaved();if(!save)return false;
   const person=p=>{
     Object.defineProperty(p,'name',{configurable:true,enumerable:true,get(){return localName(this.given)},set(v){this.given=v}});
+    if(p.spouse&&!Number.isInteger(p.spouseBirth)){
+      const married=Number.isInteger(p.marriedAt)?Math.floor(p.marriedAt/4):G.year;
+      p.spouseBirth=married-Romance.partnerAge(married-p.birth,p.spouse);
+    }
     // Pre-3.5 saves already display these children's two scores. Keep them
     // instead of drawing new ones for children the player has met.
     for(const c of p.kids){
@@ -7479,7 +7668,7 @@ const Express=(()=>{
  });
  function mode(which){
    scene=which;document.body.dataset.mode=which;
-   document.title=gameTitle()+' — v3.6'+(which==='race'?' · '+tr('特急対決','Express'):'');
+   document.title=gameTitle()+' — v3.7'+(which==='race'?' · '+tr('特急対決','Express'):'');
    A.hidden=which==='dynasty';H.hidden=true;closeSheet();
  }
  const langSwitch=()=>`<div class="switchLang">${btn('lang/ja','日本語','',check(!EN))}${btn('lang/en','English','',check(EN))}</div>`;
@@ -7491,7 +7680,7 @@ const Express=(()=>{
    <div class="departure">
      <div class="brandPoster"><h1><img width="1536" height="512" src="${EN?covers.en:covers.ja}" alt="${gameTitle()}"></h1></div>
      <div class="navStrip">
-      <div class="navBrand">${art('train',22)} ${tr('特急対決','Express match')} <small>v3.6</small></div>
+      <div class="navBrand">${art('train',22)} ${tr('特急対決','Express match')} <small>v3.7</small></div>
       <div>${btn('rules',art('help',17)+tr('遊び方','How to play'),'navbtn')}${langSwitch()}</div>
      </div>
      <div id="departureDetails"></div>
@@ -7584,7 +7773,7 @@ const Express=(()=>{
      <div class="castMedal">${headshot(n,128)}${rrPip(n)}</div>
      <div><small>${seatLabel(p)}　·　${tr('出目 ','Roll ')}${n}</small><h3>${family(n)}</h3><b>${role(n)}</b></div></div>
      <div class="startingPass">${cardIcon(k,28)}<div><strong>${cardName(k)}</strong>${t(RAIL_CARDS[k][2])}</div></div>
-     <div class="kinCast">${heirArt('tree',26)}<b>${tr('魅力 ','Charm ')}${p.line.charm}</b><b>${tr('健康 ','Health ')}${p.line.health}</b><span>${tr('求婚成功率 ','Proposal chance ')+ProposalCinema.percent(Romance.chance(p.line.charm))}</span></div>
+     <div class="kinCast">${heirArt('tree',26)}<b>${ageText(R.headAge(s,p))}</b><b>${tr('魅力 ','Charm ')}${p.line.charm}</b><b>${tr('健康 ','Health ')}${p.line.health}</b><span>${tr('求婚成功率 ','Proposal chance ')+ProposalCinema.percent(Romance.chance(p.line.charm))}</span></div>
      ${R.isRoyal(p)?`<div class="courtAside">${tr('跡継ぎがいなければ、王家でも一家断絶です。','Without an heir even the royal line ends.')}</div>`:''}
      <div class="castRoster">${roster}</div>
      <p class="fine">${next?tr('次の人に交代！ 出た目が重なったら自動で振り直します。','Pass the device. Duplicate rolls are repeated automatically.'):tr('全員に急行券を1枚。さらに、キャラごとのカードが1枚！','Start with an Express ticket and your character’s own card.')}</p>
@@ -7686,9 +7875,11 @@ const Express=(()=>{
    if(s.phase==='done')return tr('最終決算を迎えた当主','Head at the finish');
    if(s.phase==='settle')return tr('次の春から当主に','Takes over in spring');
    if(f.kid)return (f.adopted?tr('養子 ','Adopted · '):tr('跡継ぎ ','Heir · '))+given(f.kid);
-   if(f.due>s.round&&f.due<=s.round+3-R.season(s))return tr(season(f.due%4)+'に誕生予定','Due in '+season(f.due%4));
+   if(!f.partner&&R.mail(s,p).left)return tr('縁談あり · ','Match · ')+chancesLeft(R.mail(s,p).left);
+   const expected=f.partner&&R.birthStats(s,p);
+   if(expected&&f.due>=s.round)return season(f.due%4)+tr('に誕生',' birth')+' '+ProposalCinema.percent(expected.rate);
    if(R.season(s)===3)return tr('跡継ぎなし・冬が期限','No heir · due now');
-   return f.partner?tr('既婚・子どもなし','Married · no heir'):tr('未婚・跡継ぎなし','Single · no heir');
+   return f.partner?tr('既婚・子どもなし','Married · no heir'):tr('縁談待ち','Waiting for a letter');
  };
  const relPic=(n,size=52)=>`<span class="kinPhoto" style="--kin:${size}px">${portrait(n,size,'')}</span>`;
  const kidLabel=f=>f.adopted?tr('養子','Adopted'):tr('子ども','Child');
@@ -7700,41 +7891,63 @@ const Express=(()=>{
  function kinShortcut(){
    const p=R.actor(s),f=p.line;
    if(!p.human||p.out)return '';
-   return btn('kin',heirArt('tree',30)+`<span><b>${tr('家族','Family')}</b>　${generation(f.book.length+1)} · ${familyStatus(p)}</span>`+art('arrow',16),'kinShortcut '+(!s.familyGrace&&!f.kid&&R.season(s)>=2?'urgent':''));
+   return btn('kin',heirArt('tree',30)+`<span><b>${tr('家族','Family')}</b>　${given(f.head)} · ${ageText(R.headAge(s,p))} · ${familyStatus(p)}</span>`+art('arrow',16),'kinShortcut '+(!s.familyGrace&&!f.kid&&R.season(s)>=2?'urgent':''));
  }
  function lifeIntro(p){
-   const f=p.line,due=f.partner?f.due-s.round:R.interval(f);
-   if(f.kid)return tr('冬の決算で'+given(f.kid)+'が家を継ぎます。','At the winter handover '+given(f.kid)+' takes over.');
-   if(!f.partner&&f.suit?.at===s.round)return nextSuit(p);
-   if(!f.partner&&f.charm>=Court.level&&R.season(s)===2&&f.health<life.quick){
-     const social=R.proposals(s,p).find(o=>o.key==='salon');
-     if(social?.health>=life.quick)return tr('ローズウェル家との縁組なら健康が50以上になり、冬に子どもが生まれます。','A Rosewell wedding will raise Health to at least 50 in time for a winter birth.');
-     if(social&&f.rested!==s.round&&social.health+life.gain>=life.quick&&p.cash+social.cash>=life.care)
-       return tr('ローズウェル家と結婚し、今季中に静養すれば、冬に子どもが生まれます。','Marry into Rosewell and rest this turn for a winter birth.');
+   const f=p.line;
+   if(f.kid)return tr('冬の決算で'+given(f.kid)+'が家を継ぎます。',given(f.kid)+' will inherit this winter.');
+   if(f.partner){
+     const next=R.birthStats(s,p);
+     if(next)return birthText(next);
+     if(f.due>s.round&&R.season(s)===2&&f.health+life.gain>=life.quick&&R.canFamily(s,'rest'))
+       return tr('今季中に静養すると、','Rest now. ')+birthText(R.birthStats(s,p,s.round+1));
+     return tr('冬の決算までに、£300で養子を迎えて家を残しましょう。','Adopt for £300 by the winter handover to save your line.');
    }
-   if(due>3-R.season(s)&&R.season(s)===2&&f.health>=life.quick-life.gain&&f.health<life.quick&&R.canFamily(s,'rest'))
-     return f.partner?tr('今、静養で健康を50以上にすれば、冬の誕生に間に合います。','Rest now to reach 50 Health and welcome your child this winter.'):tr('今、静養で健康を50以上にして結婚すれば、冬の誕生に間に合います。','Rest to reach 50 Health and marry now to welcome a child this winter.');
-   if(due>3-R.season(s))return tr('今のままでは誕生が冬の決算に間に合いません。養子を迎えれば家を残せます。','A birth would come too late for winter. You can keep the family going through adoption.');
-   if(f.partner)return tr('あと'+due+'手番で子どもが生まれます。','A child will arrive in '+due+(due===1?' turn.':' turns.'));
-   return tr('求婚が成功すると、'+season((s.round+due)%4)+'に子どもが生まれます。','If your proposal succeeds, a child will arrive in '+season((s.round+due)%4)+'.');
+   if(f.suit?.at===s.round)return nextSuit(p);
+   if(!R.mail(s,p).left){
+     if(!R.canFamily(s,'style'))return R.season(s)>=2?tr('今季は縁談なし。冬の決算までに養子縁組の£300を確保しましょう。','No letter. Save £300 to adopt by winter.'):tr('今季は縁談なし。次の季節にまた抽選があります。','No letter this season. Check again next season.');
+     if(R.season(s)>=2)return tr('今季は縁談なし。魅力を磨くか、養子縁組に£300を残しましょう。','No letter. Improve Charm or save £300 to adopt.');
+     return tr('今からでも魅力を磨くと、縁談が届くかも！','No letter this season. Improving Charm increases your chances immediately.');
+   }
+   if(f.charm>=Court.level&&R.season(s)===2&&f.health<life.quick){
+     const social=R.proposals(s,p).find(o=>o.key==='salon');
+     if(social?.health>=life.quick)return tr('ローズウェル家なら、冬に子どもが生まれるチャンスがあります。','A Rosewell match allows a winter birth roll.');
+   }
+   if(f.charm>=Court.level&&R.season(s)<3)return tr('名家の3人を含む4人から選べます。','Choose from four matches, including three distinguished families.');
+   return birthPreview(f);
+ }
+ function ageTrack(p){
+   const age=R.headAge(s,p);
+   return `<div class="ageTrack" aria-label="${tr('当主の年齢','Age of head')}">${R.ages.map((n,i)=>`<span ${n===age?'aria-current="step"':''}>${season(i)} <b>${EN?n:ageText(n)}</b></span>`).join('')}</div>`;
+ }
+ function familyOdds(p){
+   const f=p.line,age=R.headAge(s,p),m=R.mail(s,p);
+   const r=Romance.chance(f.charm,age),future=Romance.chance(Math.min(100,f.charm+life.gain),age);
+   const mark=m.left?chancesLeft(m.left):m.spent?tr('求婚済み','Used'):tr('縁談待ち','No letter');
+   const plus=m.bonus?tr('・追加枠',' · Bonus ')+ProposalCinema.percent(m.bonus):'';
+   const note=age>=35?tr('年齢補正前 ','Base ')+ProposalCinema.percent(Romance.base(f.charm)):R.canFamily(s,'style')&&future>r?tr('磨くと','Train → ')+ProposalCinema.percent(future):tr('当主の魅力 ','Charm ')+f.charm;
+   return `<div class="ageStats">
+    <div class="ageMail ${m.left?'arrived':''}">${courtCrest('letters',26)}<div><b>${mark}</b><small>${m.bonus?tr('縁談','Mail '):tr('届く確率 ','Mail ')}${ProposalCinema.percent(m.rate)}${plus}</small></div></div>
+    <div class="ageLove">${heirArt('heart',23)}<div><b>${tr('求婚成功率 ','Accept ')}${ProposalCinema.percent(r)}</b><small>${note}</small></div></div>
+   </div>`;
  }
  function lineBook(p,open=false,showHouse=false){
    const f=p.line;
    if(!f.book.length)return '';
    return `<details class="kinBook" ${open?'open':''}><summary>${showHouse?name(p.id)+tr('の',' · '):''}${tr('家系図','Family tree')} · ${generation(f.book.length+1)}</summary>
      ${f.book.map((g,i)=>`<div>${relPic(g.head,34)}<span><b>${generation(i+1)}　${given(g.head)}${g.partner?' ＆ '+given(g.partner):''}</b>${g.alliance?`<small>${courtFamilyName(g.alliance)}${g.premium?tr('・配当＋',' · Extra +')+money(g.premium):''}</small>`:''}<small>${tr(g.adopted?'養子の':'子どもの','')+given(g.kid)+tr('へ',' · '+(g.adopted?'adopted heir':'heir'))}　·　${g.royal?tr('物件＋','Property + '):''}${keepName(g.keep)} 100%</small>${youngLine(g.aptitude)}</span></div>`).join('')}
-     <div>${relPic(f.head,34)}<span><b>${generation(f.book.length+1)}　${given(f.head)}</b><small>${familyStatus(p)}</small></span></div></details>`;
+     <div>${relPic(f.head,34)}<span><b>${generation(f.book.length+1)}　${given(f.head)} · ${ageText(R.headAge(s,p))}</b><small>${familyStatus(p)}</small></span></div></details>`;
  }
  function familyPortrait(p){
-   const f=p.line;
+   const f=p.line,offered=!!f.partner||R.mail(s,p).left>0&&Romance.different(f,s.round,f.proposal),born=f.partner&&R.birthStats(s,p);
    return `<div class="kinHeader"><div><b>${name(p.id)} · ${generation(f.book.length+1)}</b><span>${tr('所持金 ','Cash ')}${money(p.cash)}</span></div>
     <div class="kinTriptych">
-     <div>${relPic(f.head,64)}<small>${tr('当主','Head')}</small><b>${given(f.head)}</b></div>
+     <div>${relPic(f.head,64)}<small>${tr('当主','Head')} · ${EN?R.headAge(s,p):ageText(R.headAge(s,p))}</small><b>${given(f.head)}</b></div>
      ${heirArt(f.partner?'rings':'heart',29)}
-     <div>${relPic(f.partner||f.proposal,64)}<small>${f.partner?tr('配偶者','Spouse'):f.charm>=Court.level?tr('通常の縁談','Local match'):tr('縁談のお相手','Proposal')}</small><b>${given(f.partner||f.proposal)}</b></div>
+     ${offered?`<div>${relPic(f.partner||f.proposal,64)}<small>${f.partner?tr('配偶者','Spouse'):tr('お相手','Match')} · ${EN?R.partnerAge(s,p):ageText(R.partnerAge(s,p))}</small><b>${given(f.partner||f.proposal)}</b></div>`:`<div><span class="heirSpace">${courtCrest('letters',48)}</span><small>${tr('お相手','Match')}</small><b>${R.mail(s,p).left?tr('名家から','Letters'):tr('縁談待ち','Waiting')}</b></div>`}
      ${art('arrow',16)}
-     <div><span class="heirSpace ${f.kid?'welcomed':''}">${heirArt('crib',50)}</span><small>${f.kid?kidLabel(f):tr('跡継ぎ','Heir')}</small><b>${f.kid?given(f.kid):f.partner&&f.due<=s.round+3-R.season(s)?season(f.due%4)+tr('に誕生','') :tr('なし','None')}</b></div>
-    </div></div>`;
+     <div><span class="heirSpace ${f.kid?'welcomed':''}">${heirArt('crib',50)}</span><small>${f.kid?kidLabel(f):tr('跡継ぎ','Heir')}</small><b>${f.kid?given(f.kid):born?season(f.due%4)+' '+ProposalCinema.percent(born.rate) :tr('なし','None')}</b></div>
+    </div>${ageTrack(p)}</div>`;
  }
  function familySheet(message=''){
    const p=R.actor(s),f=p.line;
@@ -7743,29 +7956,29 @@ const Express=(()=>{
      const msg=R.lastYear(s)?tr('旧版の最終年のため、今冬はこれまで通り配当後の純資産で決着。新しい対戦から結婚・養子縁組・継承を楽しめます。','This older save is in its final year. Finish on net worth after dividends. Start a new match to play with family rules.'):tr('旧版の秋以降の保存データです。今冬は配当のみ。来春から結婚や養子縁組で家をつなぎ、冬に一つだけ選んで継承します。','This older save began its autumn turns before the update. This winter pays dividends only. Marriage, adoption and succession start next spring.');
      sheet(heirArt('tree',30)+tr('家族と継承','Family & inheritance'),`<p>${msg}</p>${btn('close',tr('旅に戻る','Back to the journey'),'primary wide')}`,'kinSheet');return;
    }
-   f.greeted=true;f.arrival=false;storeRace();
+   f.greeted=true;f.arrival=false;f.mailSeen=s.round;storeRace();
    const meter=(k,a,action)=>{
      const b=f[k],ready=R.canFamily(s,a),used=(a==='rest'?f.rested:f.polished)===s.round;
      const word=used?tr('今季は実施済み','Done this season'):b>=100?tr('最大','Max'):action+' £100';
      return `<div><span>${keepsArt(k,22)}${keepName(k)} <b>${b}</b></span><i><i style="width:${b}%"></i></i>
       ${btn('care/'+a,word,'kinSmall',ready?'':'disabled')}</div>`;
    };
-   const canChoose=f.charm>=Court.level,closed=!f.partner&&f.suit?.at===s.round;
-   const pct=ProposalCinema.percent(Romance.chance(f.charm));
-   const raised=Romance.chance(Math.min(100,f.charm+life.gain));
-   const outlook=R.canFamily(s,'style')&&raised>Romance.chance(f.charm)?tr('磨くと','Train → ')+ProposalCinema.percent(raised):f.charm>=95?tr('成功率上限','At maximum'):tr('1手番に1回','Once per turn');
-   const action=closed?tr('今季は求婚済み','Already proposed'):canChoose?tr('相手を選ぶ','Choose a match'):tr('求婚する','Propose')+' · '+pct;
+   const canChoose=f.charm>=Court.level,mail=R.mail(s,p),closed=!mail.left;
+   const action=closed?(mail.spent?tr('今季は求婚済み','Already proposed'):tr('縁談待ち','No letter')):canChoose?tr('相手を選ぶ','Choose a match'):tr('求婚する','Propose');
    const marriage=f.partner?'':btn(canChoose?'proposals':'consider/ordinary',heirArt('rings',27)+action,'kinMarry',R.canFamily(s,'marry')?'':'disabled');
    const adoption=f.kid?'':btn('adopt',heirArt('crib',30)+tr('養子縁組 £300','Adopt · £300'),'kinAdopt',R.canFamily(s,'adopt')?'':'disabled');
    const title=tr('家族と継承','Family & inheritance');
+   const miss=f.birthCheck?.at===s.round?f.birthCheck:null;
+   const news=miss?tr('今季は誕生なし　抽選 '+miss.roll+'／100（'+miss.rate+'以下で誕生）','No birth this season. Rolled '+miss.roll+' of 100. Needed '+miss.rate+' or less.'):'';
+   const hint=f.kid?'':f.partner?tr('女性が35歳を迎えると、誕生の確率が下がります。','Birth odds fall from age 35 for the mother.'):tr('魅力が高いほど縁談が増え、35歳から求婚が難しくなります。','Higher Charm brings more letters. Proposal odds drop at age 35.');
    sheet(heirArt('tree',30)+title,`${familyPortrait(p)}
      ${R.isRoyal(p)?royalBadge(true):''}
      ${youngPanel(f)}
-     ${message?`<div class="kinNews" role="status">${message}</div>`:''}
+     ${message||news?`<div class="kinNews ${message?'':'birthRound'}" role="status">${message||news}</div>`:''}
      <div class="kinMeters">${meter('charm','style',tr('磨く','Charm'))}${meter('health','rest',tr('静養','Rest'))}</div>
-     ${!f.partner&&!closed?ProposalCinema.odds(f.charm,false,outlook):''}
-     ${closed?'':courtNotice(p)}
-     <div class="kinHint">${tr('魅力と健康は各手番に1回ずつ＋20まで。','Raise each by up to 20 once per turn. ')}${f.kid?'':tr('結婚時の健康が50以上なら1手番後、未満なら2手番後に誕生。','A child arrives after one turn with 50 Health, otherwise two.')}</div>
+     ${!f.partner?familyOdds(p):''}
+     ${courtNotice(p)}
+     ${hint?`<div class="kinHint">${hint}</div>`:''}
      <div class="kinOutlook ${f.kid?'safe':R.season(s)>=2?'urgent':''}">${lifeIntro(p)}</div>
      ${!f.kid||!f.partner?`<div class="kinChoices">${marriage}${adoption}</div>`:''}
      ${!f.kid?`<div class="kinFine">${tr('未婚でも養子を迎えられます。冬に跡継ぎがいないと一家断絶です。','Single heads can adopt. No heir at the winter handover means game over for your family.')}</div>`:`<div class="kinFine">${R.isRoyal(p)?tr('王家は物件すべてに加え、もう一つを100％継承。ほかは半分。','Royal heirs keep every property plus one full category. The rest halve.'):heritageRule()}</div>`}
@@ -7783,11 +7996,14 @@ const Express=(()=>{
        ${btn('close',tr('旅を続ける','Continue')+art('arrow',18),'primary wide')}`,'kinSheet');
      return true;
    }
-   if(!f.greeted){familySheet();return true}
+   if(!f.greeted||f.mailSeen!==s.round&&(f.birthCheck?.at===s.round||!f.partner&&R.mail(s,p).left)){
+     const line=f.greeted&&!f.partner?tr('縁談が届きました！','A letter has arrived!'):'';
+     familySheet(line);return true;
+   }
    return false;
  }
  function decideFamily(act){
-   const before=R.actor(s).line.charm;
+   const before=R.actor(s).line.charm,available=R.mail(s).left;
    if(!R.familyAct(s,act))return;
    const p=R.actor(s),f=p.line;
    storeRace();se(act==='adopt'?'arrival':'card');
@@ -7796,7 +8012,8 @@ const Express=(()=>{
    drawScreen();
    if(act==='adopt'){confetti();return adoptionReveal(true)}
    const line=tell(s.events.at(-1));
-   familySheet(line+(act==='style'&&before<Court.level&&f.charm>=Court.level&&!f.partner&&R.canFamily(s,'marry')?tr('　名家の縁談が解禁！','　New proposals unlocked!'):''));
+   const gain=act==='style'&&R.mail(s,p).left>available;
+   familySheet(line+(gain?tr('　縁談が届きました！','　A letter arrived!'):act==='style'&&before<Court.level&&f.charm>=Court.level&&!f.partner&&R.canFamily(s,'marry')?tr('　名家の縁談が解禁！','　New matches unlocked!'):''));
  }
  function confirmAdoption(){
    if(!R.canFamily(s,'adopt'))return;
@@ -7872,7 +8089,7 @@ const Express=(()=>{
    if(hold||!p.human||p.out)return true;
    if(key==='kin')familySheet();
    if(key==='childInfo'&&menu==='kinSheet')adoptionReveal();
-   if(key==='proposals'&&['kinSheet','courtReview'].includes(menu))proposalSheet();
+   if(key==='proposals'&&['kinSheet','courtReview','suitResult'].includes(menu))proposalSheet();
    if(key==='consider'&&(menu==='courtBook'||menu==='kinSheet'&&value==='ordinary'))reviewProposal(value);
    if(key==='sign'&&menu==='courtReview')performSuit(value);
    if(key==='suitReport'&&menu==='kinSheet')suitReport();
@@ -7956,18 +8173,23 @@ const Express=(()=>{
  function courtNotice(p){
    const f=p.line;
    if(f.partner)return f.alliance?`<div class="weddingResult tone-${f.alliance.key}">${courtCrest(f.alliance.key,31)}<div><b>${courtLabel(f.alliance.key)}${tr('との縁組',' alliance')}</b><small>${courtBenefit(f.alliance)}${f.alliance.key==='court'?tr('（現在＋',' (now +')+money(R.titleBonus(s,p))+tr('）',')'):''}</small></div></div>`:'';
-   const open=f.charm>=Court.level;
-   const title=open?tr('名家から縁談が3通届きました','Three distinguished proposals!'):tr('魅力80で名家と縁組','Distinguished matches at 80');
-   const right=open?tr('見比べる','Compare'):tr('あと'+(Court.level-f.charm),'Need '+(Court.level-f.charm)+' more');
-   return btn('proposals',courtCrest('letters',31)+`<b>${title}</b><span>${right}</span>`+art('arrow',15),'courtLink'+(open?' hasLetters':''));
+   if(f.charm>=Court.level)return '';
+   const title=tr('魅力80で名家と縁組','Distinguished matches at 80');
+   const right=tr('あと'+(Court.level-f.charm),'Need '+(Court.level-f.charm)+' more');
+   return btn('proposals',courtCrest('letters',31)+`<b>${title}</b><span>${right}</span>`+art('arrow',15),'courtLink');
+ }
+ function birthText(info){
+   const {at,mother,rate}=info;
+   return tr(season(at%4)+'の誕生確率 '+rate+'％（女性'+ageText(mother)+'）',season(at%4)+' birth chance '+rate+'% (mother '+mother+')');
  }
  function birthPreview(f,o=f){
    if(f.kid)return tr('跡継ぎは'+given(f.kid)+'のままです。',given(f.kid)+' remains the heir.');
+   const p=R.actor(s),id=o===f?f.proposal:o.id;
    const due=R.interval(o),left=3-R.season(s);
-   if(due>left&&left===1&&f.rested!==s.round&&o.health+life.gain>=life.quick&&R.actor(s).cash+(o===f?0:o.cash)>=life.care)
-     return tr('結婚後、今季中に静養（£100）で健康50以上にすれば、冬に子どもが生まれます。','After the wedding, rest this turn (£100) to reach 50 Health and welcome a child in winter.');
+   if(due>left&&left===1&&f.rested!==s.round&&o.health+life.gain>=life.quick&&p.cash+(o===f?0:o.cash)>=life.care)
+     return tr('結婚後、今季中に静養（£100）すると、','Rest this season after marriage (£100). ')+birthText(R.birthStats(s,p,s.round+1,id));
    if(due>left)return tr('今からの誕生は冬に間に合いません。跡継ぎには養子縁組（£300）が必要です。','A child would arrive too late for winter. Adopt for £300 to secure an heir.');
-   return tr('求婚が成功すると、'+season((s.round+due)%4)+'に子どもが生まれます。','If accepted, a child will arrive in '+season((s.round+due)%4)+'.');
+   return tr('結婚した場合、','If accepted, ')+birthText(R.birthStats(s,p,s.round+due,id));
  }
  function courtTiming(f){
    const {need,cost,charm}=R.courtPlan(f);
@@ -7978,17 +8200,18 @@ const Express=(()=>{
    if(earliest>3)return tip+tr('今の当主では冬までに届きません。','There is not enough time this generation.');
    if(f.kid)return tip+tr('跡継ぎはすでにいます。','You already have an heir.');
    if(earliest>=3)return tip+tr('冬まで待つと出産は間に合いません。養子縁組に£300残しましょう。','Waiting until winter means you will need £300 to adopt.');
-   if(earliest+R.interval(f)>3)return tip+tr('最短で秋に結婚できます。冬の誕生には秋のうちに健康50以上が必要です。','The earliest wedding is in autumn. Reach 50 Health by the end of autumn for a winter birth.');
-   return tip+tr('最短で'+season(earliest)+'に結婚し、'+season(earliest+R.interval(f))+'に誕生予定です。','Earliest wedding in '+season(earliest)+', with a child in '+season(earliest+R.interval(f))+'.');
+   if(earliest+R.interval(f)>3)return tip+tr('秋に結婚した場合、冬の誕生の抽選には健康50以上が必要です。','For a birth roll after an autumn wedding, reach 50 Health that turn.');
+   return tip+tr('最短で'+season(earliest)+'から、縁談の届いた手番に名家を選べます。','Eligible from '+season(earliest)+' on a turn when a letter arrives.');
  }
  function proposalSheet(){
    const p=R.actor(s),f=p.line,list=R.proposals(s);
-   if(!list.length||!p.human||!R.canFamily(s,'marry'))return;
-   const open=f.charm>=Court.level;
-   const top=`<div class="lettersHead"><b>${given(f.head)} · ${tr('魅力 ','Charm ')}${f.charm}</b><em>${open?tr('3通の招待状','3 invitations'):tr('魅力80で解禁','Unlock at 80')}</em></div>`;
-   const panel=list.map(o=>btn('consider/'+o.key,courtTile(o,given(o.id),o.id),'courtCard')).join('');
-   const regular=open?btn('consider/ordinary',relPic(f.proposal,34)+`<span>${tr('通常の縁談','Local proposal')}　<b>${given(f.proposal)}</b></span>`+art('arrow',16),'ordinaryInvite'):'';
-   sheet(courtCrest('letters',34)+tr('名家からの縁談','Distinguished matches'),`${top}${open?ProposalCinema.odds(f.charm):''}${open?'':`<p class="courtTiming">${courtTiming(f)}</p>`}
+   if(!list.length||!p.human||s.phase==='heritage')return;
+   const open=f.charm>=Court.level,available=R.canFamily(s,'marry');
+   if(open&&!available)return;
+   const top=`<div class="lettersHead"><b>${given(f.head)} · ${ageText(R.headAge(s,p))}</b><em>${open?chancesLeft(R.mail(s,p).left):tr('魅力80で解禁','Unlock at 80')}</em></div>`;
+   const panel=list.filter(o=>Romance.different(f,s.round,o.id)).map(o=>btn('consider/'+o.key,courtTile(o,given(o.id)+' · '+ageText(R.partnerAge(s,p,o.id)),o.id),'courtCard')).join('');
+   const regular=open&&Romance.different(f,s.round,f.proposal)?btn('consider/ordinary',relPic(f.proposal,34)+`<span>${tr('通常の縁談','Local proposal')}　<b>${given(f.proposal)} · ${ageText(R.partnerAge(s,p,f.proposal))}</b></span>`+art('arrow',16),'ordinaryInvite'):'';
+   sheet(courtCrest('letters',34)+tr('名家からの縁談','Distinguished matches'),`${top}${open?ProposalCinema.odds(f.charm,false,'',R.headAge(s,p)):''}${open?'':`<p class="courtTiming">${courtTiming(f)}</p>`}
     <div class="courtList">${panel}${regular}</div>
     <p class="courtAside">${tr('実家の資産は家柄の目安です。受け取れる特典は各欄の下段に表示しています。','Family assets are for context. The last line shows what you receive.')}</p>
     ${btn('kin',tr('家族に戻る','Back to family'),'soft wide kinBack')}`,'courtBook',false);
@@ -7997,23 +8220,25 @@ const Express=(()=>{
    const p=R.actor(s),f=p.line,ordinary=key==='ordinary';
    const o=R.proposals(s).find(r=>r.key===key);
    if(!o&&!ordinary||f.partner||!p.human)return;
-   if(!R.canFamily(s,'marry'))return;
    const open=ordinary||f.charm>=Court.level,id=ordinary?f.proposal:o.id,who=given(id);
-   const bio=ordinary?`<div class="kinBirth">${relPic(id,80)}<h3>${who}</h3><p>${tr('通常の縁談です。費用も持参金もありません。','A local match with no wedding cost or dowry.')}</p></div>`:courtBio(o,who,id)+courtPerks(o,f,p.cash,false,R.income(s,p),R.courtPlan(f));
+   if(!Romance.different(f,s.round,id)||open&&!R.canFamily(s,'marry'))return;
+   const bioName=who+' · '+ageText(R.partnerAge(s,p,id));
+   const bio=ordinary?`<div class="kinBirth">${relPic(id,80)}<h3>${bioName}</h3><p>${tr('通常の縁談です。費用も持参金もありません。','A local match with no wedding cost or dowry.')}</p></div>`:courtBio(o,bioName,id)+courtPerks(o,f,p.cash,false,R.income(s,p),R.courtPlan(f));
    const when=open?birthPreview(f,ordinary?f:o):courtTiming(f);
-   const pct=ProposalCinema.percent(Romance.chance(f.charm));
+   const pct=ProposalCinema.percent(Romance.chance(f.charm,R.headAge(s,p)));
    const accept=btn('sign/'+key,open?tr('求婚する','Propose')+' · '+pct:tr('魅力80が必要','Requires 80 Charm'),'primary',open?'':'disabled');
    const back=ordinary&&f.charm<Court.level?btn('kin',tr('家族に戻る','Back to family'),'soft'):btn('proposals',tr('一覧に戻る','Back to list'),'soft');
    sheet(heirArt('rings',31)+(open?tr(who+'に求婚しますか？','Propose to '+who+'?'):tr('縁談の下見','Match preview')),`${bio}
-    ${open?ProposalCinema.odds(f.charm,true):''}
+    ${open?ProposalCinema.odds(f.charm,true,'',R.headAge(s,p),R.mail(s,p)):''}
     <div class="kinOutlook ${open&&!f.kid&&R.interval(ordinary?f:o)>3-R.season(s)?'urgent':''}">${when}</div>
     <div class="decision">${back}${accept}</div>`,'courtReview',false);
  }
  function nextSuit(p){
    const f=p.line;
+   if(R.canFamily(s,'marry'))return tr('今季はあと1回、別の相手に求婚できます。','You can propose to someone else this season.');
    if(f.kid)return tr(given(f.kid)+'が冬に家を継ぎます。',given(f.kid)+' will inherit this winter.');
    if(R.season(s)>=2)return tr('今からの出産は冬に間に合いません。今季中か冬の配当後に、£300で養子を迎えましょう。','A birth would be too late. Adopt for £300 now or after the winter dividend.');
-   return tr('次の'+season(R.season(s)+1)+'に再び求婚できます。養子縁組には£300が必要です。','You can try again in '+season(R.season(s)+1)+' or adopt for £300.');
+   return tr('次の縁談でまた求婚できます。養子縁組には£300が必要です。','Wait for another letter or adopt for £300.');
  }
  async function performSuit(key){
    const p=R.actor(s),version=epoch,answer=R.tryMarriage(s,key);
@@ -8040,6 +8265,7 @@ const Express=(()=>{
     ${ProposalCinema.record(r)}
     ${ok&&f.alliance?courtNotice(p):''}
     <div class="kinOutlook ${!f.kid&&R.season(s)>=2?'urgent':''}">${ok?lifeIntro(p):nextSuit(p)}</div>
+    ${!ok&&R.canFamily(s,'marry')?btn('proposals',courtCrest('letters',27)+tr('別の相手を選ぶ','Choose another match'),'primary wide'):''}
     ${adopt?btn('adopt',heirArt('crib',26)+tr('養子縁組 £300','Adopt · £300'),'kinAdopt wide'):''}
     <div class="decision">${play}${close}</div>`,'suitResult');
  }
@@ -8467,6 +8693,7 @@ const Express=(()=>{
  function tell(e){
    const [a,b,c,d]=e.args;
    switch(e.key){
+     case 'birthMiss':return tr('今季は誕生なし（女性'+ageText(a)+'・'+b+'％）','No birth this season (mother '+a+' · '+b+'%).');
      case 'declined':return tr(given(a)+'に求婚。今回はお断り（成功率'+b+'％・出目'+c+'）','Proposal to '+given(a)+' declined ('+b+'% · draw '+c+').');
      case 'married':return tr(given(a)+'と結婚しました！','Married '+given(a)+'!')+(c?'　'+courtLabel(c.key)+' · '+courtBenefit(c):'');
      case 'newborn':return tr(given(a)+'が誕生！',given(a)+' was born!');
@@ -8537,7 +8764,7 @@ const Express=(()=>{
  function wallet(){
    const p=R.actor(s);
    return `<div class="wallet" style="--team:${colours[p.id]};--dark:${ink[p.id]}">
-    ${avatar(p.id,50)}
+    <span class="headAgeBadge">${avatar(p.id,50)}<b>${ageText(R.headAge(s,p))}</b></span>
     <div class="walletText"><span><b>${name(p.id)}</b> <small>${p.human?'P'+(p.id+1):'CPU'}</small></span><span class="where">${spot(p.pos)}</span></div>
     <div class="funds"><small>${tr('所持金','Cash')}</small><strong>${money(p.cash)}</strong></div>
    </div>`;
@@ -8808,7 +9035,7 @@ const Express=(()=>{
  function profile(id){
    const p=s.people[id],stats=R.ranking(s).find(r=>r.id===id),plots=R.board(s).ids.filter(n=>s.owners[n].includes(id));
    sheet(art('trophy')+tr('資産と物件','Portfolio'),`<div class="bigWin">${avatar(id,60)}<span>${rank(stats.rank)}　${name(id)}${p.name?' · '+defaultName(id):''}<b>${tr('純資産','Net worth')} ${money(stats.total)}</b></span></div>
-    <div class="profileKin">${heirArt('tree',36)}<div><b>${generation(p.line.book.length+1)} · ${given(p.line.head)}</b><br>${familyStatus(p)} · ${keepName('charm')} ${p.line.charm} · ${keepName('health')} ${p.line.health}</div></div>
+    <div class="profileKin">${heirArt('tree',36)}<div><b>${generation(p.line.book.length+1)} · ${given(p.line.head)} · ${ageText(R.headAge(s,p))}</b><br>${familyStatus(p)} · ${keepName('charm')} ${p.line.charm} · ${keepName('health')} ${p.line.health}</div></div>
     ${id===s.active&&p.human&&!p.out?btn('kin',tr('家族と継承','Family & inheritance')+art('arrow',16),'soft wide'):''}
     ${R.isRoyal(p)?royalBadge(true):''}
     ${p.line.alliance?courtNotice(p):''}
@@ -8851,10 +9078,12 @@ const Express=(()=>{
    const r=s?.region||settings.region;
    const notes=[
      [tr('最初のサイコロ','First roll'),tr('出た目で担当キャラが決まります。人は1人ずつ振り、CPUは自動で抽選。すでに出た目は自動で振り直します。全員が急行券とキャラ固有のカード1枚を持って、ロンドンから出発します。','Roll for your character. Players take turns and the CPU rolls automatically. Duplicates are re-rolled. Everyone leaves London with an Express ticket and a character card.')],
-     [tr('結婚と養子縁組','Marriage and adoption'),lifeNotice()+tr('「家族」から1手番に1回求婚できます。成功率は当主の魅力と同じ％（最低5％、最高95％）。断られても費用はかかりません。健康が50以上なら1手番後、未満なら2手番後に子どもが誕生します。各手番、魅力と健康をそれぞれ£100で最大20上げられます。未婚でも£300で養子を迎えられます。',' Propose once per turn in Family. Your Charm is your percentage chance (5–95%). Refusals cost nothing. A child arrives one turn later with 50 Health, or two turns later with less. Raise Charm or Health by up to 20 for £100 each once a turn. Adoption costs £300, even for a single parent.')],
+     [tr('年齢と縁談','Age and letters'),tr('春21歳・夏28歳・秋35歳・冬42歳。毎季、魅力に応じて25〜95％で縁談が届きます。魅力80以上なら届いたときに25〜50％でもう1回、別の相手に求婚できます。同じ季節に画面を開き直しても抽選は変わりません。','The head is 21 in spring, 28 in summer, 35 in autumn and 42 in winter. Charm raises the chance of a letter each season from 25% to 95%. At 80+ Charm, a letter also gives a 25–50% chance of a second attempt with someone else. Reopening the screen does not reroll.')],
+     [tr('求婚の成功率','Proposal odds'),tr('基本は魅力と同じ％（5〜95％）。35歳からは基本の80％、40歳からは60％になります。断られても費用はかかりません。毎季、魅力と健康をそれぞれ£100で最大20上げられます。','Base chance equals Charm, limited to 5–95%. It falls to 80% of the base at age 35, then 60% at 40. A refusal is free. Raise Charm and Health by up to 20 for £100 each once a season.')],
+     [tr('誕生と養子縁組','Birth and adoption'),lifeNotice()+tr('健康50以上なら結婚の1季後、未満なら2季後から冬まで毎季抽選。誕生時の女性の年齢で、34歳以下は100％、35〜39歳は60％、40〜44歳は30％、45〜46歳は10％です。ゲーム独自の確率です。未婚でも£300で養子を迎えられます。',' Birth rolls start one season after marriage with 50+ Health, two otherwise, and repeat through winter. The woman’s age at the roll sets the odds. Under 35, 100%. At 35–39, 60%. At 40–44, 30%. At 45–46, 10%. These are fictional game rules. Adopt for £300 even when single.')],
      [tr('養子の知性と魅力','Adopted heirs’ talents'),adoptionNote()+tr('当主になった翌春、知性80以上なら指定席券1枚（手札が満杯なら汽笛2個）、40〜79なら汽笛1個、39以下なら追加特典はありません。縁組後は「家族」で個性を見返せます。',' Next spring the new head receives a Reserved seat card at 80+ Intellect (two whistles if full), one whistle at 40–79, or no extra perk below 40. Revisit the profile under Family.')],
-     [tr('魅力80で届く名家の縁談','Special matches at 80 Charm'),tr('未婚の当主には銀行家・社交界の華・公爵家の3通が届きます。銀行家は持参金£500〜600、社交界の華は魅力100・健康＋30・£150、公爵家は名誉伯爵の称号と今冬の配当＋50％（最大£750）。特典は求婚成功時だけ受け取れます。魅力80未満でも「家族」で縁談を下見できます。','An unmarried head can choose between a banking dowry (£500–600), a society wedding (Charm 100, Health +30 and £150) or a title (Honorary Earl with +50% winter dividends, up to £750). Preview in Family. Rewards are paid only on acceptance.')],
-     [tr('ハノーバー家の特権','House of Hanover'),tr('最初のサイコロで5を出した王家は、実子か養子がいれば全物件を自動で継承。さらに別の一つを全て残せます。求婚成功率はほかの家と同じく、魅力だけで決まります。跡継ぎがいなければ一家断絶です。','Roll 5 for Hanover. With a child or adopted heir the royal family keeps all property and chooses one other category in full. Charm determines proposal chances here too. No heir means game over.')],
+     [tr('魅力80で選べる名家の縁談','Special matches at 80 Charm'),tr('縁談が届いたとき、銀行家・社交界の華・公爵家からも選べます。銀行家は持参金£500〜600、社交界の華は魅力100・健康＋30・£150、公爵家は名誉伯爵の称号と今冬の配当＋50％（最大£750）。特典は求婚成功時だけ受け取れます。魅力80未満でも「家族」で縁談を下見できます。','An unmarried head can choose between a banking dowry (£500–600), a society wedding (Charm 100, Health +30 and £150) or a title (Honorary Earl with +50% winter dividends, up to £750). Preview in Family. Rewards are paid only on acceptance.')],
+     [tr('ハノーバー家の特権','House of Hanover'),tr('最初のサイコロで5を出した王家は、実子か養子がいれば全物件を自動で継承。さらに別の一つを全て残せます。求婚成功率はほかの家と同じく、魅力と年齢で決まります。跡継ぎがいなければ一家断絶です。','Roll 5 for Hanover. With a child or adopted heir the royal family keeps all property and chooses one other category in full. Charm and age set proposal odds here too. No heir means game over.')],
      [tr('冬の継承','Winter handover'),tr('1年で一世代です。王家の物件は別枠です。','Each year covers a generation. Royal property passes separately. ')+heritageRule()+tr('物件は評価額の高い順、カードは手札の左から。跡継ぎがいない場合は配当後にも養子を迎えられます。断絶した家を除いて、最後の継承後の純資産で勝負します。','Keep the most valuable properties first and cards in hand order. You may still adopt after dividends. Surviving families compete on net worth after the final handover.')],
      [tr('ゴールと純資産','Winning the race'),tr('目的地にぴったり止まると通常賞金に加え、毎回ゴールボーナス£200！ 表示される金額はボーナス込みです。最終年は賞金が£120アップ。連続なら最大£200を上乗せ。1人1回ずつ動くと季節が変わり、先頭の家も順に交代。春・夏・秋・冬で1年です。最後の冬の継承後に、現金と物件評価額の合計で順位が決まります。同額なら同順位。','Land exactly on the goal to get the normal prize plus £200 every time. The display includes this bonus. Final-year prizes rise by £120. A streak adds up to £200. Everyone plays once per season. The starting family rotates. Cash plus property after the last winter determines the winner. Ties share the rank.')],
      [tr('サイコロと汽笛','Rolling and whistles'),tr('白く光るマスか一覧を選び、進むボタンで確定。線路上での折り返しはできません。汽笛1つで出目を±1できます。毎春、手持ちが4つ未満なら1つ補充。カードは振る前に1枚まで。夏は全員にご当地イベントの招待が届きます。','Choose a glowing square or an item in the list, then go. No immediate U-turns. One whistle adjusts the total by one. Receive one each spring if you have fewer than four. Play up to one card before rolling. Everyone is invited to a local event each summer.')],
